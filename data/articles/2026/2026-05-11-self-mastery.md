@@ -12,7 +12,7 @@ tags:
 creditSource: Magnific
 creditLink: https://www.magnific.com/
 abstract: >
-
+  A personal reflection on the journey to self-mastery, exploring emotional regulation, discipline, and self-awareness.
 ---
 
 I feel lost a lot of the time.
