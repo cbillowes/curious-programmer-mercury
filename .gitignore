@@ -49,3 +49,4 @@ next-env.d.ts
 deno.lock
 
 .drafts/
+.lsp/
