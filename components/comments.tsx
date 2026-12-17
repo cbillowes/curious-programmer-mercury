@@ -8,23 +8,28 @@ import { Link } from "./link";
 const UTTERANCES_ORIGIN = "https://utteranc.es";
 
 export function Comments() {
-  const { mode } = useThemeMode();
+  // computedMode resolves "auto" to the OS preference, matching the site's `dark` class.
+  const { computedMode } = useThemeMode();
+  const theme = computedMode === "dark" ? "github-dark" : "github-light";
   const commentsRef = useRef<HTMLDivElement>(null);
   const isInitializedRef = useRef(false);
 
   useEffect(() => {
     const container = commentsRef.current;
     if (!container) return;
-    const theme = mode === "dark" ? "github-dark" : "github-light";
 
     if (isInitializedRef.current) {
       // The utterances script replaces itself with an iframe once it runs.
       // Until then, update the attribute it reads; afterwards, message the iframe.
       container.querySelector("script")?.setAttribute("theme", theme);
-      container
-        .querySelector<HTMLIFrameElement>("iframe.utterances-frame")
-        ?.contentWindow?.postMessage({ type: "set-theme", theme }, UTTERANCES_ORIGIN);
-      return;
+      const iframe = container.querySelector<HTMLIFrameElement>("iframe.utterances-frame");
+      if (!iframe) return;
+      const setTheme = () =>
+        iframe.contentWindow?.postMessage({ type: "set-theme", theme }, UTTERANCES_ORIGIN);
+      setTheme();
+      // A message sent before the iframe has loaded is lost, so send it again on load.
+      iframe.addEventListener("load", setTheme, { once: true });
+      return () => iframe.removeEventListener("load", setTheme);
     }
     isInitializedRef.current = true;
 
@@ -39,7 +44,7 @@ export function Comments() {
     scriptEl.setAttribute("issue-term", "title");
     scriptEl.setAttribute("theme", theme);
     container.appendChild(scriptEl);
-  }, [mode]);
+  }, [theme]);
 
   return (
     <div>
