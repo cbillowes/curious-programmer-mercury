@@ -5,33 +5,40 @@ import { useThemeMode } from "flowbite-react";
 
 import { Link } from "./link";
 
+const UTTERANCES_ORIGIN = "https://utteranc.es";
+
 export function Comments() {
   const { mode } = useThemeMode();
   const commentsRef = useRef<HTMLDivElement>(null);
   const isInitializedRef = useRef(false);
 
   useEffect(() => {
-    if (!commentsRef.current || isInitializedRef.current) return;
+    const container = commentsRef.current;
+    if (!container) return;
+    const theme = mode === "dark" ? "github-dark" : "github-light";
+
+    if (isInitializedRef.current) {
+      // The utterances script replaces itself with an iframe once it runs.
+      // Until then, update the attribute it reads; afterwards, message the iframe.
+      container.querySelector("script")?.setAttribute("theme", theme);
+      container
+        .querySelector<HTMLIFrameElement>("iframe.utterances-frame")
+        ?.contentWindow?.postMessage({ type: "set-theme", theme }, UTTERANCES_ORIGIN);
+      return;
+    }
     isInitializedRef.current = true;
 
-    const currentCommentsRef = commentsRef.current;
-    const theme = mode === "dark" ? "github-dark" : "github-light";
+    // Inject once and never remove it in a cleanup: utterances inserts its iframe
+    // next to its own <script>, so removing the script while it is still loading
+    // (e.g. during React Strict Mode's effect re-run) throws "The element has no parent".
     const scriptEl = document.createElement("script");
-    scriptEl.src = "https://utteranc.es/client.js";
+    scriptEl.src = `${UTTERANCES_ORIGIN}/client.js`;
     scriptEl.async = true;
     scriptEl.crossOrigin = "anonymous";
     scriptEl.setAttribute("repo", "cbillowes/curious-programmer-mercury");
     scriptEl.setAttribute("issue-term", "title");
     scriptEl.setAttribute("theme", theme);
-
-    currentCommentsRef.appendChild(scriptEl);
-
-    // Cleanup function to remove the script when the component unmounts
-    return () => {
-      if (currentCommentsRef) {
-        currentCommentsRef.innerHTML = "";
-      }
-    };
+    container.appendChild(scriptEl);
   }, [mode]);
 
   return (
