@@ -1,7 +1,4 @@
 import { notFound } from "next/navigation";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
-import { stackServerApp } from "@/stack/server";
 
 import { getCourseBySlug } from "@/lib/courses";
 import { getPageMetadata } from "@/lib/utils";
@@ -35,9 +32,6 @@ export default async function CoursePage({ params }: Props) {
 
   const data = getCourseBySlug(slug);
   if (!data) notFound();
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
-  const user = await stackServerApp.getUser();
 
   return (
     <Page>
@@ -49,12 +43,7 @@ export default async function CoursePage({ params }: Props) {
         creditSource={data.creditSource}
       />
       <Container>
-        <CourseContent
-          course={data}
-          bookmarks={bookmarks.map((b) => b.slug)}
-          likes={likes.map((l) => l.slug)}
-          isAuthenticated={user !== null}
-        />
+        <CourseContent course={data} />
       </Container>
     </Page>
   );

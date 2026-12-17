@@ -1,6 +1,4 @@
 import { notFound } from "next/navigation";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
 
 import { getArticlesByYearOrSlug } from "@/lib/articles";
 import { getPageMetadata } from "@/lib/utils";
@@ -45,8 +43,6 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
 
   const data = getArticlesByYearOrSlug(slug);
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
 
   if (!Array.isArray(data)) {
     if (data) {
@@ -60,11 +56,7 @@ export default async function ArticlePage({ params }: Props) {
             creditSource={data.creditSource}
           />
           <Container>
-            <ArticleContent
-              article={data}
-              bookmarks={bookmarks.map((b) => b.slug)}
-              likes={likes.map((l) => l.slug)}
-            />
+            <ArticleContent article={data} />
           </Container>
         </Page>
       );
@@ -83,13 +75,7 @@ export default async function ArticlePage({ params }: Props) {
         <PageHeading>{slug} Articles</PageHeading>
         <ul>
           {data.map((article, index) => (
-            <Preview
-              key={index}
-              index={index}
-              data={article}
-              bookmarks={bookmarks.map((b) => b.slug)}
-              likes={likes.map((l) => l.slug)}
-            />
+            <Preview key={index} index={index} data={article} />
           ))}
         </ul>
       </Container>

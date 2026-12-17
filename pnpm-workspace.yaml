@@ -14,13 +14,6 @@ overrides:
   # pins 7.1.5 but only calls deepmerge() and deepmergeCustom({ mergeOthers }),
   # which 8.0.0 left unchanged.
   flowbite-react>deepmerge-ts: 8.0.2
-  # GHSA-w5hq-g745-h8pq, fixed in 11.1.1. stack-shared 2.8.108 lists uuid ^9
-  # but never imports it; this matches the uuid mermaid already uses.
-  "@stackframe/stack-shared>uuid": 14.0.1
   # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, fixed in 11.0.8. nodemon 3.1.14
   # only calls minimatch(file, pattern, opts), which 11 kept.
   nodemon>minimatch: 11.0.10
-  # GHSA-67mh-4wv8-2f99 (dev server), fixed in 0.25. @esbuild-kit/core-utils
-  # (via drizzle-kit) pins ~0.18.20 but only calls transform/transformSync.
-  # 0.25.12 is the esbuild drizzle-kit itself already uses.
-  "@esbuild-kit/core-utils>esbuild": 0.25.12

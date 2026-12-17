@@ -1,6 +1,4 @@
 import { notFound } from "next/navigation";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
 
 import { getCourses } from "@/lib/courses";
 import { getPageMetadata } from "@/lib/utils";
@@ -23,8 +21,6 @@ export async function generateMetadata() {
 export default async function CoursesPage() {
   const data = getCourses();
   if (!data) notFound();
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
 
   return (
     <Page>
@@ -32,13 +28,7 @@ export default async function CoursesPage() {
         <PageHeading>Courses</PageHeading>
         <ul>
           {data.map((item, index) => (
-            <Preview
-              key={index}
-              index={index}
-              data={item}
-              bookmarks={bookmarks.map((b) => b.slug)}
-              likes={likes.map((l) => l.slug)}
-            />
+            <Preview key={index} index={index} data={item} />
           ))}
         </ul>
       </Container>

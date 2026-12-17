@@ -1,8 +1,4 @@
-import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
-import { stackServerApp } from "@/stack/server";
+import { notFound } from "next/navigation";
 
 import { getCourseBySlug, getCoursePageBySlug } from "@/lib/courses";
 import { getPageMetadata } from "@/lib/utils";
@@ -39,23 +35,10 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function CoursePagePage({ params }: Props) {
-  // Hide page behind authentication
-  const headersList = await headers();
-  const urlString = headersList.get("x-url");
-  const user = await stackServerApp.getUser();
-  if (!user) {
-    const currentPath = urlString ? new URL(urlString).pathname : "/";
-    const encodedPath = encodeURIComponent(currentPath);
-    const returnUrl = `${stackServerApp.urls.signIn}?after_auth_return_to=${encodedPath}`;
-    return redirect(returnUrl);
-  }
-
   const { slug, number, pageSlug } = await params;
   const data = getCoursePageBySlug(getPageSlug(slug, number, pageSlug));
   if (!data) notFound();
   const course = getCourseBySlug(slug);
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
 
   return (
     <Page>
@@ -69,12 +52,7 @@ export default async function CoursePagePage({ params }: Props) {
         />
       )}
       <Container>
-        <CoursePageContent
-          coursePage={data}
-          course={course!}
-          bookmarks={bookmarks.map((b) => b.slug)}
-          likes={likes.map((l) => l.slug)}
-        />
+        <CoursePageContent coursePage={data} course={course!} />
       </Container>
     </Page>
   );

@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import NextLink from "next/link";
 import { Article, Course, Scribble } from "@/.content-collections/generated";
 import { Tooltip } from "flowbite-react";
 import { FaArrowRight, FaStar } from "react-icons/fa6";
 
 import { getCoursePageBySlug } from "@/lib/courses";
-import { Bookmark } from "@/components/bookmark";
 import { ImageContainer } from "@/components/image-container";
-import { Like } from "@/components/like";
 import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
 import { Ribbon } from "@/components/ribbon";
@@ -18,36 +15,20 @@ import { Type } from "@/components/type";
 
 export function Articles({
   data,
-  bookmarks,
-  likes,
-  filterOnBookmarkChange,
-  filterOnLikeChange,
   showType,
   empty,
 }: {
   data: Article[] | Scribble[] | Course[];
-  bookmarks: string[];
-  likes: string[];
-  filterOnBookmarkChange?: boolean;
-  filterOnLikeChange?: boolean;
   showType?: boolean;
   empty?: React.ReactNode;
 }) {
-  const [content, setContent] = useState(data);
-
-  if (content.length === 0) {
+  if (data.length === 0) {
     return empty ?? <p>No content was found.</p>;
   }
 
-  const handleContentChange = (added: boolean, slug: string) => {
-    if (!added) {
-      setContent((prev) => prev.filter((content) => content.slug !== slug) as typeof prev);
-    }
-  };
-
   return (
     <div className="mx-auto mt-6 grid max-w-sm grid-cols-1 gap-4 md:max-w-3xl md:grid-cols-2 lg:max-w-5xl xl:grid-cols-3">
-      {content
+      {data
         .filter((c) => c)
         .map((c) => {
           const {
@@ -122,16 +103,6 @@ export function Articles({
                   {abstract.length > 160 ? abstract.slice(0, 157) + "..." : abstract}
                 </p>
                 <div className="flex items-center justify-start gap-2">
-                  <Bookmark
-                    bookmarks={bookmarks}
-                    slug={slug}
-                    onChange={(added) => filterOnBookmarkChange && handleContentChange(added, slug)}
-                  />
-                  <Like
-                    likes={likes}
-                    slug={slug}
-                    onChange={(added) => filterOnLikeChange && handleContentChange(added, slug)}
-                  />
                   <Link
                     role="button"
                     title={title}

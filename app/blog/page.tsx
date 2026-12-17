@@ -1,13 +1,9 @@
 import { notFound } from "next/navigation";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
 
 import { getArticles } from "@/lib/articles";
 import { getPageMetadata } from "@/lib/utils";
 import { FeaturedBadge } from "@/components/articles";
-import { Bookmark } from "@/components/bookmark";
 import { Container } from "@/components/container";
-import { Like } from "@/components/like";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";
@@ -26,8 +22,6 @@ export async function generateMetadata() {
 export default async function BlogPage() {
   const data = getArticles();
   if (!data) notFound();
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
 
   return (
     <Page>
@@ -46,8 +40,6 @@ export default async function BlogPage() {
                 </Link>
                 <div className="flex items-center gap-2">
                   <FeaturedBadge featured={featured} />
-                  <Bookmark bookmarks={bookmarks.map((b) => b.slug)} slug={slug} />
-                  <Like likes={likes.map((l) => l.slug)} slug={slug} />
                 </div>
               </div>
             ))}

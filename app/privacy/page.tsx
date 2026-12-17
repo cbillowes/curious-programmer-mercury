@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             contains types of information that is collected and recorded by Curious Programmer and
             how we use it.
           </p>
-          <p>Last updated: 5 December 2025</p>
+          <p>Last updated: 17 December 2026</p>
           <p>
             If you have additional questions or require more information about our Privacy Policy,
             do not hesitate to contact us on clarice@bouwer.dev.
@@ -51,14 +51,6 @@ export default function PrivacyPage() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Neon</td>
-                <td>Database hosting</td>
-              </tr>
-              <tr>
-                <td>Stack Auth</td>
-                <td>Authentication provider</td>
-              </tr>
               <tr>
                 <td>Utterances</td>
                 <td>Commenting platform</td>
@@ -107,51 +99,14 @@ export default function PrivacyPage() {
             <strong>Preferences</strong>: Certain actions, like choosing the dark or light more
             option are stored in your browser&apos;s local storage.
           </p>
-          <h3>Information we collect when you create an account or log in</h3>
-          <ul>
-            <li>
-              When you sign up or log in using Stack Auth, we store a unique user identifier (user
-              ID), and any profile information you grant permission for (e.g. email, display name,
-              profile picture).
-            </li>
-            <li>
-              When you bookmark or “like” content, we store that action associated with your user
-              ID, including timestamps.
-            </li>
-          </ul>
-          <h2>Purpose of this data</h2>
-          <p>We use this data to: </p>
-          <ul>
-            <li>Provide account-based preference functionality; </li>
-            <li>Allow you to access your personal preferences across devices;</li>
-            <li>Support website features tied to your account; </li>
-            <li>
-              Maintain and improve user experience (e.g. to show which posts you liked, etc.).
-            </li>
-          </ul>
-          <h2>Data storage and third-party services</h2>
-          <ul>
-            <li>Your data is stored securely in our Neon PostgreSQL database.</li>
-            <li>
-              We use Stack Auth as authentication provider and Neon for database — these third-party
-              services host and process your data.
-            </li>
-            <li>
-              We do not share your personal data with advertisers or third-party marketing services.
-            </li>
-          </ul>
-          <h2>Data retention & deletion</h2>
-          <ul>
-            <li>We retain your account data for as long as your account exists.</li>
-            <li>
-              If you request deletion of your account or data, we will remove your personal data.
-            </li>
-          </ul>
+          <h2>Data sharing</h2>
+          <p>
+            We do not share your personal data with advertisers or third-party marketing services.
+          </p>
           <h2>Your rights</h2>
           <ul>
             <li>You can request the export of your stored data at any time.</li>
             <li>You can ask us to delete your personal data.</li>
-            <li>You can update your profile information.</li>
           </ul>
           <h2>How we use your information</h2>
           <p>We use the information we collect in various ways, including to:</p>

@@ -2,26 +2,14 @@ import { Article, Course, Scribble } from "@/.content-collections/generated";
 import { Badge } from "flowbite-react";
 
 import { cn, slugifyTag } from "@/lib/utils";
-import { Bookmark } from "@/components/bookmark";
 import { ImageContainer } from "@/components/image-container";
-import { Like } from "@/components/like";
 import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
 import { Ribbon } from "@/components/ribbon";
 import { Thumbnail } from "@/components/thumbnail";
 import { Type } from "@/components/type";
 
-export function Preview({
-  index,
-  data,
-  bookmarks,
-  likes,
-}: {
-  index: number;
-  data: Article | Scribble | Course;
-  bookmarks: string[];
-  likes: string[];
-}) {
+export function Preview({ index, data }: { index: number; data: Article | Scribble | Course }) {
   const isEven = index % 2 === 0;
   const { title, slug, date, abstract, tags, number, timeToRead, cover, type } = data;
   return (
@@ -90,8 +78,6 @@ export function Preview({
             isEven ? "xl:flex-row" : "xl:flex-row-reverse"
           }`}
         >
-          {slug && <Bookmark bookmarks={bookmarks} slug={slug} />}
-          {slug && <Like likes={likes} slug={slug} />}
           <Link
             role="button"
             className={cn(

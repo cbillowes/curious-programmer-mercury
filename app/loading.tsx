@@ -1,7 +1,7 @@
 import { Spinner } from "flowbite-react";
 
 export default function Loading() {
-  // Stack uses React Suspense, which will render this page while user data is being fetched.
+  // Shown while a route segment suspends.
   // See: https://nextjs.org/docs/app/api-reference/file-conventions/loading
   return (
     <div className="flex min-h-screen items-center justify-center">

@@ -1,6 +1,4 @@
 import { ReactNode } from "react";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
 import { BiCodeCurly } from "react-icons/bi";
 import { FaMagic, FaNodeJs } from "react-icons/fa";
 import { FaGithub, FaLinkedin, FaPeopleGroup, FaStackOverflow } from "react-icons/fa6";
@@ -156,8 +154,6 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const articles = getArticles();
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
   const latestArticle = articles[0];
   return (
     <Page>
@@ -336,8 +332,6 @@ export default async function HomePage() {
             <div className="relative">
               <div className="mb-4 bg-white duration-700 ease-in-out dark:bg-gray-900">
                 <Articles
-                  bookmarks={bookmarks.map((b) => b.slug)}
-                  likes={likes.map((l) => l.slug)}
                   data={getArticles()
                     .filter((a) => a.featured)
                     .sort((a, b) => b.number - a.number)

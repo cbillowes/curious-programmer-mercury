@@ -1,6 +1,3 @@
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
-
 import { getArticles } from "@/lib/articles";
 import { getPageMetadata } from "@/lib/utils";
 import { Articles } from "@/components/articles";
@@ -20,8 +17,6 @@ export async function generateMetadata() {
 }
 
 export default async function NotFoundPage() {
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
   return (
     <Page>
       <Container>
@@ -29,8 +24,6 @@ export default async function NotFoundPage() {
         <p className="text-center text-lg">Cannot find what you are looking for.</p>
         {
           <Articles
-            bookmarks={bookmarks.map((b) => b.slug)}
-            likes={likes.map((l) => l.slug)}
             data={getArticles()
               .filter((a) => a.featured)
               .sort((a, b) => b.number - a.number)

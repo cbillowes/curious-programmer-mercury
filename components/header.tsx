@@ -2,16 +2,13 @@
 
 import { ReactNode, useState } from "react";
 import { getGroup, sidebarItems } from "@/data/sidebar";
-import { useAuth } from "@/hooks/use-auth";
 import { useClickOutside } from "@/hooks/use-click-outside";
-import { useStackApp } from "@stackframe/stack";
 import { useThemeMode } from "flowbite-react";
 import { FaCode, FaMoon, FaSun } from "react-icons/fa6";
 import { HiMenuAlt1 } from "react-icons/hi";
 import { MdClose } from "react-icons/md";
 
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarDropdown } from "@/components/avatar";
 import { Link } from "@/components/link";
 import { Search } from "@/components/search";
 
@@ -114,12 +111,10 @@ function ToggleSidebar({ isOpen, toggle }: { isOpen: boolean; toggle: () => void
 }
 
 export function Header() {
-  const app = useStackApp();
   const active = typeof window !== "undefined" ? window.location.pathname : "";
   const sidebar = typeof window !== "undefined" && localStorage.getItem("sidebar");
   const [isSidebarOpen, setIsSidebarOpen] = useState(sidebar === "open");
   const { mode, toggleMode } = useThemeMode();
-  const user = useAuth();
 
   const toggleSidebarState = () => {
     const newState = !isSidebarOpen;
@@ -157,9 +152,6 @@ export function Header() {
                   {mode === "dark" && <FaSun />}
                   {mode !== "dark" && <FaMoon />}
                 </button>
-                <div>
-                  <AvatarDropdown />
-                </div>
               </div>
             </div>
           </div>
@@ -196,11 +188,6 @@ export function Header() {
                     icon={<FaCode />}
                   />
                 </div>
-                {user && (
-                  <Link className="flex justify-start px-4 py-4" href={app.urls.accountSettings}>
-                    <Avatar />
-                  </Link>
-                )}
               </div>
             </div>
           </div>

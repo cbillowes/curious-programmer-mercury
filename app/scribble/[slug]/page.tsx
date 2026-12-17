@@ -1,6 +1,4 @@
 import { notFound } from "next/navigation";
-import { getBookmarks } from "@/db/bookmarks";
-import { getLikes } from "@/db/likes";
 
 import { getScribblesByYearOrSlug } from "@/lib/scribbles";
 import { getPageMetadata } from "@/lib/utils";
@@ -46,8 +44,6 @@ export default async function ScribblePage({ params }: Props) {
   const { slug } = await params;
 
   const data = getScribblesByYearOrSlug(slug);
-  const bookmarks = await getBookmarks();
-  const likes = await getLikes();
 
   if (!Array.isArray(data)) {
     if (data) {
@@ -61,11 +57,7 @@ export default async function ScribblePage({ params }: Props) {
             creditSource={data.creditSource}
           />
           <Container>
-            <ScribbleContent
-              scribble={data}
-              bookmarks={bookmarks.map((b) => b.slug)}
-              likes={likes.map((l) => l.slug)}
-            />
+            <ScribbleContent scribble={data} />
           </Container>
         </Page>
       );
@@ -84,13 +76,7 @@ export default async function ScribblePage({ params }: Props) {
         <PageHeading>{slug} Scribbles</PageHeading>
         <ul>
           {data.map((article, index) => (
-            <Preview
-              key={index}
-              index={index}
-              data={article}
-              bookmarks={bookmarks.map((b) => b.slug)}
-              likes={likes.map((l) => l.slug)}
-            />
+            <Preview key={index} index={index} data={article} />
           ))}
         </ul>
       </Container>

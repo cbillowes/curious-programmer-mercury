@@ -1,20 +1,17 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Article, Course, Resume, Scribble } from "@/.content-collections/generated";
 import { useClickOutside } from "@/hooks/use-click-outside";
-import { Alert, Modal, ModalBody, ModalHeader, Tooltip } from "flowbite-react";
-import { FaBook, FaUser } from "react-icons/fa6";
+import { Modal, ModalBody, ModalHeader, Tooltip } from "flowbite-react";
+import { FaBook } from "react-icons/fa6";
 import { MdOutlineSchool } from "react-icons/md";
 import { RiArticleLine, RiPagesLine } from "react-icons/ri";
 import { TbScribble } from "react-icons/tb";
 
 import { cn, toProperCase } from "@/lib/utils";
-import { Bookmark } from "@/components/bookmark";
 import { Comments } from "@/components/comments";
 import { ImageContainer } from "@/components/image-container";
-import { Like } from "@/components/like";
 import { Link } from "@/components/link";
 import { Markdown } from "@/components/markdown";
 import { Metadata } from "@/components/metadata";
@@ -221,15 +218,7 @@ function TableOfContents({ course }: { course: Course }) {
   );
 }
 
-export function ArticleContent({
-  article,
-  bookmarks,
-  likes,
-}: {
-  article: Article;
-  bookmarks: string[];
-  likes: string[];
-}) {
+export function ArticleContent({ article }: { article: Article }) {
   const {
     type,
     slug,
@@ -253,10 +242,6 @@ export function ArticleContent({
         <PageTitle>{title}</PageTitle>
         <div className="text-center">
           <Metadata timeToRead={timeToRead} date={date} type={type} />
-        </div>
-        <div className="mt-2 flex items-center justify-center gap-2">
-          <Bookmark bookmarks={bookmarks} slug={slug} />
-          <Like likes={likes} slug={slug} />
         </div>
         <div className="text-center">
           {tags && <Tags tags={tags} redirect={true} isButton={true} />}
@@ -303,15 +288,7 @@ export function ResumeContent({ resumePage }: { resumePage: Resume }) {
   );
 }
 
-export function ScribbleContent({
-  scribble,
-  bookmarks,
-  likes,
-}: {
-  scribble: Scribble;
-  bookmarks: string[];
-  likes: string[];
-}) {
+export function ScribbleContent({ scribble }: { scribble: Scribble }) {
   const { type, slug, number, title, tags, timeToRead, date, content, devTo, next, previous } =
     scribble;
   return (
@@ -322,10 +299,6 @@ export function ScribbleContent({
         <PageTitle>{title}</PageTitle>
         <div className="text-center">
           <Metadata timeToRead={timeToRead} date={date} type={type} link={devTo} />
-        </div>
-        <div className="mt-2 flex items-center justify-center gap-2">
-          <Bookmark bookmarks={bookmarks} slug={slug} />
-          <Like likes={likes} slug={slug} />
         </div>
         <div className="text-center">
           {tags && <Tags tags={tags} redirect={true} isButton={true} />}
@@ -343,17 +316,7 @@ export function ScribbleContent({
   );
 }
 
-export function CourseContent({
-  course,
-  bookmarks,
-  likes,
-  isAuthenticated,
-}: {
-  course: Course;
-  bookmarks: string[];
-  likes: string[];
-  isAuthenticated: boolean;
-}) {
+export function CourseContent({ course }: { course: Course }) {
   const {
     type,
     slug,
@@ -368,7 +331,6 @@ export function CourseContent({
     next,
     previous,
   } = course;
-  const router = useRouter();
   return (
     <article className="format format-sm sm:format-base lg:format-lg format-blue dark:format-invert mx-auto w-full">
       <Navigation previous={previous} next={next} />
@@ -383,12 +345,6 @@ export function CourseContent({
             modified={modified ? new Date(modified) : undefined}
           />
         </div>
-        {slug && (
-          <div className="mt-2 flex items-center justify-center gap-2">
-            <Bookmark bookmarks={bookmarks} slug={slug} />
-            <Like likes={likes} slug={slug} />
-          </div>
-        )}
         <div className="text-center">
           {tags && <Tags tags={tags} redirect={true} isButton={true} />}
         </div>
@@ -401,41 +357,6 @@ export function CourseContent({
         {content && <Markdown content={content} />}
         <nav>
           <h2>Pages</h2>
-          {!isAuthenticated && (
-            <Alert
-              color="red"
-              className="w-full border"
-              additionalContent={
-                <div className="flex items-center gap-2">
-                  <button
-                    className="cursor-pointer rounded-md bg-black px-4 py-1 text-white hover:bg-pink-500"
-                    onClick={() => {
-                      const returnTo = encodeURIComponent(course.slug);
-                      router.push(`/handler/sign-in?after_auth_return_to=${returnTo}`);
-                    }}
-                  >
-                    Sign in
-                  </button>
-                  or
-                  <button
-                    className="cursor-pointer rounded-md bg-black px-4 py-1 text-white hover:bg-pink-500"
-                    onClick={() => {
-                      const returnTo = encodeURIComponent(course.slug);
-                      router.push(`/handler/sign-up?after_auth_return_to=${returnTo}`);
-                    }}
-                  >
-                    Sign up
-                  </button>
-                  for free access.
-                </div>
-              }
-            >
-              <div className="flex items-center justify-start gap-2">
-                <FaUser className="size-4" />
-                You need to be signed in to view the course material.
-              </div>
-            </Alert>
-          )}
           {pages?.map(
             (page, index) =>
               page && (
@@ -449,7 +370,6 @@ export function CourseContent({
                   >
                     {"number" in page && page.number}. {page.title}
                   </Link>
-                  <Bookmark bookmarks={bookmarks} slug={slug} />
                 </div>
               ),
           )}
@@ -462,17 +382,7 @@ export function CourseContent({
   );
 }
 
-export function CoursePageContent({
-  coursePage,
-  course,
-  bookmarks,
-  likes,
-}: {
-  coursePage: Course;
-  course: Course;
-  bookmarks: string[];
-  likes: string[];
-}) {
+export function CoursePageContent({ coursePage, course }: { coursePage: Course; course: Course }) {
   const {
     type,
     slug,
@@ -519,12 +429,6 @@ export function CoursePageContent({
             modified={modified ? new Date(modified) : undefined}
           />
         </div>
-        {slug && (
-          <div className="mt-2 flex items-center justify-center gap-2">
-            <Bookmark bookmarks={bookmarks} slug={slug} />
-            <Like likes={likes} slug={slug} />
-          </div>
-        )}
         <div className="text-center">
           {tags && <Tags tags={tags} redirect={true} isButton={true} />}
         </div>
