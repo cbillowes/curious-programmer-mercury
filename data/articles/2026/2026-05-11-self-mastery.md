@@ -3,12 +3,12 @@ title: "My journey to self mastery"
 cover: self-mastery.webp
 date: 2026-05-11 00:00:00
 tags:
-- Mindset
-- Productivity
-- Personal Development
-- Personal Growth
-- Performance
-- Mental Health
+  - Mindset
+  - Productivity
+  - Personal Development
+  - Personal Growth
+  - Performance
+  - Mental Health
 creditSource: Magnific
 creditLink: https://www.magnific.com/
 abstract: >
@@ -66,11 +66,11 @@ Think of it more like a mirror: it helps you spot where your habits, emotions, t
 
 Rate each statement from:
 
-* **1 = Rarely true**
-* **2 = Sometimes true**
-* **3 = Often true**
-* **4 = Usually true**
-* **5 = Consistently true**
+- **1 = Rarely true**
+- **2 = Sometimes true**
+- **3 = Often true**
+- **4 = Usually true**
+- **5 = Consistently true**
 
 Try to answer based on your actual behavior under stress, not your ideal self.
 
@@ -87,10 +87,10 @@ Try to answer based on your actual behavior under stress, not your ideal self.
 
 **Score:**
 
-* **32–40:** Strong emotional grounding
-* **24–31:** Mostly stable, some emotional blind spots
-* **16–23:** Emotional patterns may be steering decisions
-* **8–15:** Emotional overwhelm is likely affecting daily life
+- **32–40:** Strong emotional grounding
+- **24–31:** Mostly stable, some emotional blind spots
+- **16–23:** Emotional patterns may be steering decisions
+- **8–15:** Emotional overwhelm is likely affecting daily life
 
 ## Part 2 — Discipline & Execution
 
@@ -105,10 +105,10 @@ Try to answer based on your actual behavior under stress, not your ideal self.
 
 **Score:**
 
-* **32–40:** High self-discipline
-* **24–31:** Capable but inconsistent
-* **16–23:** Motivation likely controls output
-* **8–15:** Structure and follow-through need rebuilding
+- **32–40:** High self-discipline
+- **24–31:** Capable but inconsistent
+- **16–23:** Motivation likely controls output
+- **8–15:** Structure and follow-through need rebuilding
 
 ## Part 3 — Self-Awareness
 
@@ -123,10 +123,10 @@ Try to answer based on your actual behavior under stress, not your ideal self.
 
 **Score:**
 
-* **32–40:** Deep self-awareness
-* **24–31:** Growing insight
-* **16–23:** Blind spots are affecting decisions
-* **8–15:** Avoidance or disconnection may be present
+- **32–40:** Deep self-awareness
+- **24–31:** Growing insight
+- **16–23:** Blind spots are affecting decisions
+- **8–15:** Avoidance or disconnection may be present
 
 ## Part 4 — Mind & Attention
 
@@ -141,10 +141,10 @@ Try to answer based on your actual behavior under stress, not your ideal self.
 
 **Score:**
 
-* **32–40:** Strong attentional control
-* **24–31:** Functional but overstimulated
-* **16–23:** Attention fragmentation is impacting clarity
-* **8–15:** Mental overload likely needs intervention
+- **32–40:** Strong attentional control
+- **24–31:** Functional but overstimulated
+- **16–23:** Attention fragmentation is impacting clarity
+- **8–15:** Mental overload likely needs intervention
 
 ## Part 5 — Integrity & Alignment
 
@@ -159,10 +159,10 @@ Try to answer based on your actual behavior under stress, not your ideal self.
 
 **Score:**
 
-* **32–40:** Strong alignment and integrity
-* **24–31:** Mostly aligned with occasional self-betrayal
-* **16–23:** Internal conflict may be draining energy
-* **8–15:** Life may feel disconnected from values
+- **32–40:** Strong alignment and integrity
+- **24–31:** Mostly aligned with occasional self-betrayal
+- **16–23:** Internal conflict may be draining energy
+- **8–15:** Life may feel disconnected from values
 
 ## Final Reflection
 
@@ -170,10 +170,10 @@ Add all sections together.
 
 **Total Score:**
 
-* **160–200:** Strong self-mastery foundation
-* **120–159:** Good awareness with a few key growth areas
-* **80–119:** Several patterns are limiting your potential
-* **40–79:** Your internal systems may be in survival mode rather than growth mode
+- **160–200:** Strong self-mastery foundation
+- **120–159:** Good awareness with a few key growth areas
+- **80–119:** Several patterns are limiting your potential
+- **40–79:** Your internal systems may be in survival mode rather than growth mode
 
 ---
 
@@ -183,10 +183,10 @@ Now look for your **lowest section score**.
 
 That area is usually where:
 
-* stress leaks through,
-* self-sabotage begins,
-* relationships strain,
-* or progress slows down.
+- stress leaks through,
+- self-sabotage begins,
+- relationships strain,
+- or progress slows down.
 
 A few common patterns:
 
