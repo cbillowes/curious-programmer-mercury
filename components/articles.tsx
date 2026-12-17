@@ -67,6 +67,7 @@ export function Articles({
                   <Thumbnail
                     width={320}
                     height={200}
+                    sizes="(min-width: 768px) 384px, 100vw"
                     src={cover}
                     alt={title ?? "Hero image"}
                     credit={credit}

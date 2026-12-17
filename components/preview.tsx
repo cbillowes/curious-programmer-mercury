@@ -116,6 +116,7 @@ export function Preview({ index, data }: { index: number; data: Article | Scribb
           <Thumbnail
             width={575}
             height={350}
+            sizes="(min-width: 1280px) 575px, 100vw"
             src={cover ?? "default-01.png"}
             alt={title ?? "Hero image"}
             className="w-full rounded-lg"

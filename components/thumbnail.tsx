@@ -12,6 +12,7 @@ export function Thumbnail({
   creditSource,
   creditLink,
   featured,
+  sizes,
 }: {
   src: string;
   alt: string;
@@ -22,6 +23,7 @@ export function Thumbnail({
   creditSource?: string;
   creditLink?: string;
   featured?: boolean;
+  sizes?: string;
 }) {
   return (
     <div className="relative">
@@ -37,6 +39,7 @@ export function Thumbnail({
         containerClassName="w-full!"
         src={src}
         alt={alt}
+        sizes={sizes}
       />
       <Credit credit={credit} creditSource={creditSource} creditLink={creditLink} />
     </div>

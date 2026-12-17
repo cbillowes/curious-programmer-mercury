@@ -11,6 +11,7 @@ export function ImageContainer({
   containerClassName,
   priority = false,
   fill = true,
+  sizes,
 }: {
   width: number;
   height: number;
@@ -20,6 +21,8 @@ export function ImageContainer({
   containerClassName?: string;
   priority?: boolean;
   fill?: boolean;
+  /** Defaults to the container width, capped at the viewport width. */
+  sizes?: string;
 }) {
   return (
     <div
@@ -37,6 +40,7 @@ export function ImageContainer({
         className={cn(fill ? "object-cover" : "object-contain", className)}
         priority={priority}
         fill={fill}
+        sizes={fill ? (sizes ?? `(max-width: ${width}px) 100vw, ${width}px`) : sizes}
       />
     </div>
   );

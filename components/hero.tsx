@@ -19,6 +19,7 @@ export function Hero({
       <ImageContainer
         width={1920}
         height={600}
+        sizes="100vw"
         src={image}
         alt={title ?? "Hero image"}
         className="h-[250px] object-cover md:h-[600px]"

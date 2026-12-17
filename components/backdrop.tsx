@@ -9,8 +9,9 @@ export function Backdrop() {
           alt="Gradient background"
           className="w-full max-w-none flex-none dark:hidden"
           priority={true}
-          height={1232}
-          width={2880}
+          height={668}
+          width={2296}
+          sizes="100vw"
         />
         <Image
           src="/backdrop_2.png"
@@ -19,6 +20,7 @@ export function Backdrop() {
           priority={true}
           height={1232}
           width={2880}
+          sizes="100vw"
         />
       </div>
     </div>
