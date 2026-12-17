@@ -2,6 +2,7 @@ import { getScribbleYears } from "@/lib/scribbles";
 
 export const sidebarItems = [
   { to: "/", name: "Home" },
+  { to: "/about", name: "About" },
   { to: "/resume", name: "Resume" },
   {
     name: "Blog",

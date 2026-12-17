@@ -1,3 +1,5 @@
+import NextLink from "next/link";
+
 import { FeaturedBadge } from "@/components/articles";
 import { Credit } from "@/components/credit";
 import { ImageContainer } from "@/components/image-container";
@@ -13,6 +15,7 @@ export function Thumbnail({
   creditLink,
   featured,
   sizes,
+  href,
 }: {
   src: string;
   alt: string;
@@ -24,7 +27,21 @@ export function Thumbnail({
   creditLink?: string;
   featured?: boolean;
   sizes?: string;
+  /** Links the image. The credit stays outside the link so links are never nested. */
+  href?: string;
 }) {
+  const image = (
+    <ImageContainer
+      width={width ?? 200}
+      height={height ?? 150}
+      className={className}
+      containerClassName="w-full!"
+      src={src}
+      alt={alt}
+      sizes={sizes}
+    />
+  );
+
   return (
     <div className="relative">
       {featured && (
@@ -32,15 +49,13 @@ export function Thumbnail({
           <FeaturedBadge featured={featured} />
         </div>
       )}
-      <ImageContainer
-        width={width ?? 200}
-        height={height ?? 150}
-        className={className}
-        containerClassName="w-full!"
-        src={src}
-        alt={alt}
-        sizes={sizes}
-      />
+      {href ? (
+        <NextLink href={href} tabIndex={-1} aria-hidden="true">
+          {image}
+        </NextLink>
+      ) : (
+        image
+      )}
       <Credit credit={credit} creditSource={creditSource} creditLink={creditLink} />
     </div>
   );

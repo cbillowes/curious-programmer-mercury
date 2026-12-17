@@ -48,6 +48,11 @@ export function Footer() {
         </div>
         <ul className="mb-6 flex flex-wrap items-center justify-center text-gray-900 dark:text-white">
           <li>
+            <a href="/about" className="mr-4 hover:underline md:mr-6">
+              About
+            </a>
+          </li>
+          <li>
             <a href="/privacy" className="mr-4 hover:underline md:mr-6">
               Privacy policy
             </a>

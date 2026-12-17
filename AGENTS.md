@@ -148,7 +148,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 4. **`lib/` is for data access** — pure getter functions wrapping content-collections.
 5. **`components/` is flat** — all ~40 components live directly in the directory without subdirectories.
 6. **Hero images** in `public/hero/` have auto-generated share images in `public/share/` (same name, `.jpg`) used for OG meta tags.
-7. **`/about` redirects to `/resume`** via middleware in `proxy.ts`.
+7. **`/about` is its own page** (`app/about/page.tsx`); the home page links to it and focuses on featured articles.
 
 ---
 
@@ -164,14 +164,13 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── next.config.ts                   # Next.js config: content-collections plugin, image remotePatterns
 ├── content-collections.ts           # Defines all 4 content collections (articles, scribbles, courses, resume)
 ├── tsconfig.json                    # TS config; path aliases: @/* → root, content-collections → .content-collections/generated
-├── proxy.ts                         # Next.js middleware: /about → /resume redirect
 ├── netlify.toml                     # Netlify Dev: port 3000 → 8888 proxy
 ├── nodemon.json                     # Watches public/**/* and runs GIF/share-image scripts on change
 ├── .env.example                     # Documents required env vars
 │
 ├── app/                             # Next.js App Router
 │   ├── layout.tsx                   # Root layout: theme-mode script, fonts, GA, cookie banner
-│   ├── page.tsx                     # Home page: hero, tag categories, featured articles
+│   ├── page.tsx                     # Home page: short intro, lead + grid of featured articles, topics
 │   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), article styles
 │   ├── sitemap.ts                   # Dynamic sitemap
 │   ├── blog/
@@ -184,6 +183,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   │   ├── page.tsx                 # All courses list
 │   │   ├── [slug]/page.tsx          # Course index page
 │   │   └── [slug]/[number]/[pageSlug]/page.tsx  # Individual course page
+│   ├── about/page.tsx               # About: portrait, bio, writing stats, tech, link to resume
 │   ├── tags/page.tsx                # All tags taxonomy
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/[slug]/page.tsx       # Individual resume entry
@@ -201,6 +201,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── preview.tsx                  # Article card/preview
+│   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
 │   ├── search.tsx                   # Algolia DocSearch widget
 │   ├── comments.tsx                 # Utterances comment widget
 │   ├── mermaid.tsx                  # Mermaid diagram renderer

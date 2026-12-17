@@ -1,6 +1,5 @@
 "use client";
 
-import NextLink from "next/link";
 import { Article, Course, Scribble } from "@/.content-collections/generated";
 import { FaArrowRight, FaStar } from "react-icons/fa6";
 
@@ -57,27 +56,26 @@ export function Articles({
               className="relative mx-auto w-full rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-800 dark:bg-gray-800"
             >
               <Ribbon>#{number}</Ribbon>
-              <NextLink href={slug ?? "#"}>
-                {showType && (
-                  <div className="absolute top-3 left-3 z-10">
-                    <Type type={type} showType={false} className="scale-75" />
-                  </div>
-                )}
-                {cover && (
-                  <Thumbnail
-                    width={320}
-                    height={200}
-                    sizes="(min-width: 768px) 384px, 100vw"
-                    src={cover}
-                    alt={title ?? "Hero image"}
-                    credit={credit}
-                    creditLink={creditLink}
-                    creditSource={creditSource}
-                    featured={featured}
-                    className="rounded-t-lg"
-                  />
-                )}
-              </NextLink>
+              {showType && (
+                <div className="absolute top-3 left-3 z-10">
+                  <Type type={type} showType={false} className="scale-75" />
+                </div>
+              )}
+              {cover && (
+                <Thumbnail
+                  href={slug}
+                  width={320}
+                  height={200}
+                  sizes="(min-width: 768px) 384px, 100vw"
+                  src={cover}
+                  alt={title ?? "Hero image"}
+                  credit={credit}
+                  creditLink={creditLink}
+                  creditSource={creditSource}
+                  featured={featured}
+                  className="rounded-t-lg"
+                />
+              )}
               <div className="p-4">
                 <h3 className="mt-2 mb-4 text-xl font-bold tracking-tighter text-gray-900 lg:text-2xl dark:text-white">
                   <Link href={slug}>{title}</Link>
