@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "flowbite-react";
+
+import { Button } from "@/components/button";
 
 export function CookieBanner({ value }: { value?: string }) {
   const [show, setShow] = useState(value !== "true");

@@ -1,7 +1,7 @@
 import { getCategories, getSubCategories, getTagsBySubCategory } from "@/data/tags";
-import { Accordion, AccordionContent, AccordionPanel, AccordionTitle } from "flowbite-react";
 
 import { getPageMetadata } from "@/lib/utils";
+import { Accordion } from "@/components/accordion";
 import { Container } from "@/components/container";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";
@@ -30,35 +30,32 @@ export default async function TagsPage() {
           articles. Browse the tags below to discover articles on specific topics.
         </p>
         <div className="mx-auto max-w-sm px-4 py-8 sm:px-32 md:max-w-3xl lg:max-w-5xl xl:px-4">
-          <Accordion alwaysOpen={true}>
-            {categories.map((category) => (
-              <AccordionPanel key={category}>
-                <AccordionTitle className="font-bold">{category}</AccordionTitle>
-                <AccordionContent>
-                  {getSubCategories(category).map((subCategory) => (
-                    <div key={subCategory.name} className="mt-4 mb-6">
-                      <h3 className="font-semibold">{subCategory.name}</h3>
-                      <p className="mb-2 text-sm opacity-80">{subCategory.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {getTagsBySubCategory(subCategory.name).map((tag) => (
-                          <a
-                            key={tag.tag}
-                            href={`/tag/${tag.slug}`}
-                            className="flex items-center gap-1 rounded-md bg-blue-600 px-2 py-1 text-sm font-medium text-white transition-colors hover:bg-pink-600"
-                          >
-                            {tag.tag}
-                            <div className="flex size-6 items-center justify-center rounded-full bg-black/60 text-xs">
-                              {tag.count}
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </AccordionContent>
-              </AccordionPanel>
-            ))}
-          </Accordion>
+          <Accordion
+            items={categories.map((category) => ({
+              key: category,
+              title: category,
+              content: getSubCategories(category).map((subCategory) => (
+                <div key={subCategory.name} className="mt-4 mb-6">
+                  <h3 className="font-semibold">{subCategory.name}</h3>
+                  <p className="mb-2 text-sm opacity-80">{subCategory.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {getTagsBySubCategory(subCategory.name).map((tag) => (
+                      <a
+                        key={tag.tag}
+                        href={`/tag/${tag.slug}`}
+                        className="flex items-center gap-1 rounded-md bg-blue-600 px-2 py-1 text-sm font-medium text-white transition-colors hover:bg-pink-600"
+                      >
+                        {tag.tag}
+                        <div className="flex size-6 items-center justify-center rounded-full bg-black/60 text-xs">
+                          {tag.count}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )),
+            }))}
+          />
         </div>
       </Container>
     </Page>

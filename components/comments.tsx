@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useThemeMode } from "flowbite-react";
+import { useThemeMode } from "@/hooks/use-theme-mode";
 
 import { Link } from "./link";
 

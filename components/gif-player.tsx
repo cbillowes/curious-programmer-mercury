@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Spinner } from "flowbite-react";
 import { FaPause, FaPlay } from "react-icons/fa6";
+
+import { Spinner } from "@/components/spinner";
 
 export function parseAst(text: string): {
   filename: string;

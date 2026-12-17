@@ -38,7 +38,7 @@ You should also ensure that the website is functional, responsive and accessible
 | Package Manager     | pnpm                        | 12.8.1         | Pinned via `packageManager`; settings (`saveExact`, `allowBuilds`) in `pnpm-workspace.yaml`                |
 | Language            | TypeScript                  | 6.0.3          | Strict mode, target ES2017                                                                                 |
 | Styling             | Tailwind CSS                | 4              | Via `@tailwindcss/postcss`                                                                                 |
-| UI Components       | Flowbite React              | 0.12.17        | Theme configured in `components/theme.ts`                                                                  |
+| UI Components       | Own components              | —              | Button, badge, modal, tooltip, spinner, accordion in `components/`; colour palette in `app/globals.css`    |
 | Content Management  | `@content-collections/core` | 0.15.2         | Markdown files transformed at build time                                                                   |
 | Markdown Rendering  | `react-markdown`            | —              | With `remark-gfm` + `rehype-raw`; custom overrides in `components/markdown.tsx`                            |
 | Syntax Highlighting | `react-syntax-highlighter`  | —              | Used in `components/code-block.tsx`                                                                        |
@@ -131,7 +131,7 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | `` `gif:filename:caption=...` ``        | Renders GIF player with still frame |
 | `` `alert:type=...:message` ``          | Renders an alert box                |
 | `` `tags:tag1,tag2` ``                  | Renders pink badge tags             |
-| `` `badge:className,text=...` ``        | Renders Flowbite badge              |
+| `` `badge:className,text=...` ``        | Renders a badge                     |
 | `` `pronounce:word` ``                  | Renders inline code style           |
 | `` `img:...` ``                         | Renders ArticleImage component      |
 | Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title |
@@ -161,7 +161,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── package.json                     # Manifest, pinned versions, scripts, packageManager (pnpm)
 ├── pnpm-lock.yaml                   # pnpm lockfile
 ├── pnpm-workspace.yaml              # pnpm settings: saveExact, allowBuilds
-├── next.config.ts                   # Next.js config: content-collections + flowbite plugins, image remotePatterns
+├── next.config.ts                   # Next.js config: content-collections plugin, image remotePatterns
 ├── content-collections.ts           # Defines all 4 content collections (articles, scribbles, courses, resume)
 ├── tsconfig.json                    # TS config; path aliases: @/* → root, content-collections → .content-collections/generated
 ├── proxy.ts                         # Next.js middleware: /about → /resume redirect
@@ -170,9 +170,9 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── .env.example                     # Documents required env vars
 │
 ├── app/                             # Next.js App Router
-│   ├── layout.tsx                   # Root layout: ThemeProvider, fonts, GA, cookie banner
+│   ├── layout.tsx                   # Root layout: theme-mode script, fonts, GA, cookie banner
 │   ├── page.tsx                     # Home page: hero, tag categories, featured articles
-│   ├── globals.css
+│   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), article styles
 │   ├── sitemap.ts                   # Dynamic sitemap
 │   ├── blog/
 │   │   ├── page.tsx                 # Full article list
@@ -205,7 +205,12 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── comments.tsx                 # Utterances comment widget
 │   ├── mermaid.tsx                  # Mermaid diagram renderer
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
-│   └── theme.ts                     # Flowbite theme configuration
+│   ├── button.tsx                   # Primary button
+│   ├── badge.tsx                    # Small label/tag badge
+│   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)
+│   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
+│   ├── spinner.tsx                  # Loading spinner
+│   └── accordion.tsx                # Accordion with independently opening panels (tags page)
 │
 ├── lib/                             # Server-side data access and utilities
 │   ├── articles.ts                  # getArticles(), getArticlesByYear(), getArticlesByYearOrSlug()
@@ -214,10 +219,12 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── resume.ts                    # getResume(), getResumeBySlug()
 │   ├── tags.ts                      # getTags(), prettifyTag(), getByTag()
 │   ├── config.ts                    # Env var constants (Algolia, website URL, IS_DEV)
+│   ├── theme-mode.ts                # Light/dark/auto mode helpers + pre-paint script for <head>
 │   └── utils.ts                     # cn(), toDateString(), extractExcerpt(), toHeroImageUrl(), slugify(), getPageMetadata()
 │
 ├── hooks/
-│   └── use-click-outside.tsx        # useClickOutside() — outside click detection
+│   ├── use-click-outside.tsx        # useClickOutside() — outside click detection
+│   └── use-theme-mode.ts            # useThemeMode() — mode, computedMode, setMode, toggleMode
 │
 ├── data/                            # Static content (processed by content-collections at build time)
 │   ├── sidebar.ts                   # sidebarItems array + getGroup() helper

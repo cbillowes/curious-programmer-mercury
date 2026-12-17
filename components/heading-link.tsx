@@ -1,8 +1,8 @@
 import { ReactNode, useState } from "react";
-import { Tooltip } from "flowbite-react";
 import { FaLink } from "react-icons/fa6";
 
 import { cn } from "@/lib/utils";
+import { Tooltip } from "@/components/tooltip";
 
 export function getHeadingId(children: string | ReactNode) {
   return typeof children === "string"

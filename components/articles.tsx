@@ -2,7 +2,6 @@
 
 import NextLink from "next/link";
 import { Article, Course, Scribble } from "@/.content-collections/generated";
-import { Tooltip } from "flowbite-react";
 import { FaArrowRight, FaStar } from "react-icons/fa6";
 
 import { getCoursePageBySlug } from "@/lib/courses";
@@ -11,6 +10,7 @@ import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
 import { Ribbon } from "@/components/ribbon";
 import { Thumbnail } from "@/components/thumbnail";
+import { Tooltip } from "@/components/tooltip";
 import { Type } from "@/components/type";
 
 export function Articles({

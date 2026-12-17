@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "flowbite-react";
 
 import { IS_DEV } from "@/lib/config";
+import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";

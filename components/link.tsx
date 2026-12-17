@@ -3,22 +3,16 @@
 import { ComponentProps } from "react";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-import { Tooltip as FlowbiteTooltip } from "flowbite-react";
 import NProgress from "nprogress";
 import { RiExternalLinkLine } from "react-icons/ri";
 
 import { cn } from "@/lib/utils";
+import { Tooltip } from "@/components/tooltip";
 
 type Props = ComponentProps<"a"> & {
   hideExternal?: boolean;
   showTooltip?: boolean;
 };
-
-function Tooltip(props: { content?: React.ReactNode; children: React.ReactNode }) {
-  const { content, children } = props;
-  if (!content) return <>{children}</>;
-  return <FlowbiteTooltip content={content}>{children}</FlowbiteTooltip>;
-}
 
 export function Link(props: Props) {
   const router = useRouter();

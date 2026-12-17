@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useThemeMode } from "flowbite-react";
+import { useThemeMode } from "@/hooks/use-theme-mode";
 import GitHubButton from "react-github-btn";
 
 import { ImageContainer } from "@/components/image-container";

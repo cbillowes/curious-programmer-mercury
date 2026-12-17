@@ -2,12 +2,11 @@ import { Suspense } from "react";
 import { Fira_Code, Open_Sans } from "next/font/google";
 import { cookies } from "next/headers";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { ThemeModeScript, ThemeProvider } from "flowbite-react";
 
+import { THEME_MODE_SCRIPT } from "@/lib/theme-mode";
 import { CookieBanner } from "@/components/cookie-banner";
 import { ProgressBar } from "@/components/progress-bar";
 import { ScrollProgress } from "@/components/scroll-progress";
-import { flowbiteTheme } from "@/components/theme";
 import { WebVitals } from "@/app/web-vitals";
 
 import "./globals.css";
@@ -33,15 +32,14 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <ThemeModeScript />
+        {/* Sets the `dark` class before the first paint to avoid a flash of the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_MODE_SCRIPT }} />
       </head>
       <body className={`${openSans.variable} ${firaCode.variable} antialiased`}>
         <Suspense fallback={null}>
           <ProgressBar>
-            <ThemeProvider theme={flowbiteTheme}>
-              <ScrollProgress>{children}</ScrollProgress>
-              <CookieBanner value={cookieConsent?.value} />
-            </ThemeProvider>
+            <ScrollProgress>{children}</ScrollProgress>
+            <CookieBanner value={cookieConsent?.value} />
           </ProgressBar>
         </Suspense>
       </body>

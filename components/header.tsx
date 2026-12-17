@@ -3,7 +3,7 @@
 import { ReactNode, useState } from "react";
 import { getGroup, sidebarItems } from "@/data/sidebar";
 import { useClickOutside } from "@/hooks/use-click-outside";
-import { useThemeMode } from "flowbite-react";
+import { useThemeMode } from "@/hooks/use-theme-mode";
 import { FaCode, FaMoon, FaSun } from "react-icons/fa6";
 import { HiMenuAlt1 } from "react-icons/hi";
 import { MdClose } from "react-icons/md";
@@ -68,7 +68,6 @@ function MenuItemDropdown({
           expand ? "bg-gray-100 dark:bg-gray-700" : "hover:bg-gray-100 dark:hover:bg-gray-700",
         )}
         aria-controls={id}
-        data-collapse-toggle={id}
         onClick={() => setExpand(!expand)}
       >
         {icon}

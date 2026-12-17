@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useThemeMode } from "flowbite-react";
+import { useThemeMode } from "@/hooks/use-theme-mode";
 import mermaid from "mermaid";
 
 export function Mermaid({ content }: { content: string }) {

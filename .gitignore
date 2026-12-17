@@ -42,7 +42,6 @@ yarn-error.log*
 next-env.d.ts
 
 .content-collections
-.flowbite-react
 
 # Local Netlify folder
 .netlify

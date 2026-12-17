@@ -2,12 +2,12 @@
 
 import { ReactNode, useState } from "react";
 import { Resume } from "@/.content-collections/generated";
-import { Button } from "flowbite-react";
 import { FaCode, FaGraduationCap, FaMicrophone, FaPaperclip, FaRegComment } from "react-icons/fa";
 import { FaApple, FaLinux, FaPrint, FaWindows } from "react-icons/fa6";
 
 import { getResume } from "@/lib/resume";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/button";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 

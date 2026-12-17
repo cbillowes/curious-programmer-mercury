@@ -1,4 +1,4 @@
-import { Spinner } from "flowbite-react";
+import { Spinner } from "@/components/spinner";
 
 export default function Loading() {
   // Shown while a route segment suspends.

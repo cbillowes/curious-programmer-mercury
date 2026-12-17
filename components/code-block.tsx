@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, useThemeMode } from "flowbite-react";
+import { useThemeMode } from "@/hooks/use-theme-mode";
 import { BiCheck, BiCopy } from "react-icons/bi";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { materialDark, materialLight } from "react-syntax-highlighter/dist/esm/styles/prism";
 
+import { Badge } from "@/components/badge";
 import { Mermaid } from "@/components/mermaid";
 
 export function CodeBlock({

@@ -1,7 +1,7 @@
 import { Article, Course, Scribble } from "@/.content-collections/generated";
-import { Badge } from "flowbite-react";
 
 import { cn, slugifyTag } from "@/lib/utils";
+import { Badge } from "@/components/badge";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";

@@ -2,8 +2,6 @@
 
 import { ReactNode, useState } from "react";
 import { Article, Course, Resume, Scribble } from "@/.content-collections/generated";
-import { useClickOutside } from "@/hooks/use-click-outside";
-import { Modal, ModalBody, ModalHeader, Tooltip } from "flowbite-react";
 import { FaBook } from "react-icons/fa6";
 import { MdOutlineSchool } from "react-icons/md";
 import { RiArticleLine, RiPagesLine } from "react-icons/ri";
@@ -15,10 +13,12 @@ import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Markdown } from "@/components/markdown";
 import { Metadata } from "@/components/metadata";
+import { Modal, ModalBody, ModalHeader } from "@/components/modal";
 import { ShareWidget } from "@/components/share";
 import { StickyHeader } from "@/components/sticky-header";
 import { Summary } from "@/components/summary";
 import { Tags } from "@/components/tags";
+import { Tooltip } from "@/components/tooltip";
 
 type IconProps = {
   icon: string;
@@ -183,8 +183,6 @@ function PageTitle({ children }: { children: React.ReactNode }) {
 
 function TableOfContents({ course }: { course: Course }) {
   const [isOpen, setIsOpen] = useState(false);
-  const modalRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false));
-
   return (
     <div>
       <div
@@ -195,7 +193,7 @@ function TableOfContents({ course }: { course: Course }) {
         <FaBook />
         Table of Contents
       </div>
-      <Modal ref={modalRef} show={isOpen} size="lg" onClose={() => setIsOpen(false)}>
+      <Modal show={isOpen} size="lg" onClose={() => setIsOpen(false)}>
         <ModalHeader>Table of Contents</ModalHeader>
         <ModalBody className="max-h-96">
           {course.pages?.map((page, index) => (
@@ -235,7 +233,7 @@ export function ArticleContent({ article }: { article: Article }) {
     previous,
   } = article;
   return (
-    <article className="format format-sm sm:format-base lg:format-lg format-blue dark:format-invert mx-auto w-full">
+    <article className="mx-auto w-full">
       <Navigation previous={previous} next={next} />
       <header className="mb-2 lg:mb-4">
         <Type type={type} to="/blog" number={number} featured={featured} />
@@ -292,7 +290,7 @@ export function ScribbleContent({ scribble }: { scribble: Scribble }) {
   const { type, slug, number, title, tags, timeToRead, date, content, devTo, next, previous } =
     scribble;
   return (
-    <article className="format format-sm sm:format-base lg:format-lg format-blue dark:format-invert mx-auto w-full">
+    <article className="mx-auto w-full">
       <Navigation previous={previous} next={next} />
       <header className="mb-2 lg:mb-4">
         <Type type={type} to="/scribbles" number={number} />
@@ -332,7 +330,7 @@ export function CourseContent({ course }: { course: Course }) {
     previous,
   } = course;
   return (
-    <article className="format format-sm sm:format-base lg:format-lg format-blue dark:format-invert mx-auto w-full">
+    <article className="mx-auto w-full">
       <Navigation previous={previous} next={next} />
       <header className="mb-2 lg:mb-4">
         <Type type={type} to="/courses" number={number} />
@@ -399,7 +397,7 @@ export function CoursePageContent({ coursePage, course }: { coursePage: Course; 
     previous,
   } = coursePage;
   return (
-    <article className="format format-sm sm:format-base lg:format-lg format-blue dark:format-invert mx-auto w-full">
+    <article className="mx-auto w-full">
       <Navigation previous={previous} next={next} />
       {number && title && type && (
         <PageStickyHeader

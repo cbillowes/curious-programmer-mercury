@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "flowbite-react";
 import * as emoji from "node-emoji";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
@@ -9,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/alert";
 import { ArticleImage } from "@/components/article-image";
+import { Badge } from "@/components/badge";
 import { CodeBlock, CodeInline } from "@/components/code-block";
 import { GifPlayer } from "@/components/gif-player";
 import { getHeadingId, HeadingLink } from "@/components/heading-link";
@@ -144,7 +144,7 @@ export function Markdown({ content }: { content: string }) {
               const [className, text] = attributes.split(",").map((s) => s.trim());
               return (
                 <Badge
-                  color={className}
+                  color={null}
                   className={cn("inline rounded-md px-2", className.replace("className=", ""))}
                 >
                   {text.replace("text=", "")}

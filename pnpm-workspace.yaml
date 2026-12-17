@@ -10,10 +10,6 @@ allowBuilds:
 # Security overrides, each scoped to the one package that pulls in the
 # vulnerable version. Drop an entry once its parent ships the fix itself.
 overrides:
-  # GHSA-ggr8-5vv4-36mx (stack exhaustion), fixed in 8. flowbite-react 0.12.17
-  # pins 7.1.5 but only calls deepmerge() and deepmergeCustom({ mergeOthers }),
-  # which 8.0.0 left unchanged.
-  flowbite-react>deepmerge-ts: 8.0.2
   # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, fixed in 11.0.8. nodemon 3.1.14
   # only calls minimatch(file, pattern, opts), which 11 kept.
   nodemon>minimatch: 11.0.10

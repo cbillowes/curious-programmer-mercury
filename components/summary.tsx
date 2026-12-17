@@ -1,31 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { useClickOutside } from "@/hooks/use-click-outside";
-import { Button, Modal, ModalBody, ModalHeader } from "flowbite-react";
 import { FaListOl } from "react-icons/fa6";
 import ReactMarkdown from "react-markdown";
 
+import { Button } from "@/components/button";
 import { getHeadingId, HeadingLink } from "@/components/heading-link";
+import { Modal, ModalBody, ModalHeader } from "@/components/modal";
 
 export function Summary({ summary, text }: { summary?: string; text: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const modalRef = useClickOutside<HTMLDivElement>(() => {
-    setIsOpen(false);
-  });
 
   return (
     <div>
       <Button onClick={() => setIsOpen(true)} className="fixed right-2 bottom-2 z-100 rounded-full">
         <FaListOl aria-label="Table of Contents" />
       </Button>
-      <Modal
-        ref={modalRef}
-        show={isOpen}
-        size="lg"
-        onClose={() => setIsOpen(false)}
-        className="z-100"
-      >
+      <Modal show={isOpen} size="lg" onClose={() => setIsOpen(false)} className="z-100">
         <ModalHeader>Table of Contents</ModalHeader>
         <ModalBody>
           <div className="mb-2">{summary}</div>
