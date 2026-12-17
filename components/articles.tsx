@@ -8,6 +8,7 @@ import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
 import { Ribbon } from "@/components/ribbon";
+import { TagBadges } from "@/components/tags";
 import { Thumbnail } from "@/components/thumbnail";
 import { Tooltip } from "@/components/tooltip";
 import { Type } from "@/components/type";
@@ -15,10 +16,16 @@ import { Type } from "@/components/type";
 export function Articles({
   data,
   showType,
+  showAuthor = true,
+  showTags = false,
   empty,
 }: {
   data: Article[] | Scribble[] | Course[];
   showType?: boolean;
+  /** Shows the author's photo and name above the date. */
+  showAuthor?: boolean;
+  /** Shows the article's tags below the summary. */
+  showTags?: boolean;
   empty?: React.ReactNode;
 }) {
   if (data.length === 0) {
@@ -81,26 +88,33 @@ export function Articles({
                   <Link href={slug}>{title}</Link>
                 </h3>
                 {courseTitle && <h4 className="my-2 font-bold">{courseTitle}</h4>}
-                <div className="flex items-center space-x-3">
-                  <ImageContainer
-                    width={48}
-                    height={48}
-                    className="rounded-full border-2 border-white"
-                    src="/headshot.webp"
-                    alt="Clarice Bouwer"
-                    priority={true}
-                    fill={false}
-                  />
-                  <div className="font-medium text-black dark:text-white">
-                    <div>Clarice Bouwer</div>
-                    <div className="text-sm font-normal text-gray-500 dark:text-gray-400">
-                      <Metadata date={date} timeToRead={timeToRead} type="article" />
+                {showAuthor ? (
+                  <div className="flex items-center space-x-3">
+                    <ImageContainer
+                      width={48}
+                      height={48}
+                      className="rounded-full border-2 border-white"
+                      src="/headshot.webp"
+                      alt="Clarice Bouwer"
+                      priority={true}
+                      fill={false}
+                    />
+                    <div className="font-medium text-black dark:text-white">
+                      <div>Clarice Bouwer</div>
+                      <div className="text-sm font-normal text-gray-500 dark:text-gray-400">
+                        <Metadata date={date} timeToRead={timeToRead} type="article" />
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="mb-3 text-sm">
+                    <Metadata date={date} timeToRead={timeToRead} type="article" />
+                  </div>
+                )}
                 <p className="mb-3 text-gray-500 dark:text-gray-400">
                   {abstract.length > 160 ? abstract.slice(0, 157) + "..." : abstract}
                 </p>
+                {showTags && <TagBadges tags={c.tags} className="mb-4" />}
                 <div className="flex items-center justify-start gap-2">
                   <Link
                     role="button"

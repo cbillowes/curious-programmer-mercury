@@ -1,5 +1,32 @@
-import { cn, slugify } from "@/lib/utils";
+import { cn, slugify, slugifyTag } from "@/lib/utils";
+import { Badge } from "@/components/badge";
 import { Link } from "@/components/link";
+
+/** A list of linked tag badges, as shown on article cards. */
+export function TagBadges({
+  tags,
+  max = 4,
+  className,
+}: {
+  tags?: string[];
+  /** The most tags to show. */
+  max?: number;
+  className?: string;
+}) {
+  if (!tags || tags.length === 0) return null;
+
+  return (
+    <ul className={cn("flex flex-wrap gap-2", className)} aria-label="Tags">
+      {tags.slice(0, max).map((tag) => (
+        <li key={tag}>
+          <Link href={slugifyTag(tag)}>
+            <Badge className="rounded-sm">#{tag}</Badge>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 type TagProps = {
   tag: string;

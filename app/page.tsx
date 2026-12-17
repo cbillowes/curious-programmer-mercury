@@ -194,7 +194,11 @@ export default function HomePage() {
             }
           />
           <FeaturedArticle article={leadArticle} />
-          <Articles data={featuredArticles.slice(0, FEATURED_GRID_SIZE)} />
+          <Articles
+            data={featuredArticles.slice(0, FEATURED_GRID_SIZE)}
+            showAuthor={false}
+            showTags={true}
+          />
         </section>
       )}
 

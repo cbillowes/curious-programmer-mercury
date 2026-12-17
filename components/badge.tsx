@@ -4,8 +4,9 @@ import { cn } from "@/lib/utils";
 
 const colors = {
   info: cn(
-    "bg-blue-100 text-blue-800 hover:bg-cyan-200 group-hover:bg-blue-200",
-    "dark:bg-blue-200 dark:text-blue-800 dark:hover:bg-cyan-300 dark:group-hover:bg-blue-300",
+    // A soft blue at rest, deepening on hover to a blue as strong as the site's pink.
+    "bg-blue-100 text-blue-800 transition-colors hover:bg-blue-700 hover:text-white",
+    "dark:bg-blue-900/60 dark:text-blue-200 dark:hover:bg-blue-700 dark:hover:text-white",
   ),
 };
 

@@ -2,12 +2,11 @@ import Image from "next/image";
 import { Article } from "@/.content-collections/generated";
 import { FaArrowRight, FaStar } from "react-icons/fa6";
 
-import { slugifyTag } from "@/lib/utils";
-import { Badge } from "@/components/badge";
 import { Credit } from "@/components/credit";
 import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
 import { Ribbon } from "@/components/ribbon";
+import { TagBadges } from "@/components/tags";
 
 /** A large, two-column card that puts a single featured article in the spotlight. */
 export function FeaturedArticle({ article }: { article: Article }) {
@@ -50,17 +49,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
           <Metadata date={date} timeToRead={timeToRead} type="article" />
         </div>
         <p className="text-gray-600 md:text-lg dark:text-gray-300">{abstract}</p>
-        {tags && tags.length > 0 && (
-          <ul className="flex flex-wrap gap-2" aria-label="Tags">
-            {tags.slice(0, 4).map((tag) => (
-              <li key={tag}>
-                <Link href={slugifyTag(tag)}>
-                  <Badge className="rounded-sm">#{tag}</Badge>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <TagBadges tags={tags} />
         <Link
           href={slug}
           title={`Read ${title}`}
