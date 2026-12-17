@@ -49,7 +49,8 @@ async function processImage(filename) {
 
     const outputs = [];
 
-    if (needsWebp) outputs.push(["webp", webpOut, sharp(buffer, { animated: true }).webp({ quality })]);
+    if (needsWebp)
+      outputs.push(["webp", webpOut, sharp(buffer, { animated: true }).webp({ quality })]);
     if (needsJpg) outputs.push(["jpg", jpgOut, sharp(buffer).jpeg({ quality })]);
 
     await Promise.all(
@@ -60,7 +61,9 @@ async function processImage(filename) {
       }),
     );
 
-    console.log(`✅ ${filename} → ${outputs.map(([fmt]) => `.${fmt}`).join(" + ") || "(skipped — already source format)"}`);
+    console.log(
+      `✅ ${filename} → ${outputs.map(([fmt]) => `.${fmt}`).join(" + ") || "(skipped — already source format)"}`,
+    );
   } catch (err) {
     console.error(`❌ Failed: ${filename}: ${err.message}`);
   }
