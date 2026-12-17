@@ -1,3 +1,3 @@
 #!/bin/bash
 
-npx ncu --upgrade && npm install
+pnpm dlx npm-check-updates --upgrade && pnpm install

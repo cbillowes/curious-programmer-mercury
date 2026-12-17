@@ -22,8 +22,8 @@ You should also ensure that the website is functional, responsive and accessible
 **After every update:**
 
 - Update the stack and project layout in AGENTS.md when changes are made to either.
-- Run `npm run format` to format all files.
-- Run `npm run lint` to check for linting errors.
+- Run `pnpm format` to format all files.
+- Run `pnpm lint` to check for linting errors.
 - Always lock dependencies in package.json to specific versions, never use version ranges (e.g., ^1.0.0 or ~1.0.0).
 
 ---
@@ -32,44 +32,45 @@ You should also ensure that the website is functional, responsive and accessible
 
 | Category            | Technology                       | Version        | Notes                                                                                                      |
 | ------------------- | -------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
-| Framework           | Next.js                          | 16.2.4         | App Router, TypeScript, React 19                                                                           |
-| Language            | TypeScript                       | 6              | Strict mode, target ES2017                                                                                 |
+| Framework           | Next.js                          | 16.5.1         | App Router, TypeScript, React 19                                                                           |
+| Package Manager     | pnpm                             | 12.8.1         | Pinned via `packageManager`; settings (`saveExact`, `allowBuilds`) in `pnpm-workspace.yaml`                |
+| Language            | TypeScript                       | 6.0.3          | Strict mode, target ES2017                                                                                 |
 | Styling             | Tailwind CSS                     | 4              | Via `@tailwindcss/postcss`                                                                                 |
 | UI Components       | Flowbite React                   | 0.12.17        | Theme configured in `components/theme.ts`                                                                  |
-| Content Management  | `@content-collections/core`      | 0.15.0         | Markdown files transformed at build time                                                                   |
+| Content Management  | `@content-collections/core`      | 0.15.2         | Markdown files transformed at build time                                                                   |
 | Markdown Rendering  | `react-markdown`                 | —              | With `remark-gfm` + `rehype-raw`; custom overrides in `components/markdown.tsx`                            |
 | Syntax Highlighting | `react-syntax-highlighter`       | —              | Used in `components/code-block.tsx`                                                                        |
-| Diagrams            | Mermaid                          | 11.14.0        | Via `components/mermaid.tsx`                                                                               |
-| Authentication      | Stack Auth (`@stackframe/stack`) | 2.8.84         | GitHub + Google OAuth providers                                                                            |
+| Diagrams            | Mermaid                          | 11.17.2        | Via `components/mermaid.tsx`                                                                               |
+| Authentication      | Stack Auth (`@stackframe/stack`) | 2.8.108        | GitHub + Google OAuth providers                                                                            |
 | Database            | Neon (PostgreSQL)                | —              | Via `@netlify/neon`; accessed through Drizzle ORM                                                          |
 | ORM                 | Drizzle ORM                      | 0.45.2         | Schema in `db/schema.ts`, migrations in `drizzle/`                                                         |
-| Search              | Algolia                          | —              | `algoliasearch` 5.50.2 + `@docsearch/react` 4.6.2 + `react-instantsearch`; indexed via `scripts/search.js` |
-| Analytics           | Google Analytics                 | —              | Via `@next/third-parties` 16.2.4                                                                           |
+| Search              | Algolia                          | —              | `algoliasearch` 5.55.2 + `@docsearch/react` 4.6.3 + `react-instantsearch`; indexed via `scripts/search.js` |
+| Analytics           | Google Analytics                 | —              | Via `@next/third-parties` 16.5.1                                                                           |
 | Comments            | Utterances                       | —              | Dynamically injected in `components/comments.tsx`; repo `cbillowes/curious-programmer-mercury`             |
-| SEO                 | `next-seo` + `next-sitemap`      | 7.2.0 / 4.2.3  | Plus native Next.js metadata API                                                                           |
-| Icons               | `react-icons`                    | 5.6.0          |                                                                                                            |
-| Data Fetching       | SWR                              | 2.4.1          |                                                                                                            |
+| SEO                 | `next-seo` + `next-sitemap`      | 6.8.0 / 4.2.3  | Plus native Next.js metadata API                                                                           |
+| Icons               | `react-icons`                    | 5.7.0          |                                                                                                            |
+| Data Fetching       | SWR                              | 2.4.2          |                                                                                                            |
 | Hosting             | Netlify                          | —              | Netlify Dev proxy, Netlify Neon database                                                                   |
 | Fonts               | Google Fonts                     | —              | Open Sans + Fira Code via `next/font/google`                                                               |
-| Linting             | ESLint                           | 9.39.4         | `eslint-config-next`                                                                                       |
+| Linting             | ESLint                           | 9.39.5         | `eslint-config-next`                                                                                       |
 | Formatting          | Prettier                         | —              | With `prettier-plugin-tailwindcss` + `@ianvs/prettier-plugin-sort-imports`                                 |
-| Validation          | Zod                              | 4.3.6          | Used in content-collections schema definitions                                                             |
-| Media Processing    | `sharp` + `ffmpeg`               | 0.34.2 / 0.0.4 | Via Node scripts in `scripts/`                                                                             |
+| Validation          | Zod                              | 4.6.7          | Used in content-collections schema definitions                                                             |
+| Media Processing    | `sharp` + `ffmpeg`               | 0.35.6 / 0.0.4 | Via Node scripts in `scripts/`                                                                             |
 
 ---
 
-## NPM Scripts
+## Scripts
 
-| Script                    | Purpose                                                 |
-| ------------------------- | ------------------------------------------------------- |
-| `npm run dev`             | Start dev server + nodemon image watcher (concurrently) |
-| `npm run build`           | Production build                                        |
-| `npm run start`           | Start production server                                 |
-| `npm run lint`            | Run ESLint                                              |
-| `npm run format`          | Format all files with Prettier                          |
-| `npm run format:check`    | Check formatting without writing                        |
-| `npm run search:index`    | Push content to Algolia (requires `.env.production`)    |
-| `npm run images:optimize` | Batch optimize images in `public/` to 80% quality       |
+| Script                 | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| `pnpm dev`             | Start dev server + nodemon image watcher (concurrently) |
+| `pnpm build`           | Production build                                        |
+| `pnpm start`           | Start production server                                 |
+| `pnpm lint`            | Run ESLint                                              |
+| `pnpm format`          | Format all files with Prettier                          |
+| `pnpm format:check`    | Check formatting without writing                        |
+| `pnpm search:index`    | Push content to Algolia (requires `.env.production`)    |
+| `pnpm images:optimize` | Batch optimize images in `public/` to 80% quality       |
 
 ---
 
@@ -148,7 +149,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 
 ## Key Conventions
 
-1. **Pinned dependencies** — no `^` or `~` ranges in `package.json`; always use exact versions.
+1. **Pinned dependencies** — no `^` or `~` ranges in `package.json`; always use exact versions (`saveExact` in `pnpm-workspace.yaml` does this for `pnpm add`).
 2. **Path alias** — `@/` maps to the project root (not `src/`).
 3. **Content alias** — `content-collections` maps to `.content-collections/generated` (build-time generated types).
 4. **`lib/` is for data access** — pure getter functions wrapping content-collections and the database.
@@ -167,7 +168,9 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 /
 ├── AGENTS.md                        # Agent instructions (this file)
 ├── README.md                        # Auth provider links + dev command
-├── package.json                     # Manifest, pinned versions, npm scripts
+├── package.json                     # Manifest, pinned versions, scripts, packageManager (pnpm)
+├── pnpm-lock.yaml                   # pnpm lockfile
+├── pnpm-workspace.yaml              # pnpm settings: saveExact, allowBuilds
 ├── next.config.ts                   # Next.js config: content-collections + flowbite plugins, image remotePatterns
 ├── content-collections.ts           # Defines all 4 content collections (articles, scribbles, courses, resume)
 ├── tsconfig.json                    # TS config; path aliases: @/* → root, content-collections → .content-collections/generated

@@ -10,5 +10,5 @@ Authentication is handled through <https://app.stack-auth.com/>
 - <https://docs.stack-auth.com/docs/concepts/auth-providers/google>
 
 ```bash
-npx netlify dev
+pnpm dlx netlify-cli dev
 ```

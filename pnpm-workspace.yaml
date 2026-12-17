@@ -1,0 +1,8 @@
+# Pin exact versions on `pnpm add` (no ^ or ~ ranges).
+saveExact: true
+
+# Install scripts pnpm may run. These are denied: both ship their native
+# binaries as optional platform packages, so the scripts only re-check them.
+allowBuilds:
+  esbuild: false
+  unrs-resolver: false
