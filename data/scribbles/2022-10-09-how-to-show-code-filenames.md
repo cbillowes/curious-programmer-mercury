@@ -60,12 +60,12 @@ Custom title gets injected and then needs to be styled. Example from docs:
 
 ## Usage
 
-````markdown
+`````markdown
 ````js:title=example-file.js
 alert('how cool is this!');
 ```.
 ````
-````
+`````
 
 > This plugin will parse the Markdown AST, pluck the title, and then “clean” the code snippet language for further processing.
 > In other words, the plugin will create the following structure, injecting a custom div with the title:
