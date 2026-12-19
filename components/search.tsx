@@ -1,161 +1,312 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
-import Link from "next/link";
+import {
+  KeyboardEvent as ReactKeyboardEvent,
+  ReactNode,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import NextLink from "next/link";
+import { useRouter } from "next/navigation";
 import { liteClient as algoliasearch } from "algoliasearch/lite";
+import NProgress from "nprogress";
 import { FaSearch } from "react-icons/fa";
-import { FaAlgolia } from "react-icons/fa6";
+import { FaAlgolia, FaArrowRight } from "react-icons/fa6";
 import { FiCommand } from "react-icons/fi";
 import {
+  Highlight,
   InstantSearch,
+  useHits,
   useInstantSearch,
   useSearchBox,
-  UseSearchBoxProps,
 } from "react-instantsearch";
 
 import { ALGOLIA_APP_ID, ALGOLIA_SEARCH_KEY } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { ImageContainer } from "@/components/image-container";
-import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/modal";
+import { Modal, ModalHeader } from "@/components/modal";
 import { Spinner } from "@/components/spinner";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_SEARCH_KEY);
 
-const alertColors = {
-  red: "border-red-500 bg-red-100 text-red-700 dark:bg-red-200 dark:text-red-800",
-  yellow: "border-yellow-500 bg-yellow-100 text-yellow-700 dark:bg-yellow-200 dark:text-yellow-800",
+/** Topics offered as one-click searches before anything is typed. */
+const SUGGESTIONS = ["Clojure", "React", "Next.js", "Git", "Productivity", "Mindset"];
+
+/** What a page is, from the start of its slug. */
+const TYPES = [
+  { prefix: "/blog/", label: "Article" },
+  { prefix: "/scribbles/", label: "Scribble" },
+  { prefix: "/courses/", label: "Course" },
+];
+
+/** The fields of a page in the search index that the results show. */
+type SearchFields = {
+  slug: string;
+  title: string;
+  abstract?: string;
+  excerpt?: string;
+  imageUrl?: string;
 };
 
-function SearchAlert({
-  color,
-  children,
-}: {
-  color: keyof typeof alertColors;
-  children: ReactNode;
-}) {
+type SearchHit = ReturnType<typeof useHits<SearchFields>>["items"][number];
+
+function getType(slug: string) {
+  return TYPES.find(({ prefix }) => slug.startsWith(prefix))?.label;
+}
+
+function Kbd({ children }: { children: ReactNode }) {
   return (
-    <div
-      role="alert"
-      className={cn("flex flex-col gap-2 rounded-lg p-4 text-sm", alertColors[color])}
-    >
-      <div className="flex items-center">
-        <div>{children}</div>
-      </div>
-    </div>
+    <kbd className="inline-flex min-w-5 items-center justify-center rounded border border-gray-200 bg-gray-50 px-1 font-sans text-[0.7rem] text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300">
+      {children}
+    </kbd>
   );
 }
 
 function Hit({
   hit,
+  id,
+  active,
+  onActivate,
   onNavigate,
 }: {
-  hit: {
-    slug: string;
-    title: string;
-    abstract?: string;
-    imageUrl?: string;
-    excerpt?: string;
-    tags?: string[];
-  };
+  hit: SearchHit;
+  id: string;
+  active: boolean;
+  onActivate: () => void;
   onNavigate: () => void;
 }) {
-  const { slug, imageUrl, title, abstract, excerpt, tags } = hit;
+  const { slug, imageUrl, abstract, excerpt } = hit;
+  const type = getType(slug);
+
   return (
-    <div>
-      <Link href={slug} onClick={onNavigate}>
-        <div className="mb-2 flex cursor-pointer items-center gap-4 rounded-lg py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
-          {imageUrl && (
-            <ImageContainer
-              width={200}
-              height={80}
-              className="hidden rounded-md md:block"
-              src={imageUrl}
-              alt={title}
-              priority={true}
-              fill={true}
-            />
+    <li id={id} role="option" aria-selected={active} onMouseMove={onActivate}>
+      <NextLink
+        href={slug}
+        tabIndex={-1}
+        onClick={onNavigate}
+        className={cn(
+          "flex items-center gap-4 rounded-lg p-3 transition-colors",
+          active && "bg-gray-100 dark:bg-gray-700/60",
+        )}
+      >
+        {imageUrl && (
+          <ImageContainer
+            width={96}
+            height={56}
+            src={imageUrl}
+            alt=""
+            containerClassName="hidden shrink-0 overflow-hidden rounded-md bg-gray-100 sm:block dark:bg-gray-700"
+          />
+        )}
+        <div className="min-w-0 flex-1">
+          {type && (
+            <p className="text-xs font-semibold tracking-wide text-accent uppercase">{type}</p>
           )}
-          <div>
-            <h2 className="text-lg font-bold text-pink-600">{title}</h2>
-            <p className="text-gray-700 dark:text-gray-300">
-              {(abstract ?? excerpt)?.substring(0, 250)}
+          <p className="font-semibold text-gray-900 dark:text-white">
+            <Highlight
+              hit={hit}
+              attribute="title"
+              classNames={{
+                highlighted:
+                  "rounded-sm bg-yellow-200 text-inherit dark:bg-yellow-400/30 dark:text-white",
+              }}
+            />
+          </p>
+          {(abstract ?? excerpt) && (
+            <p className="mt-0.5 line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
+              {abstract ?? excerpt}
             </p>
-            <div>
-              {tags?.map((tag) => (
-                <span key={tag} className="mr-2 text-sm text-gray-500 dark:text-gray-400">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
-      </Link>
-    </div>
+        <FaArrowRight
+          aria-hidden="true"
+          className={cn(
+            "hidden shrink-0 text-gray-400 sm:block dark:text-gray-500",
+            !active && "invisible",
+          )}
+        />
+      </NextLink>
+    </li>
   );
 }
 
-function CustomSearchBox(props: UseSearchBoxProps & { onNavigate: () => void }) {
-  const { onNavigate } = props;
-  const { query, refine } = useSearchBox(props);
-  const { status, error, results } = useInstantSearch();
+function SearchPanel({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
+  const { query, refine } = useSearchBox();
+  const { status, error } = useInstantSearch();
+  const { items } = useHits<SearchFields>();
   const [inputValue, setInputValue] = useState(query);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const listId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const optionId = (index: number) => `${listId}-option-${index}`;
+
+  const hasQuery = inputValue.trim().length > 0;
+  const hits = hasQuery ? items : [];
+  const isLoading = ["loading", "stalled"].includes(status);
+  const active = Math.min(activeIndex, Math.max(hits.length - 1, 0));
+  const activeId = hits.length > 0 ? optionId(active) : undefined;
+
+  useEffect(() => {
+    if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
+  }, [activeId]);
+
+  function search(value: string) {
+    setInputValue(value);
+    setActiveIndex(0);
+    refine(value);
+  }
+
+  // On the document, not the input: a click in the panel, such as on a
+  // suggestion that then disappears, can take focus away from the input.
+  const onArrowKey = useEffectEvent((event: KeyboardEvent) => {
+    if (hits.length === 0 || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
+    event.preventDefault();
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    setActiveIndex((active + step + hits.length) % hits.length);
+    inputRef.current?.focus();
+  });
+
+  useEffect(() => {
+    document.addEventListener("keydown", onArrowKey);
+    return () => document.removeEventListener("keydown", onArrowKey);
+  }, []);
+
+  function onKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.key !== "Enter" || hits.length === 0) return;
+    event.preventDefault();
+    NProgress.start();
+    router.push(hits[active].slug);
+    onClose();
+  }
 
   return (
-    <div className="w-full">
-      <div role="search" className="relative mb-4 flex w-full items-center gap-2">
-        <div className="flex w-full items-center gap-2">
-          <div className="flex w-full">
-            <div className="relative w-full">
-              <input
-                aria-label="Search"
-                autoComplete="off"
-                autoCorrect="on"
-                autoCapitalize="off"
-                placeholder="Search for something…"
-                spellCheck={false}
-                maxLength={512}
-                type="search"
-                className={cn(
-                  "block w-full rounded-lg border p-2.5 text-sm",
-                  "border-gray-300 bg-gray-50 text-gray-900 placeholder-gray-500",
-                  "dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400",
-                  "focus:border-primary-500 focus:ring-1 focus:ring-primary-500 focus:outline-none",
-                  "dark:focus:border-primary-500 dark:focus:ring-primary-500",
-                )}
-                value={inputValue}
-                onChange={(event) => {
-                  setInputValue(event.currentTarget.value);
-                  refine(event.currentTarget.value);
-                }}
-                autoFocus
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    refine(inputValue);
-                  }
-                }}
-              />
-            </div>
-          </div>
-        </div>
+    <>
+      <div
+        role="search"
+        className="flex items-center gap-3 border-b border-gray-200 px-4 dark:border-gray-700"
+      >
+        <FaSearch aria-hidden="true" className="shrink-0 text-gray-400" />
+        <input
+          ref={inputRef}
+          role="combobox"
+          aria-label="Search the blog"
+          aria-expanded={hits.length > 0}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={activeId}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="search"
+          maxLength={512}
+          placeholder="Search articles, scribbles and courses…"
+          className="min-w-0 flex-1 bg-transparent py-4 text-base text-gray-900 placeholder-gray-400 outline-none dark:text-white dark:placeholder-gray-500"
+          value={inputValue}
+          onChange={(event) => search(event.currentTarget.value)}
+          onKeyDown={onKeyDown}
+          autoFocus
+        />
+        {hasQuery && isLoading && <Spinner aria-label="Searching" className="size-4" />}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close search"
+          className="rounded focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
+        >
+          <Kbd>Esc</Kbd>
+        </button>
       </div>
-      {["loading", "stalled"].includes(status) ? (
-        <Spinner aria-label="Loading..." className="flex w-full items-center justify-center" />
-      ) : (
-        <div>
-          {error && <SearchAlert color="red">Error: {error.message}</SearchAlert>}
-          {results && results.hits.length === 0 && (
-            <SearchAlert color="yellow">No results found.</SearchAlert>
-          )}
-          {results && results.hits.length > 0 && (
-            <div className="mb-8 max-h-80 overflow-scroll">
-              {results.hits.map((hit) => (
-                <Hit key={hit.objectID} hit={hit} onNavigate={onNavigate} />
+
+      <div className="min-h-0 flex-1 overflow-y-auto p-2 md:max-h-[60vh]">
+        {!hasQuery && (
+          <div className="px-3 py-6 text-center">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Type to search, or try one of these:
+            </p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-2">
+              {SUGGESTIONS.map((suggestion) => (
+                <li key={suggestion}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      search(suggestion);
+                      inputRef.current?.focus();
+                    }}
+                    className="rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700 transition-colors hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:border-gray-700 dark:text-gray-300"
+                  >
+                    {suggestion}
+                  </button>
+                </li>
               ))}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+            </ul>
+          </div>
+        )}
+
+        {hasQuery && error && (
+          <p role="alert" className="px-3 py-6 text-center text-sm text-red-600 dark:text-red-400">
+            Search isn’t working right now: {error.message}
+          </p>
+        )}
+
+        {hasQuery && !error && !isLoading && hits.length === 0 && (
+          <div className="px-3 py-8 text-center">
+            <p className="font-medium text-gray-900 dark:text-white">
+              No results for “{inputValue.trim()}”
+            </p>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+              Try different words, or{" "}
+              <NextLink
+                href="/tags"
+                onClick={onClose}
+                className="font-medium text-accent hover:text-accent/75"
+              >
+                browse by tag
+              </NextLink>
+              .
+            </p>
+          </div>
+        )}
+
+        {hits.length > 0 && (
+          <ul id={listId} role="listbox" aria-label="Search results">
+            {hits.map((hit, index) => (
+              <Hit
+                key={hit.objectID}
+                hit={hit}
+                id={optionId(index)}
+                active={index === active}
+                onActivate={() => setActiveIndex(index)}
+                onNavigate={onClose}
+              />
+            ))}
+          </ul>
+        )}
+
+        <p aria-live="polite" className="sr-only">
+          {hasQuery && !isLoading && `${hits.length} ${hits.length === 1 ? "result" : "results"}`}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 border-t border-gray-200 px-4 py-2.5 text-xs text-gray-500 dark:border-gray-700 dark:text-gray-400">
+        <p className="hidden items-center gap-3 sm:flex">
+          <span className="flex items-center gap-1">
+            <Kbd>↑</Kbd>
+            <Kbd>↓</Kbd> to move
+          </span>
+          <span className="flex items-center gap-1">
+            <Kbd>↵</Kbd> to open
+          </span>
+        </p>
+        <p className="ml-auto flex items-center gap-1">
+          Search by <FaAlgolia aria-hidden="true" /> Algolia
+        </p>
+      </div>
+    </>
   );
 }
 
@@ -187,18 +338,13 @@ export function Search() {
         </div>
         <FaSearch />
       </button>
-      <Modal show={isOpen} onClose={() => setIsOpen(false)} className="text-black dark:text-white">
-        <ModalHeader className="border-gray-200 pb-0 dark:border-gray-800">
-          Search for something
-        </ModalHeader>
-        <ModalBody className="max-h-[400px] overflow-hidden px-4 py-2 pb-8">
-          <CustomSearchBox onNavigate={() => setIsOpen(false)} />
-        </ModalBody>
-        <ModalFooter className="px-4 py-4">
-          <p className="text-md flex w-full items-center justify-end gap-1 text-gray-500 dark:text-gray-400">
-            Powered by <FaAlgolia /> AlgoliaSearch
-          </p>
-        </ModalFooter>
+      <Modal
+        show={isOpen}
+        onClose={() => setIsOpen(false)}
+        className="z-110 items-start md:pt-[12vh]"
+      >
+        <ModalHeader className="sr-only">Search</ModalHeader>
+        <SearchPanel onClose={() => setIsOpen(false)} />
       </Modal>
     </InstantSearch>
   );

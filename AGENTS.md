@@ -204,7 +204,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── preview.tsx                  # Article card/preview
 │   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
-│   ├── search.tsx                   # Algolia InstantSearch widget
+│   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget
 │   ├── mermaid.tsx                  # Mermaid diagram renderer
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
