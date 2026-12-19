@@ -1,5 +1,7 @@
 import { allResumes, Resume } from "content-collections";
 
+import { getTagLinks } from "./tags";
+
 /** The year my professional career started, used to count years of experience. */
 export const CAREER_START_YEAR = 2005;
 
@@ -141,6 +143,8 @@ export type ResumeEntryDetail = {
   /** The image used when the page is shared. */
   share: string;
   content: string;
+  /** Links to the blog's tag pages for the content's tags that are also blog tags. */
+  tagLinks: Record<string, string>;
   /** The next more recent entry in the same category. */
   newer?: ResumeEntry;
   /** The next older entry in the same category. */
@@ -149,6 +153,13 @@ export type ResumeEntryDetail = {
 
 function normalise(text: string) {
   return text.replace(/\s+/g, " ").trim();
+}
+
+/** The tags listed by the content's `tags:` directives. */
+function getContentTags(content: string) {
+  return [...content.matchAll(/`tags:([^`]*)`/g)].flatMap(([, list]) =>
+    list.split(",").map((tag) => tag.trim()),
+  );
 }
 
 /** A resume entry with its content and neighbours, for its own page. */
@@ -182,6 +193,7 @@ export function getResumeEntry(slug: string): ResumeEntryDetail | undefined {
     website,
     share: resume.share,
     content: resume.content,
+    tagLinks: getTagLinks(getContentTags(resume.content)),
     newer: index > 0 ? siblings[index - 1] : undefined,
     older: index >= 0 ? siblings[index + 1] : undefined,
   };

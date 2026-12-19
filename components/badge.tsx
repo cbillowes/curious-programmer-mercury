@@ -8,6 +8,8 @@ const colors = {
     "bg-blue-100 text-blue-800 transition-colors hover:bg-blue-700 hover:text-white",
     "dark:bg-blue-900/60 dark:text-blue-200 dark:hover:bg-blue-700 dark:hover:text-white",
   ),
+  // Quiet grey for a badge that leads nowhere.
+  muted: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
 };
 
 type Props = Omit<ComponentProps<"span">, "color"> & {

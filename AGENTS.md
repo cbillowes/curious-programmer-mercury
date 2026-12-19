@@ -224,7 +224,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
-│   ├── tags.ts                      # getTags(), prettifyTag(), getByTag()
+│   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()
 │   ├── config.ts                    # Env var constants (Algolia, website URL)
 │   ├── fonts.ts                     # Open Sans + Fira Code font definitions, shared by the root layout and global error
 │   ├── theme-mode.ts                # Light/dark/auto mode helpers + pre-paint script for <head>

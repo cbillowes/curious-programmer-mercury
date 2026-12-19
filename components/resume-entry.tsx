@@ -110,7 +110,7 @@ function NeighbourLink({
 }
 
 export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
-  const { entry, lead, website, content, newer, older } = detail;
+  const { entry, lead, website, content, tagLinks, newer, older } = detail;
   const { category, title, subtitle, dates, tech } = entry;
   const { icon: CategoryIcon, label, dot, text } = getCategoryStyle(category);
   const isTestimonial = category === "Testimonial";
@@ -224,7 +224,7 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
               <CategoryIcon />
             </span>
             <blockquote className="text-lg leading-relaxed text-gray-800 italic md:text-xl dark:text-gray-200 [&_p+p]:mt-4">
-              <Markdown content={content} />
+              <Markdown content={content} tagLinks={tagLinks} />
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3">
               <Logo entry={entry} size={48} />
@@ -248,7 +248,7 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
               {lead}
             </p>
           )}
-          <Markdown content={content} />
+          <Markdown content={content} tagLinks={tagLinks} />
         </section>
       )}
 

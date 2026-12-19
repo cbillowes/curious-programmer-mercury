@@ -38,10 +38,23 @@ function YouTubeEmbed({ url }: { url: string }) {
   );
 }
 
-function Tag({ tag }: { tag: string }) {
+/**
+ * A tag from a `tags:` directive. Given `tagLinks`, a tag that is a tag on the
+ * blog links to its tag page, and any other tag is grey.
+ */
+function Tag({ tag, tagLinks }: { tag: string; tagLinks?: Record<string, string> }) {
+  const href = tagLinks?.[tag];
   return (
     <li className="m-0! list-none! p-0! leading-none!">
-      <Badge className="rounded-sm">{tag}</Badge>
+      {href ? (
+        <Link href={href} className="print:no-underline! print:after:hidden!">
+          <Badge className="rounded-sm">{tag}</Badge>
+        </Link>
+      ) : (
+        <Badge color={tagLinks ? "muted" : "info"} className="rounded-sm">
+          {tag}
+        </Badge>
+      )}
     </li>
   );
 }
@@ -58,7 +71,13 @@ function getTitleFromClassName(className: string | undefined) {
   return match ? match[1] : "";
 }
 
-export function Markdown({ content }: { content: string }) {
+type MarkdownProps = {
+  content: string;
+  /** Links for the tags of `tags:` directives, keyed by tag; when given, other tags are grey. */
+  tagLinks?: Record<string, string>;
+};
+
+export function Markdown({ content, tagLinks }: MarkdownProps) {
   const processedContent = emoji.emojify(content);
 
   return (
@@ -134,7 +153,7 @@ export function Markdown({ content }: { content: string }) {
               return (
                 <ul className="my-4! ml-0! flex flex-wrap gap-2">
                   {tags.map((tag) => (
-                    <Tag key={tag.trim()} tag={tag.trim()} />
+                    <Tag key={tag.trim()} tag={tag.trim()} tagLinks={tagLinks} />
                   ))}
                 </ul>
               );
