@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { Fira_Code, Open_Sans } from "next/font/google";
 import { cookies } from "next/headers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
+import { fontVariables } from "@/lib/fonts";
 import { THEME_MODE_SCRIPT } from "@/lib/theme-mode";
 import { CookieBanner } from "@/components/cookie-banner";
 import { ProgressBar } from "@/components/progress-bar";
@@ -10,16 +10,6 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { WebVitals } from "@/app/web-vitals";
 
 import "./globals.css";
-
-const openSans = Open_Sans({
-  variable: "--font-open-sans",
-  subsets: ["latin"],
-});
-
-const firaCode = Fira_Code({
-  variable: "--font-fira-code",
-  subsets: ["latin"],
-});
 
 export default async function RootLayout({
   children,
@@ -35,7 +25,7 @@ export default async function RootLayout({
         {/* Sets the `dark` class before the first paint to avoid a flash of the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_MODE_SCRIPT }} />
       </head>
-      <body className={`${openSans.variable} ${firaCode.variable} antialiased`}>
+      <body className={`${fontVariables} antialiased`}>
         <Suspense fallback={null}>
           <ProgressBar>
             <ScrollProgress>{children}</ScrollProgress>

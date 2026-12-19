@@ -49,7 +49,7 @@ You should also ensure that the website is functional, responsive and accessible
 | SEO                 | Next.js metadata API        | —       | Native `metadata`/`generateMetadata` + `app/sitemap.ts`                                                 |
 | Icons               | `react-icons`               | 5.7.0   |                                                                                                         |
 | Hosting             | Netlify                     | —       | Netlify Dev proxy                                                                                       |
-| Fonts               | Google Fonts                | —       | Open Sans + Fira Code via `next/font/google`                                                            |
+| Fonts               | Google Fonts                | —       | Open Sans + Fira Code via `next/font/google`, defined in `lib/fonts.ts`                                 |
 | Linting             | ESLint                      | 9.39.5  | `eslint-config-next`                                                                                    |
 | Formatting          | Prettier                    | —       | With `prettier-plugin-tailwindcss` + `@ianvs/prettier-plugin-sort-imports`                              |
 | Validation          | Zod                         | 4.6.7   | Used in content-collections schema definitions                                                          |
@@ -169,6 +169,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │
 ├── app/                             # Next.js App Router
 │   ├── layout.tsx                   # Root layout: theme-mode script, fonts, GA, cookie banner
+│   ├── error.tsx                    # Route error boundary: ErrorMessage inside the site header and footer
+│   ├── global-error.tsx             # Root layout error boundary: own document, styles, fonts and theme
 │   ├── page.tsx                     # Home page: short intro, lead + grid of featured articles, topics
 │   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), article styles
 │   ├── sitemap.ts                   # Dynamic sitemap
@@ -212,6 +214,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
 │   ├── accordion.tsx                # Accordion with independently opening panels (tags page)
+│   ├── error.tsx                    # ErrorMessage: error page content with retry, home link and error reference
 │   ├── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
 │   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
@@ -222,7 +225,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
 │   ├── tags.ts                      # getTags(), prettifyTag(), getByTag()
-│   ├── config.ts                    # Env var constants (Algolia, website URL, IS_DEV)
+│   ├── config.ts                    # Env var constants (Algolia, website URL)
+│   ├── fonts.ts                     # Open Sans + Fira Code font definitions, shared by the root layout and global error
 │   ├── theme-mode.ts                # Light/dark/auto mode helpers + pre-paint script for <head>
 │   └── utils.ts                     # cn(), toDateString(), extractExcerpt(), toHeroImageUrl(), slugify(), getPageMetadata()
 │
