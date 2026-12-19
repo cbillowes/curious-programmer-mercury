@@ -2,6 +2,7 @@ import { FaArrowLeft, FaArrowRight, FaGlobe } from "react-icons/fa6";
 
 import type { ResumeEntry, ResumeEntryDetail } from "@/lib/resume";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/badge";
 import { PageTitle } from "@/components/content";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
@@ -182,11 +183,13 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
             aria-label="Tech"
           >
             {tech.map((t) => (
-              <li
-                key={t}
-                className="rounded-full bg-yellow-300 px-3 py-0.5 text-sm font-medium text-yellow-900 print:bg-transparent print:p-0"
-              >
-                {t}
+              <li key={t}>
+                <Badge
+                  color={null}
+                  className="rounded-sm bg-accent text-white print:bg-transparent print:p-0 print:text-black"
+                >
+                  {t}
+                </Badge>
               </li>
             ))}
           </ul>
