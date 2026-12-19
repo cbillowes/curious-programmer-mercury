@@ -32,28 +32,28 @@ You should also ensure that the website is functional, responsive and accessible
 
 ## Stack
 
-| Category            | Technology                  | Version | Notes                                                                                                   |
-| ------------------- | --------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Framework           | Next.js                     | 16.5.1  | App Router, TypeScript, React 19                                                                        |
-| Package Manager     | pnpm                        | 12.8.1  | Pinned via `packageManager`; settings (`saveExact`, `allowBuilds`) in `pnpm-workspace.yaml`             |
-| Language            | TypeScript                  | 6.0.3   | Strict mode, target ES2017                                                                              |
-| Styling             | Tailwind CSS                | 4       | Via `@tailwindcss/postcss`                                                                              |
-| UI Components       | Own components              | —       | Button, badge, modal, tooltip, spinner, accordion in `components/`; colour palette in `app/globals.css` |
-| Content Management  | `@content-collections/core` | 0.15.2  | Markdown files transformed at build time                                                                |
-| Markdown Rendering  | `react-markdown`            | —       | With `remark-gfm` + `rehype-raw`; custom overrides in `components/markdown.tsx`                         |
-| Syntax Highlighting | `react-syntax-highlighter`  | —       | Used in `components/code-block.tsx`                                                                     |
-| Diagrams            | Mermaid                     | 11.17.2 | Via `components/mermaid.tsx`                                                                            |
-| Search              | Algolia                     | —       | `algoliasearch` 5.55.2 + `react-instantsearch` 7.39.0; indexed via `scripts/search.js`                  |
-| Analytics           | Google Analytics            | —       | Via `@next/third-parties` 16.5.1                                                                        |
-| Comments            | Utterances                  | —       | Dynamically injected in `components/comments.tsx`; repo `cbillowes/curious-programmer-mercury`          |
-| SEO                 | Next.js metadata API        | —       | Native `metadata`/`generateMetadata` + `app/sitemap.ts`                                                 |
-| Icons               | `react-icons`               | 5.7.0   |                                                                                                         |
-| Hosting             | Netlify                     | —       | Netlify Dev proxy                                                                                       |
-| Fonts               | Google Fonts                | —       | Open Sans + Fira Code via `next/font/google`, defined in `lib/fonts.ts`                                 |
-| Linting             | ESLint                      | 9.39.5  | `eslint-config-next`                                                                                    |
-| Formatting          | Prettier                    | —       | With `prettier-plugin-tailwindcss` + `@ianvs/prettier-plugin-sort-imports`                              |
-| Validation          | Zod                         | 4.6.7   | Used in content-collections schema definitions                                                          |
-| Media Processing    | `sharp` + `ffmpeg` CLI      | 0.35.6  | Via Node scripts in `scripts/`; `ffmpeg` binary must be installed                                       |
+| Category            | Technology                  | Version | Notes                                                                                          |
+| ------------------- | --------------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| Framework           | Next.js                     | 16.5.1  | App Router, TypeScript, React 19                                                               |
+| Package Manager     | pnpm                        | 12.8.1  | Pinned via `packageManager`; settings (`saveExact`, `allowBuilds`) in `pnpm-workspace.yaml`    |
+| Language            | TypeScript                  | 6.0.3   | Strict mode, target ES2017                                                                     |
+| Styling             | Tailwind CSS                | 4       | Via `@tailwindcss/postcss`                                                                     |
+| UI Components       | Own components              | —       | Button, badge, modal, tooltip, spinner in `components/`; colour palette in `app/globals.css`   |
+| Content Management  | `@content-collections/core` | 0.15.2  | Markdown files transformed at build time                                                       |
+| Markdown Rendering  | `react-markdown`            | —       | With `remark-gfm` + `rehype-raw`; custom overrides in `components/markdown.tsx`                |
+| Syntax Highlighting | `react-syntax-highlighter`  | —       | Used in `components/code-block.tsx`                                                            |
+| Diagrams            | Mermaid                     | 11.17.2 | Via `components/mermaid.tsx`                                                                   |
+| Search              | Algolia                     | —       | `algoliasearch` 5.55.2 + `react-instantsearch` 7.39.0; indexed via `scripts/search.js`         |
+| Analytics           | Google Analytics            | —       | Via `@next/third-parties` 16.5.1                                                               |
+| Comments            | Utterances                  | —       | Dynamically injected in `components/comments.tsx`; repo `cbillowes/curious-programmer-mercury` |
+| SEO                 | Next.js metadata API        | —       | Native `metadata`/`generateMetadata` + `app/sitemap.ts`                                        |
+| Icons               | `react-icons`               | 5.7.0   |                                                                                                |
+| Hosting             | Netlify                     | —       | Netlify Dev proxy                                                                              |
+| Fonts               | Google Fonts                | —       | Open Sans + Fira Code via `next/font/google`, defined in `lib/fonts.ts`                        |
+| Linting             | ESLint                      | 9.39.5  | `eslint-config-next`                                                                           |
+| Formatting          | Prettier                    | —       | With `prettier-plugin-tailwindcss` + `@ianvs/prettier-plugin-sort-imports`                     |
+| Validation          | Zod                         | 4.6.7   | Used in content-collections schema definitions                                                 |
+| Media Processing    | `sharp` + `ffmpeg` CLI      | 0.35.6  | Via Node scripts in `scripts/`; `ffmpeg` binary must be installed                              |
 
 ---
 
@@ -185,7 +185,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   │   ├── [slug]/page.tsx          # Course index page
 │   │   └── [slug]/[number]/[pageSlug]/page.tsx  # Individual course page
 │   ├── about/page.tsx               # About: article-style layout (hero, title, tech badges, social links, bio, stats, resume CTA)
-│   ├── tags/page.tsx                # All tags taxonomy
+│   ├── tags/page.tsx                # Tag taxonomy: category jump links, sections of subcategories with tag pills
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/page.tsx              # Resume: article-style header, summary, filterable timeline
 │   ├── resume/[slug]/page.tsx       # Individual resume entry (static params, metadata)
@@ -213,7 +213,6 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
-│   ├── accordion.tsx                # Accordion with independently opening panels (tags page)
 │   ├── error.tsx                    # ErrorMessage: error page content with retry, home link and error reference
 │   ├── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
