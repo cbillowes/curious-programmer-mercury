@@ -5,13 +5,13 @@ resume:
   category: Education
   logo: mf-treinamentos.png
   website: https://certify.one/c/KvRNYN
-  company: MF Treinamentos
-  jobTitle: Lean Six Sigma Green Belt
+  company: MF Treinamentos/MF-OPEX
+  jobTitle: Lean Six Sigma
   type: Certification
   location: International
   arrangement: Online
   start: 2025-01-01
-  end: 2025-01-31
+  end: 2025-09-17
   tech:
     - Lean Six Sigma
     - Lean Principles
@@ -26,6 +26,7 @@ Gained proficiency in Lean Six Sigma methodologies, including DMAIC, to drive pr
 
 ## Certifications
 
+- [Black Belt Certification](https://certify.one/c/KGj6kB)
 - [Green Belt Certification](https://certify.one/c/KvRNYN)
 - [Yellow Belt Certification](https://certify.one/c/Kz7kv9)
 - [White Belt Certification](https://certify.one/c/M3x8BX)
