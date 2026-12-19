@@ -173,7 +173,7 @@ function Author() {
   );
 }
 
-function PageTitle({ children }: { children: React.ReactNode }) {
+export function PageTitle({ children }: { children: ReactNode }) {
   return (
     <h1 className="mx-auto mb-3 max-w-sm text-center text-5xl font-extrabold tracking-tighter md:max-w-3xl lg:mb-6 lg:max-w-5xl lg:text-7xl dark:text-white print:text-black">
       {children}

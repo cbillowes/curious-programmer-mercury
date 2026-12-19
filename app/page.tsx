@@ -91,7 +91,7 @@ function Topic({
           <li key={tag}>
             <Link
               href={`/tag/${slugify(tag)}`}
-              className="inline-block rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700 transition-colors hover:border-pink-600 hover:text-pink-600 dark:border-gray-700 dark:text-gray-300 dark:hover:border-pink-500 dark:hover:text-pink-500"
+              className="inline-block rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700 transition-colors hover:border-accent hover:text-accent dark:border-gray-700 dark:text-gray-300"
             >
               {tag}
             </Link>
@@ -126,7 +126,7 @@ export default function HomePage() {
       >
         <Link
           href={latestArticle.slug}
-          className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gray-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-gray-700 backdrop-blur hover:border-pink-600 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300"
+          className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gray-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-gray-700 backdrop-blur hover:border-accent dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300"
         >
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pink-600 px-2 py-0.5 text-white">
             <FaMagic aria-hidden="true" /> New
@@ -167,7 +167,7 @@ export default function HomePage() {
             engineering and the people who build it.{" "}
             <NextLink
               href="/about"
-              className="font-medium text-pink-600 underline-offset-4 hover:underline dark:text-pink-500"
+              className="font-medium text-accent underline-offset-4 hover:underline"
             >
               More about me
             </NextLink>
@@ -187,7 +187,7 @@ export default function HomePage() {
             action={
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-pink-600 hover:text-pink-800 dark:text-pink-500 dark:hover:text-pink-400"
+                className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
               >
                 All articles <FaArrowRight aria-hidden="true" />
               </Link>
@@ -214,7 +214,7 @@ export default function HomePage() {
             action={
               <Link
                 href="/tags"
-                className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-pink-600 hover:text-pink-800 dark:text-pink-500 dark:hover:text-pink-400"
+                className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
               >
                 All topics <FaArrowRight aria-hidden="true" />
               </Link>

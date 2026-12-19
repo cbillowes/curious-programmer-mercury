@@ -113,7 +113,7 @@ export function ScrollProgress({ children }: { children: ReactNode }) {
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="fixed top-16 left-0 z-50 h-2 w-full cursor-pointer bg-gray-200 print:hidden"
+        className="fixed top-16 left-0 z-50 h-2 w-full cursor-pointer bg-gray-200 dark:bg-[#151d2c] print:hidden"
         style={{ touchAction: "none" }} // important for mobile dragging
         role="slider"
         aria-label="Scroll progress"

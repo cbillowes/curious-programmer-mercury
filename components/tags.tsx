@@ -75,8 +75,7 @@ export function Tags({ tags, isButton, redirect, additionalClasses }: TagsProps)
               "transition-colors",
               isButton &&
                 "mx-1 mt-4 inline-block rounded bg-yellow-300 px-4 py-1 text-yellow-900 hover:bg-pink-600 hover:text-white",
-              !isButton &&
-                "ml-2 leading-loose text-black hover:text-pink-600 dark:text-white hover:dark:text-pink-400",
+              !isButton && "ml-2 leading-loose text-black hover:text-accent dark:text-white",
               redirect && "cursor-pointer",
               additionalClasses,
             )}

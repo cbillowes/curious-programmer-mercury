@@ -2,8 +2,9 @@
 
 /*
  * Colour palette carried over from Flowbite, which the site's design was built
- * on. It replaces Tailwind's default values for these colour names, and adds
- * `primary` (a blue) for buttons, spinners and focus rings.
+ * on. It replaces Tailwind's default values for these colour names, and adds:
+ * - `primary` (a blue) for buttons, spinners and focus rings.
+ * - `accent` (a deep pink) for links.
  */
 @theme {
   --color-gray-50: #f9fafb;
@@ -126,6 +127,8 @@
   --color-primary-700: #1a56db;
   --color-primary-800: #1e429f;
   --color-primary-900: #233876;
+
+  --color-accent: #c53569;
 }
 
 :root {

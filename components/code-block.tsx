@@ -48,7 +48,7 @@ export function CodeBlock({
         {/* Floating copy button - only visible on hover */}
         <button
           onClick={handleCopy}
-          className="bg-background/90 hover:bg-accent border-border absolute top-2 right-2 z-10 cursor-pointer rounded-md border p-2 opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100"
+          className="bg-background/90 border-border absolute top-2 right-2 z-10 cursor-pointer rounded-md border p-2 opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100"
           aria-label={copied ? "Copied!" : "Copy code"}
         >
           {copied ? <BiCheck className="h-4 w-4 text-green-500" /> : <BiCopy className="h-4 w-4" />}

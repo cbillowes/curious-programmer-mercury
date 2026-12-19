@@ -120,7 +120,7 @@ export function Articles({
                     role="button"
                     title={title}
                     href={slug}
-                    className="inline-flex items-center gap-2 font-medium text-pink-600 hover:text-pink-800 hover:no-underline dark:text-pink-500 hover:dark:text-pink-600"
+                    className="inline-flex items-center gap-2 font-medium text-accent hover:text-accent/75 hover:no-underline"
                   >
                     Read more
                     <FaArrowRight />

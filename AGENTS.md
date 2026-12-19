@@ -183,7 +183,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   │   ├── page.tsx                 # All courses list
 │   │   ├── [slug]/page.tsx          # Course index page
 │   │   └── [slug]/[number]/[pageSlug]/page.tsx  # Individual course page
-│   ├── about/page.tsx               # About: portrait, bio, writing stats, tech, link to resume
+│   ├── about/page.tsx               # About: article-style layout (hero, title, tech badges, social links, bio, stats, resume CTA)
 │   ├── tags/page.tsx                # All tags taxonomy
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/[slug]/page.tsx       # Individual resume entry
@@ -197,7 +197,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── footer.tsx
 │   ├── page.tsx                     # Page wrapper (Header + Footer)
 │   ├── markdown.tsx                 # ReactMarkdown renderer with custom directive handling
-│   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent, ResumeContent
+│   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent, ResumeContent; exports PageTitle
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── preview.tsx                  # Article card/preview
