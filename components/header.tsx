@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, Ref, useLayoutEffect, useRef, useState } from "react";
 import { getGroup, sidebarItems } from "@/data/sidebar";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import { useThemeMode } from "@/hooks/use-theme-mode";
@@ -96,10 +96,20 @@ function MenuItemDropdown({
   );
 }
 
-function ToggleSidebar({ isOpen, toggle }: { isOpen: boolean; toggle: () => void }) {
+function ToggleSidebar({
+  isOpen,
+  toggle,
+  ref,
+}: {
+  isOpen: boolean;
+  toggle: () => void;
+  ref: Ref<HTMLButtonElement>;
+}) {
   return (
     <button
+      ref={ref}
       aria-expanded={isOpen}
+      aria-controls="sidebar"
       className="cursor-pointer rounded p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:bg-gray-700 dark:focus:ring-gray-700 print:hidden"
       onClick={toggle}
     >
@@ -138,10 +148,24 @@ export function Header({ width = "wide" }: { width?: HeaderWidth }) {
     localStorage.setItem("sidebar", newState ? "open" : "closed");
   };
 
-  const sidebarRef = useClickOutside<HTMLDivElement>(() => {
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useClickOutside<HTMLElement>((event) => {
+    // The menu button toggles the sidebar itself.
+    if (!isSidebarOpen || menuButtonRef.current?.contains(event.target as Node)) return;
     setIsSidebarOpen(false);
-    toggleSidebarState();
+    localStorage.setItem("sidebar", "closed");
   });
+
+  // The sidebar fills the gutter from the left edge of the screen up to the menu button.
+  useLayoutEffect(() => {
+    const fitToMenuButton = () => {
+      const left = menuButtonRef.current?.getBoundingClientRect().left ?? 0;
+      sidebarRef.current?.style.setProperty("--sidebar-gutter", `${left}px`);
+    };
+    fitToMenuButton();
+    window.addEventListener("resize", fitToMenuButton);
+    return () => window.removeEventListener("resize", fitToMenuButton);
+  }, [sidebarRef, width]);
 
   return (
     <>
@@ -150,7 +174,11 @@ export function Header({ width = "wide" }: { width?: HeaderWidth }) {
           <div className={cn("py-3", widths[width].inset)}>
             <div className="flex items-center justify-between">
               <div className="flex items-center justify-start">
-                <ToggleSidebar isOpen={isSidebarOpen} toggle={toggleSidebarState} />
+                <ToggleSidebar
+                  ref={menuButtonRef}
+                  isOpen={isSidebarOpen}
+                  toggle={toggleSidebarState}
+                />
                 <Link href="/" className="ml-2 flex md:mr-4">
                   <span className="hidden self-center text-lg font-light whitespace-nowrap text-gray-900 sm:block sm:text-xl dark:text-white print:text-black">
                     {`{ `} curious <strong className="font-bold">programmer</strong> {` }`}
@@ -173,42 +201,43 @@ export function Header({ width = "wide" }: { width?: HeaderWidth }) {
           </div>
         </div>
       </nav>
-      {isSidebarOpen && (
-        <div
-          ref={sidebarRef}
-          className="transition-width fixed top-1 bottom-0 left-0 z-50 h-screen w-72 pt-17 font-normal duration-75 lg:flex print:hidden"
-          aria-label="Sidebar"
-        >
-          <div className="relative flex h-screen min-h-0 flex-1 flex-col overflow-scroll border-r border-gray-200 bg-white/50 pt-10 backdrop-blur-2xl dark:border-gray-700 dark:bg-gray-800/50">
-            <div className="scrollbar scrollbar-w-2 scrollbar-thumb-rounded-[0.1667rem] scrollbar-thumb-slate-200 scrollbar-track-gray-400 dark:scrollbar-thumb-slate-900 dark:scrollbar-track-gray-800 flex flex-1 flex-col overflow-y-auto pb-28">
-              <div className="flex-1 space-y-1">
-                <ul className="space-y-2 px-2 pb-2">
-                  {sidebarItems.map(({ items = [], ...rest }) => {
-                    return (
-                      <li key={rest.name} className="relative">
-                        {items.length === 0 && (
-                          <MenuItemLink {...rest} active={active} to={rest.to ?? ""} />
-                        )}
-                        {items.length > 0 && (
-                          <MenuItemDropdown {...rest} active={active} items={items} />
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <div className="border-t border-b border-gray-200 bg-white py-4 dark:border-gray-700 dark:bg-gray-800">
-                  <MenuItemLink
-                    active={active}
-                    to="https://github.com/cbillowes/curious-programmer-mercury"
-                    name="Source Code"
-                    icon={<FaCode />}
-                  />
-                </div>
-              </div>
+      {/* Always rendered so it can slide in and out; inert while closed. */}
+      <aside
+        ref={sidebarRef}
+        id="sidebar"
+        aria-label="Sidebar"
+        inert={!isSidebarOpen}
+        className={cn(
+          "fixed top-18 bottom-0 left-0 z-50 flex w-[max(18rem,var(--sidebar-gutter,0px))] max-w-full flex-col overflow-hidden border-r border-gray-200 bg-white/50 pt-10 font-normal backdrop-blur-2xl transition-transform duration-300 ease-out motion-reduce:transition-none dark:border-gray-700 dark:bg-gray-800/50 print:hidden",
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full",
+        )}
+      >
+        <div className="scrollbar scrollbar-w-2 scrollbar-thumb-rounded-[0.1667rem] scrollbar-thumb-slate-200 scrollbar-track-gray-400 dark:scrollbar-thumb-slate-900 dark:scrollbar-track-gray-800 flex flex-1 flex-col overflow-y-auto pb-10">
+          {/* The items keep their width and sit at the right, next to the page. */}
+          <ul className="ml-auto w-72 space-y-2 px-2 pb-2">
+            {sidebarItems.map(({ items = [], ...rest }) => {
+              return (
+                <li key={rest.name} className="relative">
+                  {items.length === 0 && (
+                    <MenuItemLink {...rest} active={active} to={rest.to ?? ""} />
+                  )}
+                  {items.length > 0 && <MenuItemDropdown {...rest} active={active} items={items} />}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-1 border-t border-b border-gray-200 bg-white py-4 dark:border-gray-700 dark:bg-gray-800">
+            <div className="ml-auto w-72">
+              <MenuItemLink
+                active={active}
+                to="https://github.com/cbillowes/curious-programmer-mercury"
+                name="Source Code"
+                icon={<FaCode />}
+              />
             </div>
           </div>
         </div>
-      )}
+      </aside>
     </>
   );
 }

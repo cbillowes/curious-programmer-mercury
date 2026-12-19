@@ -195,7 +195,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │       └── search/route.ts          # GET — returns all content as JSON for Algolia indexing
 │
 ├── components/                      # All shared React components (flat, ~40 files)
-│   ├── header.tsx                   # Nav bar + collapsible sidebar; `wide` or `narrow` (reading-width) layout
+│   ├── header.tsx                   # Nav bar + sliding sidebar that fills the gutter up to the menu button; `wide` or `narrow` layout
 │   ├── footer.tsx
 │   ├── page.tsx                     # Page wrapper (Header + Footer); `width="narrow"` on reading pages
 │   ├── markdown.tsx                 # ReactMarkdown renderer with custom directive handling
