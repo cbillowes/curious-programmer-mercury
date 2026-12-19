@@ -109,7 +109,24 @@ function ToggleSidebar({ isOpen, toggle }: { isOpen: boolean; toggle: () => void
   );
 }
 
-export function Header() {
+const widths = {
+  // Matches the list and grid pages.
+  wide: {
+    box: "max-w-sm md:max-w-3xl lg:max-w-5xl",
+    inset: "px-3 lg:px-5 lg:pl-3",
+  },
+  // Matches the body text of articles, scribbles, courses and other reading pages.
+  // From md up, the negative margins pull the menu and theme icons out by
+  // their buttons' padding, so the icons line up with the edges of the text.
+  narrow: {
+    box: "max-w-sm md:max-w-3xl",
+    inset: "px-3 md:-mr-4.5 md:-ml-2 md:px-0",
+  },
+};
+
+export type HeaderWidth = keyof typeof widths;
+
+export function Header({ width = "wide" }: { width?: HeaderWidth }) {
   const active = typeof window !== "undefined" ? window.location.pathname : "";
   const sidebar = typeof window !== "undefined" && localStorage.getItem("sidebar");
   const [isSidebarOpen, setIsSidebarOpen] = useState(sidebar === "open");
@@ -129,8 +146,8 @@ export function Header() {
   return (
     <>
       <nav className="fixed z-100 w-full border-b border-gray-200/50 bg-white backdrop-blur-2xl dark:border-gray-700 dark:bg-gray-800/50 print:hidden">
-        <div className="mx-auto max-w-sm md:max-w-3xl lg:max-w-5xl">
-          <div className="px-3 py-3 lg:px-5 lg:pl-3">
+        <div className={cn("mx-auto", widths[width].box)}>
+          <div className={cn("py-3", widths[width].inset)}>
             <div className="flex items-center justify-between">
               <div className="flex items-center justify-start">
                 <ToggleSidebar isOpen={isSidebarOpen} toggle={toggleSidebarState} />

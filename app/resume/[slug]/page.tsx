@@ -32,7 +32,7 @@ export default async function ResumeEntryRoute({ params }: PageProps<"/resume/[s
   if (!detail) notFound();
 
   return (
-    <Page>
+    <Page width="narrow">
       <Container>
         <ResumeEntryPage detail={detail} />
       </Container>
