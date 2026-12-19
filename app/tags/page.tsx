@@ -10,28 +10,36 @@ import { Link } from "@/components/link";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";
 
-/** Icons and colours per category, matching the topics on the home page. */
+/** Icons and colours per category, matching the topics on the home page; tags take their category's colour. */
 const categoryStyles: Record<
   string,
-  { icon: ReactNode; iconClassName: string; hoverClassName: string }
+  {
+    icon: ReactNode;
+    iconClassName: string;
+    hoverClassName: string;
+    countHoverClassName: string;
+  }
 > = {
   "Soft Skills": {
     icon: <FaPeopleGroup className="text-yellow-700 dark:text-yellow-300" />,
     iconClassName: "bg-yellow-100 dark:bg-yellow-900",
     hoverClassName:
       "hover:border-yellow-500 hover:text-yellow-700 dark:hover:border-yellow-400 dark:hover:text-yellow-300",
+    countHoverClassName: "group-hover:text-yellow-700 dark:group-hover:text-yellow-300",
   },
   "Software Engineering": {
     icon: <BiCodeCurly className="text-green-700 dark:text-green-300" />,
     iconClassName: "bg-green-100 dark:bg-green-900",
     hoverClassName:
       "hover:border-green-500 hover:text-green-700 dark:hover:border-green-400 dark:hover:text-green-300",
+    countHoverClassName: "group-hover:text-green-700 dark:group-hover:text-green-300",
   },
   "Engineering Toolkit": {
     icon: <TbTools className="text-purple-700 dark:text-purple-300" />,
     iconClassName: "bg-purple-100 dark:bg-purple-900",
     hoverClassName:
       "hover:border-purple-500 hover:text-purple-700 dark:hover:border-purple-400 dark:hover:text-purple-300",
+    countHoverClassName: "group-hover:text-purple-700 dark:group-hover:text-purple-300",
   },
 };
 
@@ -40,6 +48,7 @@ const defaultCategoryStyle = {
   iconClassName: "bg-blue-100 dark:bg-blue-900",
   hoverClassName:
     "hover:border-blue-500 hover:text-blue-700 dark:hover:border-blue-400 dark:hover:text-blue-300",
+  countHoverClassName: "group-hover:text-blue-700 dark:group-hover:text-blue-300",
 };
 
 function getCategoryStyle(category: string) {
@@ -156,10 +165,18 @@ export default async function TagsPage() {
                         <li key={slug}>
                           <Link
                             href={`/tag/${slug}`}
-                            className="group inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700 transition-colors hover:border-accent hover:text-accent dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                            className={cn(
+                              "group inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700 transition-colors dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300",
+                              getCategoryStyle(category).hoverClassName,
+                            )}
                           >
                             {tag}
-                            <span className="text-xs text-gray-500 tabular-nums transition-colors group-hover:text-accent dark:text-gray-400">
+                            <span
+                              className={cn(
+                                "text-xs text-gray-500 tabular-nums transition-colors dark:text-gray-400",
+                                getCategoryStyle(category).countHoverClassName,
+                              )}
+                            >
                               {count}
                               <span className="sr-only"> {count === 1 ? "post" : "posts"}</span>
                             </span>
