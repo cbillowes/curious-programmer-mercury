@@ -1,534 +1,305 @@
 "use client";
 
-import { ReactNode, useState } from "react";
-import { Resume } from "@/.content-collections/generated";
-import { FaCode, FaGraduationCap, FaMicrophone, FaPaperclip, FaRegComment } from "react-icons/fa";
-import { FaApple, FaLinux, FaPrint, FaWindows } from "react-icons/fa6";
+import { useState } from "react";
+import { IconType } from "react-icons";
+import {
+  FaApple,
+  FaArrowRight,
+  FaBriefcase,
+  FaCode,
+  FaGraduationCap,
+  FaLinux,
+  FaMicrophone,
+  FaNewspaper,
+  FaPodcast,
+  FaPrint,
+  FaQuoteLeft,
+  FaWindows,
+} from "react-icons/fa6";
 
-import { getResume } from "@/lib/resume";
+import type { ResumeEntry, ResumeGroup } from "@/lib/resume";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/button";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 
-const defaultCategory = "Career";
+const ALL = "All";
 
-const categoryConfig = [
-  {
-    key: "All",
-    title: "All",
-    button: cn(
-      "text-indigo-100 dark:text-indigo-100",
-      "bg-indigo-500 dark:bg-indigo-600",
-      "ring-indigo-200/50 dark:ring-indigo-800/50",
-      "focus:ring-indigo-200/50 focus:dark:ring-indigo-900/50",
-    ),
-    hover: cn(
-      "hover:text-indigo-100 dark:hover:text-indigo-100",
-      "hover:bg-indigo-600 dark:hover:bg-indigo-600",
-      "hover:ring-indigo-100/50 hover:dark:ring-indigo-700/50",
-      "hover:focus:ring-indigo-200/50 hover:focus:dark:ring-indigo-700/50",
-    ),
-  },
-  {
-    key: "Education",
-    title: "Qualifications",
-    button: cn(
-      "text-pink-100 dark:text-pink-100",
-      "bg-pink-500 dark:bg-pink-600",
-      "ring-pink-200/50 dark:ring-pink-800/50",
-      "focus:ring-pink-200/50 focus:dark:ring-pink-900/50",
-    ),
-    hover: cn(
-      "hover:text-pink-100 dark:hover:text-pink-100",
-      "hover:bg-pink-600 dark:hover:bg-pink-600",
-      "hover:ring-pink-100/50 hover:dark:ring-pink-700/50",
-      "hover:focus:ring-pink-200/50 hover:focus:dark:ring-pink-700/50",
-    ),
-    heading: "text-pink-500",
-  },
-  {
-    key: "Career",
-    title: "Career",
-    button: cn(
-      "text-orange-100 dark:text-orange-100",
-      "bg-orange-500 dark:bg-orange-600",
-      "ring-orange-200/50 dark:ring-orange-800/50",
-      "focus:ring-orange-200/50 focus:dark:ring-orange-900/50",
-    ),
-    hover: cn(
-      "hover:text-orange-100 dark:hover:text-orange-100",
-      "hover:bg-orange-600 dark:hover:bg-orange-600",
-      "hover:ring-orange-100/50 hover:dark:ring-orange-700/50",
-      "hover:focus:ring-orange-200/50 hover:focus:dark:ring-orange-700/50",
-    ),
-    heading: "text-orange-500",
-  },
-  {
-    key: "Testimonial",
-    title: "Testimonials",
-    button: cn(
-      "text-green-100 dark:text-green-100",
-      "bg-green-500 dark:bg-green-600",
-      "ring-green-200/50 dark:ring-green-800/50",
-      "focus:ring-green-200/50 focus:dark:ring-green-900/50",
-    ),
-    hover: cn(
-      "hover:text-green-100 dark:hover:text-green-100",
-      "hover:bg-green-600 dark:hover:bg-green-600",
-      "hover:ring-green-100/50 hover:dark:ring-green-700/50",
-      "hover:focus:ring-green-200/50 hover:focus:dark:ring-green-700/50",
-    ),
-    heading: "text-green-500",
-  },
-  {
-    key: "Podcast",
-    title: "Podcasts",
-    button: cn(
-      "text-blue-100 dark:text-blue-100",
-      "bg-blue-500 dark:bg-blue-600",
-      "ring-blue-200/50 dark:ring-blue-800/50",
-      "focus:ring-blue-200/50 focus:dark:ring-blue-900/50",
-    ),
-    hover: cn(
-      "hover:text-blue-100 dark:hover:text-blue-100",
-      "hover:bg-blue-600 dark:hover:bg-blue-600",
-      "hover:ring-blue-100/50 hover:dark:ring-blue-700/50",
-      "hover:focus:ring-blue-200/50 hover:focus:dark:ring-blue-700/50",
-    ),
-    heading: "text-blue-500",
-  },
-  {
-    key: "Talk",
-    title: "Talks",
-    button: cn(
-      "text-teal-100 dark:text-teal-100",
-      "bg-teal-500 dark:bg-teal-600",
-      "ring-teal-200/50 dark:ring-teal-600/50",
-      "focus:ring-teal-200/50 focus:dark:ring-teal-900/50",
-    ),
-    hover: cn(
-      "hover:text-teal-100 dark:hover:text-teal-100",
-      "hover:bg-teal-600 dark:hover:bg-teal-600",
-      "hover:ring-teal-100/50 hover:dark:ring-teal-700/50",
-      "hover:focus:ring-teal-200/50 hover:focus:dark:ring-teal-700/50",
-    ),
-    heading: "text-teal-500",
-  },
-  {
-    key: "Project",
-    title: "Projects",
-    button: cn(
-      "text-purple-100 dark:text-purple-100",
-      "bg-purple-500 dark:bg-purple-600",
-      "ring-purple-200/50 dark:ring-purple-600/50",
-      "focus:ring-purple-200/50 focus:dark:ring-purple-900/50",
-    ),
-    hover: cn(
-      "hover:text-purple-100 dark:hover:text-purple-100",
-      "hover:bg-purple-600 dark:hover:bg-purple-600",
-      "hover:ring-purple-100/50 hover:dark:ring-purple-700/50",
-      "hover:focus:ring-purple-200/50 hover:focus:dark:ring-purple-700/50",
-    ),
-    heading: "text-purple-500",
-  },
-  {
-    key: "Publication",
-    title: "Publications",
-    button: cn(
-      "text-yellow-900 dark:text-yellow-900",
-      "bg-yellow-200  dark:bg-yellow-300",
-      "ring-yellow-200/50 dark:ring-yellow-800/50",
-      "focus:ring-yellow-200/50 focus:dark:ring-yellow-900/50",
-    ),
-    hover: cn(
-      "hover:text-yellow-900 dark:hover:text-yellow-900",
-      "hover:bg-yellow-200 dark:hover:bg-yellow-300",
-      "hover:ring-yellow-100/50 hover:dark:ring-yellow-800/50",
-      "hover:focus:ring-yellow-200/50 hover:focus:dark:ring-yellow-800/50",
-    ),
-    heading: "text-yellow-300",
-  },
-];
+type CategoryStyle = {
+  icon: IconType;
+  /** The filter chip when selected. */
+  active: string;
+  /** The filter chip's hover and focus colours when not selected. */
+  idle: string;
+  /** The category's dot on the timeline. */
+  dot: string;
+};
 
-function ResumeIcon({ category, className = "" }: { category: string; className?: string }) {
-  return (
-    <>
-      {category === "Education" && <FaGraduationCap className={className} title={category} />}
-      {category === "Career" && <FaCode className={className} title={category} />}
-      {category === "Podcast" && <FaMicrophone className={className} title={category} />}
-      {category === "Publication" && <FaPaperclip className={className} title={category} />}
-      {category === "Testimonial" && <FaRegComment className={className} title={category} />}
-      {category === "Talk" && <FaMicrophone className={className} title={category} />}
-      {category === "Project" && <FaCode className={className} title={category} />}
-    </>
-  );
+const categoryStyles: Record<string, CategoryStyle> = {
+  [ALL]: {
+    icon: FaBriefcase,
+    active: "border-indigo-600 bg-indigo-600 text-white",
+    idle: "hover:border-indigo-500 hover:text-indigo-600 focus-visible:ring-indigo-500/30 dark:hover:text-indigo-400",
+    dot: "bg-indigo-600",
+  },
+  Career: {
+    icon: FaBriefcase,
+    active: "border-orange-600 bg-orange-600 text-white",
+    idle: "hover:border-orange-500 hover:text-orange-600 focus-visible:ring-orange-500/30 dark:hover:text-orange-400",
+    dot: "bg-orange-600",
+  },
+  Education: {
+    icon: FaGraduationCap,
+    active: "border-pink-600 bg-pink-600 text-white",
+    idle: "hover:border-pink-500 hover:text-pink-600 focus-visible:ring-pink-500/30 dark:hover:text-pink-400",
+    dot: "bg-pink-600",
+  },
+  Project: {
+    icon: FaCode,
+    active: "border-purple-600 bg-purple-600 text-white",
+    idle: "hover:border-purple-500 hover:text-purple-600 focus-visible:ring-purple-500/30 dark:hover:text-purple-400",
+    dot: "bg-purple-600",
+  },
+  Talk: {
+    icon: FaMicrophone,
+    active: "border-teal-600 bg-teal-600 text-white",
+    idle: "hover:border-teal-500 hover:text-teal-600 focus-visible:ring-teal-500/30 dark:hover:text-teal-400",
+    dot: "bg-teal-600",
+  },
+  Podcast: {
+    icon: FaPodcast,
+    active: "border-blue-600 bg-blue-600 text-white",
+    idle: "hover:border-blue-500 hover:text-blue-600 focus-visible:ring-blue-500/30 dark:hover:text-blue-400",
+    dot: "bg-blue-600",
+  },
+  Publication: {
+    icon: FaNewspaper,
+    active: "border-yellow-300 bg-yellow-300 text-yellow-900",
+    idle: "hover:border-yellow-400 hover:text-yellow-700 focus-visible:ring-yellow-400/30 dark:hover:text-yellow-300",
+    dot: "bg-yellow-300 text-yellow-900",
+  },
+  Testimonial: {
+    icon: FaQuoteLeft,
+    active: "border-green-600 bg-green-600 text-white",
+    idle: "hover:border-green-500 hover:text-green-600 focus-visible:ring-green-500/30 dark:hover:text-green-400",
+    dot: "bg-green-600",
+  },
+};
+
+function getCategoryStyle(category: string) {
+  return categoryStyles[category] ?? categoryStyles.Career;
 }
 
-function timeSince(duration: number) {
-  let result = "";
+const osIcons: Record<string, { icon: IconType; name: string }> = {
+  windows: { icon: FaWindows, name: "Windows" },
+  macOS: { icon: FaApple, name: "macOS" },
+  linux: { icon: FaLinux, name: "Linux" },
+};
 
-  const yearInMillis = 60 * 60 * 24 * 365 * 1000;
-  const years = Math.floor(duration / yearInMillis);
-  if (years > 0) {
-    result += `${years} year${years > 1 ? "s" : ""}`;
-    duration -= years * yearInMillis;
-  }
-
-  const monthInMillis = 60 * 60 * 24 * 30 * 1000;
-  const months = Math.floor(duration / monthInMillis);
-  if (months > 0) {
-    result += `${result ? " & " : ""}${months} month${months > 1 ? "s" : ""}`;
-    duration -= months * monthInMillis;
-  }
-
-  return result;
-}
-
-function getTimestamp(date: string) {
-  return new Date(date).getTime();
-}
-
-function format(date: string | undefined) {
-  if (!date) return "present";
-  return new Date(date).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-function DisplayDates({
-  className,
-  start,
-  end,
+function FilterButton({
   category,
-}: {
-  className?: string;
-  start?: string;
-  end?: string;
-  category: string;
-}) {
-  if (!start) return null;
-  const classNames = cn(className, "print:text-xs print:text-left");
-  const startTimestamp = getTimestamp(start);
-  const endTimestamp = end ? getTimestamp(end) : getTimestamp(new Date().toDateString());
-  if (startTimestamp === endTimestamp) {
-    return <span className={className}>{format(start)}</span>;
-  }
-  if (["Podcast", "Talk", "Publication", "Testimonial"].includes(category)) {
-    return (
-      <span className={classNames}>
-        {format(start)} &middot; {timeSince(endTimestamp - startTimestamp)} ago
-      </span>
-    );
-  }
-  return (
-    <span className={classNames}>
-      <span>
-        {format(start)} to {format(end)}
-      </span>
-      <br />
-      <span>{timeSince(endTimestamp - startTimestamp)}</span>
-    </span>
-  );
-}
-
-function getCategoryConfig(category: string) {
-  return (
-    categoryConfig.find((c) => c.key === category) ??
-    categoryConfig.find((c) => c.key === defaultCategory)!
-  );
-}
-
-function getCategoryConfigByTitle(title: string) {
-  return (
-    categoryConfig.find((c) => c.title === title) ??
-    categoryConfig.find((c) => c.key === defaultCategory)!
-  );
-}
-
-function PillarButton({
-  current,
-  children,
+  label,
+  count,
+  active,
   onClick,
 }: {
-  current: string;
-  children: ReactNode;
-  onClick: (category: string) => void;
+  category: string;
+  label: string;
+  count: number;
+  active: boolean;
+  onClick: () => void;
 }) {
-  const config = getCategoryConfigByTitle(children?.toString() ?? "");
-  const isActive = current === config.key;
+  const style = getCategoryStyle(category);
   return (
-    <Button
-      title={`Filter by ${children}`}
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
       className={cn(
-        "transition-colors duration-200 ease-in-out",
-        "m-1 cursor-pointer ring-5 ring-gray-200/50 hover:ring-5 focus:ring-5 dark:ring-gray-700/50",
-        "bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-gray-100",
-        isActive && config?.button,
-        config?.hover,
+        "inline-flex cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-2 pl-3 text-sm font-medium transition-colors",
+        "focus-visible:ring-4 focus-visible:outline-none",
+        active
+          ? style.active
+          : cn(
+              "border-gray-200 bg-white text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300",
+              style.idle,
+            ),
       )}
-      onClick={() => onClick(config.key)}
     >
-      {children}
-    </Button>
+      {label}
+      <span
+        className={cn(
+          "rounded-full px-1.5 text-xs",
+          active ? "bg-black/15" : "bg-gray-100 dark:bg-gray-700",
+        )}
+      >
+        {count}
+      </span>
+    </button>
   );
 }
 
-function filterItemsByCategory(category: string) {
-  return getResume().filter((item) => item.resume.category === category);
+function Entry({ entry }: { entry: ResumeEntry }) {
+  const { slug, category, title, subtitle, logo, dates, duration, details, os, tech, summary } =
+    entry;
+  const { icon: Icon, dot } = getCategoryStyle(category);
+  const Os = os ? osIcons[os] : undefined;
+  const isTestimonial = category === "Testimonial";
+
+  return (
+    <li className="relative pb-8 pl-12 last:pb-0 print:pb-3 print:pl-0">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute top-5 left-0 flex size-8 items-center justify-center rounded-full text-sm text-white ring-4 ring-gray-50 dark:ring-gray-900 print:hidden",
+          dot,
+        )}
+      >
+        <Icon />
+      </span>
+      <article className="rounded-xl border border-gray-200 bg-white p-5 md:p-6 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0">
+        <header className="flex items-start gap-4">
+          {logo && (
+            <ImageContainer
+              width={56}
+              height={56}
+              src={`/logos/${logo}`}
+              alt=""
+              className={cn("object-contain", isTestimonial && "rounded-full")}
+              containerClassName={cn(
+                "flex size-14 shrink-0 items-center justify-center bg-white p-1 print:hidden",
+                isTestimonial ? "rounded-full" : "rounded-lg",
+              )}
+              fill={false}
+            />
+          )}
+          <div className="min-w-0 flex-1">
+            {dates && (
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {dates}
+                {duration && <> &middot; {duration}</>}
+              </p>
+            )}
+            <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              <Link href={slug} className="transition-colors hover:text-accent">
+                {title}
+              </Link>
+            </h3>
+            {subtitle && <p className="font-medium text-gray-700 dark:text-gray-300">{subtitle}</p>}
+            {(details.length > 0 || Os) && (
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
+                {details.join(" · ")}
+                {Os && (
+                  <Os.icon
+                    role="img"
+                    aria-label={`Worked on ${Os.name}`}
+                    title={`Worked on ${Os.name}`}
+                    className="print:hidden"
+                  />
+                )}
+              </p>
+            )}
+          </div>
+        </header>
+        {summary &&
+          (isTestimonial ? (
+            <blockquote className="mt-4 border-l-4 border-accent pl-4 leading-relaxed text-gray-700 italic dark:text-gray-300">
+              {summary}
+            </blockquote>
+          ) : (
+            <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">{summary}</p>
+          ))}
+        {tech.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech">
+            {tech.map((t) => (
+              <li
+                key={t}
+                className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200 print:bg-transparent print:p-0"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link
+          href={slug}
+          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent/75 print:hidden"
+        >
+          Read more <span className="sr-only">about {title}</span>
+          <FaArrowRight aria-hidden="true" />
+        </Link>
+      </article>
+    </li>
+  );
 }
 
-function Section({
-  heading,
-  items,
-  className,
-}: {
-  heading: string;
-  items: Resume[];
-  className: string;
-}) {
+function Group({ group }: { group: ResumeGroup }) {
+  const id = `resume-${group.key.toLowerCase()}`;
   return (
-    <section className={cn("my-8 print:my-4", className)}>
-      <h2 className="border-b border-gray-400 pb-4 text-center font-bold uppercase dark:border-gray-700 print:pb-2">
-        {heading}
+    <section aria-labelledby={id} className="mx-auto mt-12 max-w-3xl print:mt-4">
+      <h2
+        id={id}
+        className="mb-6 text-2xl font-extrabold tracking-tighter text-gray-900 md:text-3xl dark:text-white print:mb-2 print:text-base"
+      >
+        {group.title}
       </h2>
-      {items.map((node, index) => {
-        const { slug } = node;
-        const {
-          name,
-          description,
-          company,
-          jobTitle,
-          location,
-          start,
-          end,
-          type,
-          arrangement,
-          summary,
-          tech,
-          logo,
-          os,
-        } = node.resume;
-        const currentCategory = node.resume.category ?? "Career";
-        const config = getCategoryConfig(currentCategory);
-        return (
-          <section
-            key={index}
-            className="relative flex w-full flex-col-reverse justify-center pr-5 md:mt-10 md:mb-3 xl:flex-row"
-          >
-            <div className="border-color-3 border-none xl:mr-8 xl:w-2/3 xl:border-r xl:border-dashed xl:pr-8 xl:text-right">
-              <div
-                className={cn(
-                  `float-right mb-2 size-8 rounded-full p-2 ${config.button} print:hidden`,
-                )}
-              >
-                <ResumeIcon category={currentCategory} />
-              </div>
-              <div className="clear-right"></div>
-              {company && (
-                <h3 className="font-alt-sans mt-2 text-xl font-semibold md:text-2xl xl:mt-0">
-                  <ResumeIcon
-                    category={currentCategory}
-                    className={`mr-1 rounded-full p-2 text-4xl ${config.button} inline xl:hidden print:hidden`}
-                  />
-                  <Link href={slug} title={`${jobTitle} at ${company}`} className="font-bold">
-                    <span className={config.heading}>
-                      {jobTitle}
-                      <span className="hidden print:inline"> @ </span>
-                    </span>
-                    <br className="print:hidden" />
-                    <span>{company}</span>
-                  </Link>
-                </h3>
-              )}
-              {name && (
-                <>
-                  <h3
-                    className={`font-alt-sans mt-2 text-lg font-bold md:text-2xl xl:mt-0 ${config.heading}`}
-                  >
-                    <ResumeIcon
-                      category={currentCategory}
-                      className={`mr-1 rounded-full p-2 text-4xl ${config.button} inline xl:hidden print:hidden`}
-                    />
-                    <Link href={slug} title={name}>
-                      {name}
-                    </Link>
-                  </h3>
-                  <h3 className="font-alt-sans font-black">{jobTitle}</h3>
-                </>
-              )}
-              <div className="mb-4 leading-loose">
-                <div className="flex flex-col justify-end space-y-0 space-x-2">
-                  <>
-                    <DisplayDates
-                      start={start}
-                      end={end}
-                      category={currentCategory}
-                      className="text-right opacity-80"
-                    />
-                    {(location || type || arrangement) && (
-                      <div className="flex items-center justify-end opacity-80 print:justify-start print:text-xs">
-                        {location} &middot; {type} &middot; {arrangement} &middot;{" "}
-                        <span className="text-neutral pl-1">
-                          {os === "windows" && <FaWindows />}
-                          {os === "macOS" && <FaApple />}
-                          {os === "linux" && <FaLinux />}
-                        </span>
-                      </div>
-                    )}
-                  </>
-                </div>
-                {currentCategory === "testimonial" && (
-                  <>
-                    <h4 className="font-bold">{description}</h4>
-                  </>
-                )}
-                <div className="hidden text-xs text-gray-600 print:block">
-                  {tech &&
-                    tech.map((t, i) => (
-                      <span key={t}>
-                        <span className="text-neutral">{t}</span>
-                        {i < tech.length - 1 && <> &middot; </>}
-                      </span>
-                    ))}
-                </div>
-                <p className="mt-2 xl:text-right">{summary}</p>
-              </div>
-              <div className="flex flex-wrap items-center xl:flex-row-reverse print:hidden">
-                <Link
-                  role="button"
-                  className={cn(
-                    "transform rounded px-3 py-1 shadow-md hover:bg-blue-600 hover:text-blue-200",
-                    config.button,
-                  )}
-                  href={slug}
-                  title={`Read more about my time at ${company}`}
-                >
-                  Read more
-                </Link>
-              </div>
-            </div>
-            <div className="relative hidden items-start justify-center xl:flex xl:w-1/3 xl:justify-start xl:text-right print:hidden">
-              <div className="text-center">
-                {logo && (
-                  <ImageContainer
-                    width={128}
-                    height={128}
-                    src={`/logos/${logo}`}
-                    alt={company ?? name ?? "Logo"}
-                    className={currentCategory === "testimonial" ? "rounded-full" : ""}
-                    containerClassName={`bg-white rounded-lg px-3 py-2 flex items-center justify-center ${
-                      currentCategory === "testimonial" ? "rounded-full" : ""
-                    }`}
-                    priority={true}
-                    fill={false}
-                  />
-                )}
-                <div className="w-full pt-3 pr-3 text-left text-sm leading-loose xl:w-48 print:hidden">
-                  {tech &&
-                    tech.map((t, i) => (
-                      <span key={t}>
-                        <span className="text-neutral">{t}</span>
-                        {i < tech.length - 1 && <> &middot; </>}
-                      </span>
-                    ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      <ol className="relative before:absolute before:top-0 before:bottom-0 before:left-4 before:w-px before:bg-gray-200 dark:before:bg-gray-700 print:before:hidden">
+        {group.entries.map((entry) => (
+          <Entry key={entry.slug} entry={entry} />
+        ))}
+      </ol>
     </section>
   );
 }
 
-export function Timeline() {
-  const [category, setCategory] = useState(defaultCategory);
-  const config = getCategoryConfig(category);
+export function Timeline({ groups }: { groups: ResumeGroup[] }) {
+  const [selected, setSelected] = useState(groups[0]?.key ?? ALL);
+  const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+  const visible = groups.filter(
+    (group) => group.entries.length > 0 && (selected === ALL || group.key === selected),
+  );
+
   return (
     <div>
-      <div className="mx-auto flex flex-wrap items-center justify-center gap-2 pt-8 text-center leading-loose print:hidden">
-        <PillarButton current={category} onClick={setCategory}>
-          All
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Career
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Qualifications
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Testimonials
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Podcasts
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Talks
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Projects
-        </PillarButton>
-        <PillarButton current={category} onClick={setCategory}>
-          Publications
-        </PillarButton>
-        <Button
-          title="Print Resume"
-          className={cn(
-            "cursor-pointer",
-            "ring-5 ring-gray-200/50 hover:ring-5 focus:ring-5 dark:ring-white/20",
-          )}
-          onClick={() => window.print()}
+      <div className="flex flex-wrap items-center justify-center gap-2 print:hidden">
+        <div
+          role="group"
+          aria-label="Filter the resume"
+          className="flex flex-wrap justify-center gap-2"
         >
-          <FaPrint className="inline" />
-        </Button>
+          <FilterButton
+            category={ALL}
+            label="All"
+            count={total}
+            active={selected === ALL}
+            onClick={() => setSelected(ALL)}
+          />
+          {groups.map((group) => (
+            <FilterButton
+              key={group.key}
+              category={group.key}
+              label={group.title}
+              count={group.entries.length}
+              active={selected === group.key}
+              onClick={() => setSelected(group.key)}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          aria-label="Print resume"
+          title="Print resume"
+          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:border-accent hover:text-accent focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+        >
+          <FaPrint aria-hidden="true" />
+        </button>
       </div>
-      {category === "All" && (
-        <>
-          <Section
-            className="print:block"
-            heading="Career"
-            items={filterItemsByCategory("Career")}
-          />
-          <Section
-            className="print:block"
-            heading="Qualifications"
-            items={filterItemsByCategory("Education")}
-          />
-          <Section
-            className="print:hidden"
-            heading="Projects"
-            items={filterItemsByCategory("Project")}
-          />
-          <Section
-            className="print:hidden"
-            heading="Podcasts"
-            items={filterItemsByCategory("Podcast")}
-          />
-          <Section className="print:hidden" heading="Talks" items={filterItemsByCategory("Talk")} />
-          <Section
-            className="print:hidden"
-            heading="Publications"
-            items={filterItemsByCategory("Publication")}
-          />
-          <Section
-            className="print:hidden"
-            heading="Testimonials"
-            items={filterItemsByCategory("Testimonial")}
-          />
-        </>
-      )}
-      {category !== "All" && (
-        <>
-          <Section
-            className="print:block"
-            heading={config.title}
-            items={filterItemsByCategory(category)}
-          />
-        </>
-      )}
+      {visible.map((group) => (
+        // Printing everything prints only the career and qualifications.
+        <div key={group.key} className={cn(selected === ALL && !group.printable && "print:hidden")}>
+          <Group group={group} />
+        </div>
+      ))}
     </div>
   );
 }

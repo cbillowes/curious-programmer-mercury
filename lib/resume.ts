@@ -1,4 +1,43 @@
-import { allResumes } from "content-collections";
+import { allResumes, Resume } from "content-collections";
+
+/** The year my professional career started, used to count years of experience. */
+export const CAREER_START_YEAR = 2005;
+
+/** Resume categories in the order the resume page lists them. */
+export const resumeCategories = [
+  { key: "Career", title: "Career", printable: true },
+  { key: "Education", title: "Qualifications", printable: true },
+  { key: "Project", title: "Projects", printable: false },
+  { key: "Talk", title: "Talks", printable: false },
+  { key: "Podcast", title: "Podcasts", printable: false },
+  { key: "Publication", title: "Publications", printable: false },
+  { key: "Testimonial", title: "Testimonials", printable: false },
+] as const;
+
+/** Categories that mark a single moment rather than a span of time. */
+const EVENT_CATEGORIES = ["Podcast", "Talk", "Publication", "Testimonial"];
+
+/** A resume entry with only what the timeline shows, ready to send to the client. */
+export type ResumeEntry = {
+  slug: string;
+  category: string;
+  title: string;
+  subtitle?: string;
+  logo?: string;
+  dates?: string;
+  duration?: string;
+  details: string[];
+  os?: string;
+  tech: string[];
+  summary?: string;
+};
+
+export type ResumeGroup = {
+  key: string;
+  title: string;
+  printable: boolean;
+  entries: ResumeEntry[];
+};
 
 export function getResume() {
   return allResumes.sort((a, b) => {
@@ -11,4 +50,75 @@ export function getResume() {
 
 export function getResumeBySlug(slug: string) {
   return allResumes.find((resume) => `/resume/${slug}` === resume.slug);
+}
+
+function formatDate(date: Date, options: Intl.DateTimeFormatOptions) {
+  return date.toLocaleDateString("en-GB", { timeZone: "UTC", ...options });
+}
+
+function plural(count: number, unit: string) {
+  return `${count} ${unit}${count === 1 ? "" : "s"}`;
+}
+
+function toDuration(start: Date, end: Date) {
+  let months =
+    (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+    (end.getUTCMonth() - start.getUTCMonth());
+  if (end.getUTCDate() < start.getUTCDate()) months -= 1;
+  if (months < 1) return "Less than a month";
+
+  const years = Math.floor(months / 12);
+  const remainder = months % 12;
+  return [years && plural(years, "year"), remainder && plural(remainder, "month")]
+    .filter(Boolean)
+    .join(", ");
+}
+
+function toEntry({ slug, resume }: Resume): ResumeEntry {
+  const category = resume.category ?? "Career";
+  const start = resume.start ? new Date(resume.start) : undefined;
+  const end = resume.end ? new Date(resume.end) : undefined;
+  const isEvent = EVENT_CATEGORIES.includes(category);
+
+  let dates: string | undefined;
+  let duration: string | undefined;
+  if (start && isEvent) {
+    dates = formatDate(start, { day: "numeric", month: "long", year: "numeric" });
+  } else if (start) {
+    const month: Intl.DateTimeFormatOptions = { month: "short", year: "numeric" };
+    dates = `${formatDate(start, month)} – ${end ? formatDate(end, month) : "Present"}`;
+    duration = toDuration(start, end ?? new Date());
+  }
+
+  // Roles and courses are titled by what I did and where; podcasts, talks,
+  // publications and testimonials by their own name.
+  const title = resume.company ? resume.jobTitle : resume.name;
+  const subtitle = resume.company
+    ? resume.company
+    : [resume.jobTitle, resume.description].filter(Boolean).join(" · ");
+
+  return {
+    slug,
+    category,
+    title: title ?? resume.company ?? resume.name ?? "Untitled",
+    subtitle: subtitle || undefined,
+    logo: resume.logo,
+    dates,
+    duration,
+    details: [resume.location, resume.type, resume.arrangement].filter((detail): detail is string =>
+      Boolean(detail),
+    ),
+    os: resume.os,
+    tech: resume.tech ?? [],
+    summary: resume.summary?.trim(),
+  };
+}
+
+/** Resume entries grouped by category, newest first, for the resume timeline. */
+export function getResumeGroups(): ResumeGroup[] {
+  const entries = getResume().map(toEntry);
+  return resumeCategories.map((category) => ({
+    ...category,
+    entries: entries.filter((entry) => entry.category === category.key),
+  }));
 }

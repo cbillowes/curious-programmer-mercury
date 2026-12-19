@@ -186,6 +186,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── about/page.tsx               # About: article-style layout (hero, title, tech badges, social links, bio, stats, resume CTA)
 │   ├── tags/page.tsx                # All tags taxonomy
 │   ├── tag/[tag]/page.tsx           # Content by tag
+│   ├── resume/page.tsx              # Resume: article-style header, summary, highlight cards, filterable timeline
 │   ├── resume/[slug]/page.tsx       # Individual resume entry
 │   ├── community/page.tsx
 │   ├── privacy/page.tsx
@@ -211,13 +212,14 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
-│   └── accordion.tsx                # Accordion with independently opening panels (tags page)
+│   ├── accordion.tsx                # Accordion with independently opening panels (tags page)
+│   └── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
 │
 ├── lib/                             # Server-side data access and utilities
 │   ├── articles.ts                  # getArticles(), getArticlesByYear(), getArticlesByYearOrSlug()
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
-│   ├── resume.ts                    # getResume(), getResumeBySlug()
+│   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeGroups(), CAREER_START_YEAR
 │   ├── tags.ts                      # getTags(), prettifyTag(), getByTag()
 │   ├── config.ts                    # Env var constants (Algolia, website URL, IS_DEV)
 │   ├── theme-mode.ts                # Light/dark/auto mode helpers + pre-paint script for <head>

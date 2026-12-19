@@ -1,179 +1,160 @@
-import { ReactNode } from "react";
-import Image from "next/image";
-import { FaCheckCircle, FaSpider } from "react-icons/fa";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { GiDramaMasks } from "react-icons/gi";
-import { SiLevelsdotfyi } from "react-icons/si";
+import { IconType } from "react-icons";
+import { FaCheck, FaGithub, FaGlobe, FaLinkedin } from "react-icons/fa6";
+import { RiFileUserLine } from "react-icons/ri";
 
-import { cn, getPageMetadata } from "@/lib/utils";
+import { CAREER_START_YEAR, getResumeGroups } from "@/lib/resume";
+import { getPageMetadata } from "@/lib/utils";
 import { Container } from "@/components/container";
+import { PageTitle } from "@/components/content";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
-import { PageHeading } from "@/components/page-heading";
 import { Timeline } from "@/components/timeline";
 
+const contacts: { href: string; label: string; icon: IconType }[] = [
+  { href: "https://curiousprogrammer.dev", label: "curiousprogrammer.dev", icon: FaGlobe },
+  { href: "https://github.com/cbillowes", label: "github.com/cbillowes", icon: FaGithub },
+  { href: "https://linkedin.com/in/cbouwer", label: "linkedin.com/in/cbouwer", icon: FaLinkedin },
+];
+
 export async function generateMetadata() {
+  const years = new Date().getFullYear() - CAREER_START_YEAR;
   return getPageMetadata({
     title: "Resume",
-    description:
-      "A highly accomplished and passionate polyglot full-stack software engineer with 20 years of experience delivering impactful digital solutions.",
+    description: `A highly accomplished and passionate polyglot full-stack software engineer with ${years} years of experience delivering impactful digital solutions.`,
     slug: "/resume",
     image: "/hero/headshot.webp",
     type: "website",
   });
 }
 
-const Pillar = ({
-  icon,
-  title,
-  items,
-  className,
-}: {
-  icon: ReactNode;
-  title: string;
-  items: string[];
-  className?: string;
-}) => {
+function Highlights({ title, items }: { title: string; items: string[] }) {
+  const id = `highlights-${title.toLowerCase()}`;
   return (
-    <aside>
-      <div className={cn("flex items-center justify-center py-2 print:p-0", className)}>
-        <div className="h-10 w-10 text-3xl print:hidden">{icon}</div>
-        <h3 className="text-xl font-bold text-gray-900 dark:text-white print:text-sm">{title}</h3>
-      </div>
-      <ul className="my-6 space-y-4 lg:mb-0 print:my-2">
-        {items?.map((item) => (
-          <li key={item} className="flex space-x-2.5">
-            <svg
-              className={cn("h-5 w-5 shrink-0", className)}
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fillRule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                clipRule="evenodd"
-              ></path>
-            </svg>
-            <span className="leading-relaxed text-gray-500 dark:text-gray-400">{item}</span>
+    <section
+      aria-labelledby={id}
+      className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0"
+    >
+      <h2
+        id={id}
+        className="mb-4 text-xl font-extrabold tracking-tight text-gray-900 dark:text-white print:mb-1 print:text-sm"
+      >
+        {title}
+      </h2>
+      <ul className="space-y-3 print:space-y-0">
+        {items.map((item) => (
+          <li key={item} className="flex gap-3 text-gray-700 dark:text-gray-300">
+            <FaCheck className="mt-1 shrink-0 text-accent print:hidden" aria-hidden="true" />
+            <span className="leading-relaxed">{item}</span>
           </li>
         ))}
       </ul>
-    </aside>
-  );
-};
-
-function ContactNavItems() {
-  return (
-    <div className="mx-auto max-w-sm text-center md:max-w-3xl lg:max-w-5xl">
-      <div className="mx-auto my-2 flex flex-wrap items-center justify-center gap-2">
-        <span className="flex items-center justify-start space-x-2">
-          <FaSpider className="size-4" />
-          <Link href="https://curiousprogrammer.dev">curiousprogrammer.dev</Link>
-        </span>
-        <span className="flex items-center justify-start space-x-2">
-          <FaGithub className="size-4" />
-          <Link href="https://github.com/cbillowes">github.com/cbillowes</Link>
-        </span>
-        <span className="flex items-center justify-start space-x-2">
-          <FaLinkedinIn className="size-4" />
-          <Link href="https://linkedin.com/in/cbouwer">linkedin.com/in/cbouwer</Link>
-        </span>
-      </div>
-      <p className="text-center">Grand Baie, Mauritius &middot; Remote</p>
-    </div>
+    </section>
   );
 }
 
 export default function ResumePage() {
+  const years = new Date().getFullYear() - CAREER_START_YEAR;
+
   return (
     <Page>
       <Container>
-        <section className="text-center">
-          <ImageContainer
-            width={96}
-            height={96}
-            src="/headshot.webp"
-            alt="Head shot of Clarice Bouwer"
-            className="mb-4 rounded-full border-4 border-white"
-            containerClassName="mx-auto"
-            priority={true}
-          />
-          <div className="print:hidden">
-            <PageHeading>Clarice Bouwer</PageHeading>
-          </div>
-          <div className="hidden print:block">
-            <h1 className="text-lg font-bold print:text-base">Clarice Bouwer</h1>
-          </div>
-          <h2 className="text-lg font-semibold print:text-base">
-            Senior Software Engineer at Arity Craft Limited
-          </h2>
-          <nav className="mb-2 flex flex-col items-start justify-center space-y-4 space-x-4">
-            <ContactNavItems />
-          </nav>
-        </section>
-        <section className="mx-auto mt-4 max-w-3xl print:m-0">
-          <div>
-            <p className="mb-4 text-lg leading-relaxed">
-              A seasoned polyglot full-stack software engineer specializing in web development with
-              20 years of experience delivering digital solutions across industries such as media,
-              event registration, cloud, virtualization, and InsureTech.
+        <article className="mx-auto w-full">
+          <header className="mb-2 lg:mb-4">
+            <ImageContainer
+              width={96}
+              height={96}
+              src="/headshot.webp"
+              alt="Head shot of Clarice Bouwer"
+              className="rounded-full border-4 border-white"
+              containerClassName="mx-auto print:hidden"
+              priority={true}
+            />
+            <p className="my-3 text-center whitespace-nowrap uppercase opacity-70 print:hidden">
+              <RiFileUserLine className="inline-block p-2 text-4xl" aria-hidden="true" />
+              Resume
             </p>
-            <p className="mb-4 text-lg leading-relaxed">
+            <PageTitle>Clarice Bouwer</PageTitle>
+            <p className="text-center text-gray-600 dark:text-gray-400">
+              Senior Software Engineer at Arity Craft Limited &middot; Grand Baie, Mauritius
+              &middot; Remote
+            </p>
+            <ul
+              className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2"
+              aria-label="Contact details"
+            >
+              {contacts.map(({ href, label, icon: Icon }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    title={label}
+                    hideExternal={true}
+                    showTooltip={false}
+                    className="text-gray-700 transition-colors hover:text-accent dark:text-gray-300"
+                  >
+                    <Icon aria-hidden="true" className="print:hidden" /> {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </header>
+
+          <section id="article" aria-label="Summary" className="mx-auto mt-12 max-w-3xl print:mt-4">
+            <p>
+              A seasoned polyglot full-stack software engineer specializing in web development with{" "}
+              {years} years of experience delivering digital solutions across industries such as
+              media, event registration, cloud, virtualization, and InsureTech.
+            </p>
+            <p>
               Recently co-led a remote team of 15 at Cloudsure Limited and Simply Financial
               Services, building a next-generation digital life insurance platform on a
               Clojure-based Polylith architecture spanning more than 15 repositories.
             </p>
-            <p className="mb-4 text-lg leading-relaxed">
+            <p>
               Proven track record highlights innovation, systems thinking, and empathetic leadership
               in guiding high-performing teams. Dedicated to writing elegant code, fostering strong
               development practices, and creating exceptional user experiences.
             </p>
+          </section>
+
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3 print:grid-cols-3 print:gap-4">
+            <Highlights
+              title="Experience"
+              items={[
+                `${years} years of professional experience`,
+                "Diverse skill set and industry exposure in web development",
+                "UX & DevX centric approach to building products",
+                "Team collaboration and leadership",
+                "Strong communication, problem-solving and analytical skills",
+              ]}
+            />
+            <Highlights
+              title="Attributes"
+              items={[
+                "Curious, adaptable, and quick learner",
+                "Creative problem solver with a growth mindset",
+                "Committed to continuous learning and improvement",
+                "People-first culture and team player",
+                "Empathetic leader and mentor",
+                "Accountable and takes ownership",
+              ]}
+            />
+            <Highlights
+              title="Values"
+              items={[
+                "Deliver high-value solutions while reducing waste",
+                "Full ownership of work, accountability and exceed expectations",
+                "Open, honest, and respectful communication",
+                "Lead by listening, fostering collaboration and inspiring innovation",
+                "Reduce costs and build user-centric products and features",
+              ]}
+            />
           </div>
-        </section>
-        <aside className="mx-auto mt-12 mb-2 grid max-w-sm gap-8 px-5 md:max-w-3xl md:grid-cols-3 lg:max-w-5xl print:mt-5 print:grid-cols-3">
-          <Pillar
-            title="Experience"
-            icon={<SiLevelsdotfyi />}
-            className="rounded-full text-pink-600 ring-2 ring-pink-400"
-            items={[
-              `${new Date().getFullYear() - 2005} years of professional experience`,
-              `Diverse skill set and industry exposure in web development`,
-              `UX & DevX centric approach to building products`,
-              `Team collaboration and leadership`,
-              `Strong communication, problem-solving and analytical skills`,
-            ]}
-          />
-          <Pillar
-            title="Attributes"
-            icon={<FaCheckCircle />}
-            className="rounded-full text-green-600 ring-2 ring-green-400"
-            items={[
-              `Curious, adaptable, and quick learner`,
-              `Creative problem solver with a growth mindset`,
-              `Committed to continuous learning and improvement`,
-              `People-first culture and team player`,
-              `Empathetic leader and mentor`,
-              `Accountable and takes ownership`,
-            ]}
-          />
-          <Pillar
-            title="Values"
-            icon={<GiDramaMasks />}
-            className="rounded-full text-blue-600 ring-2 ring-blue-400"
-            items={[
-              `Deliver high-value solutions while reducing waste`,
-              `Full ownership of work, accountability and exceed expectations`,
-              `Open, honest, and respectful communication`,
-              `Lead by listening, fostering collaboration and inspiring innovation`,
-              `Reduce costs and build user-centric products and features`,
-            ]}
-          />
-        </aside>
-        <main className="mx-auto max-w-sm px-5 md:max-w-3xl lg:max-w-5xl">
-          <Timeline />
-        </main>
+
+          <div className="mx-auto mt-16 max-w-5xl print:mt-6">
+            <Timeline groups={getResumeGroups()} />
+          </div>
+        </article>
       </Container>
     </Page>
   );

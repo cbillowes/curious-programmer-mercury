@@ -6,6 +6,7 @@ import { SiClojure, SiGooglecloud } from "react-icons/si";
 
 import { getArticles } from "@/lib/articles";
 import { getCourses } from "@/lib/courses";
+import { CAREER_START_YEAR } from "@/lib/resume";
 import { getScribbles } from "@/lib/scribbles";
 import { cn, getPageMetadata } from "@/lib/utils";
 import { Container } from "@/components/container";
@@ -14,7 +15,6 @@ import { Hero } from "@/components/hero";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
 
-const CAREER_START_YEAR = 2005;
 const BLOG_START_YEAR = 2015;
 
 const socials = [
