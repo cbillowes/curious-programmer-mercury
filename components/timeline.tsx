@@ -55,7 +55,7 @@ function FilterButton({
 function Entry({ entry }: { entry: ResumeEntry }) {
   const { slug, category, title, subtitle, logo, dates, duration, details, os, tech, summary } =
     entry;
-  const { icon: Icon, dot } = getCategoryStyle(category);
+  const { icon: Icon, dot, text, hoverText, border } = getCategoryStyle(category);
   const Os = getOs(os);
   const isTestimonial = category === "Testimonial";
 
@@ -94,7 +94,7 @@ function Entry({ entry }: { entry: ResumeEntry }) {
               </p>
             )}
             <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-              <Link href={slug} className="transition-colors hover:text-accent">
+              <Link href={slug} className={cn("transition-colors", hoverText)}>
                 {title}
               </Link>
             </h3>
@@ -116,7 +116,12 @@ function Entry({ entry }: { entry: ResumeEntry }) {
         </header>
         {summary &&
           (isTestimonial ? (
-            <blockquote className="mt-4 border-l-4 border-accent pl-4 leading-relaxed text-gray-700 italic dark:text-gray-300">
+            <blockquote
+              className={cn(
+                "mt-4 border-l-4 pl-4 leading-relaxed text-gray-700 italic dark:text-gray-300",
+                border,
+              )}
+            >
               {summary}
             </blockquote>
           ) : (
@@ -136,7 +141,10 @@ function Entry({ entry }: { entry: ResumeEntry }) {
         )}
         <Link
           href={slug}
-          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent/75 print:hidden"
+          className={cn(
+            "mt-4 inline-flex items-center gap-2 text-sm font-medium hover:opacity-75 print:hidden",
+            text,
+          )}
         >
           Read more <span className="sr-only">about {title}</span>
           <FaArrowRight aria-hidden="true" />

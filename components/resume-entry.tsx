@@ -71,11 +71,13 @@ function NeighbourLink({
 }) {
   if (!entry) return <div className="hidden md:block" />;
   const isOlder = direction === "older";
+  const { hoverBorder, groupHoverText } = getCategoryStyle(entry.category);
   return (
     <Link
       href={entry.slug}
       className={cn(
-        "group flex h-full w-full items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 transition-colors hover:border-accent dark:border-gray-800 dark:bg-gray-800",
+        "group flex h-full w-full items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 transition-colors dark:border-gray-800 dark:bg-gray-800",
+        hoverBorder,
         isOlder && "md:flex-row-reverse md:text-right",
       )}
     >
@@ -97,7 +99,12 @@ function NeighbourLink({
             </>
           )}
         </span>
-        <span className="block truncate font-bold text-gray-900 transition-colors group-hover:text-accent dark:text-white">
+        <span
+          className={cn(
+            "block truncate font-bold text-gray-900 transition-colors dark:text-white",
+            groupHoverText,
+          )}
+        >
           {entry.title}
         </span>
         {entry.subtitle && (
@@ -113,7 +120,7 @@ function NeighbourLink({
 export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
   const { entry, lead, website, content, tagLinks, newer, older } = detail;
   const { category, title, subtitle, dates, tech } = entry;
-  const { icon: CategoryIcon, label, dot, text } = getCategoryStyle(category);
+  const { icon: CategoryIcon, label, dot, text, hoverText, border } = getCategoryStyle(category);
   const isTestimonial = category === "Testimonial";
 
   return (
@@ -121,7 +128,10 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
       <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl print:hidden">
         <Link
           href="/resume"
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-accent dark:text-gray-400"
+          className={cn(
+            "inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors dark:text-gray-400",
+            hoverText,
+          )}
         >
           <FaArrowLeft aria-hidden="true" /> Back to resume
         </Link>
@@ -170,7 +180,7 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
                 title={`Visit ${toHostname(website)}`}
                 hideExternal={true}
                 showTooltip={false}
-                className="font-medium text-accent hover:text-accent/75"
+                className={cn("font-medium hover:opacity-75", text)}
               >
                 <FaGlobe aria-hidden="true" /> {toHostname(website)}
               </Link>
@@ -186,7 +196,11 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
               <li key={t}>
                 <Badge
                   color={null}
-                  className="rounded-sm bg-accent text-white print:bg-transparent print:p-0 print:text-black"
+                  className={cn(
+                    "rounded-sm text-white",
+                    dot,
+                    "print:bg-transparent print:p-0 print:text-black",
+                  )}
                 >
                   {t}
                 </Badge>
@@ -247,7 +261,12 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
           className="mx-auto mt-10 mb-8 max-w-3xl print:mt-4"
         >
           {lead && (
-            <p className="border-l-4 border-accent pl-5 text-lg! leading-relaxed! text-gray-800 md:text-xl! dark:text-gray-200">
+            <p
+              className={cn(
+                "border-l-4 pl-5 text-lg! leading-relaxed! text-gray-800 md:text-xl! dark:text-gray-200",
+                border,
+              )}
+            >
               {lead}
             </p>
           )}
