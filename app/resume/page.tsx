@@ -1,5 +1,5 @@
 import { IconType } from "react-icons";
-import { FaCheck, FaGithub, FaGlobe, FaLinkedin } from "react-icons/fa6";
+import { FaGithub, FaGlobe, FaLinkedin } from "react-icons/fa6";
 import { RiFileUserLine } from "react-icons/ri";
 
 import { CAREER_START_YEAR, getResumeGroups } from "@/lib/resume";
@@ -26,31 +26,6 @@ export async function generateMetadata() {
     image: "/hero/headshot.webp",
     type: "website",
   });
-}
-
-function Highlights({ title, items }: { title: string; items: string[] }) {
-  const id = `highlights-${title.toLowerCase()}`;
-  return (
-    <section
-      aria-labelledby={id}
-      className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0"
-    >
-      <h2
-        id={id}
-        className="mb-4 text-xl font-extrabold tracking-tight text-gray-900 dark:text-white print:mb-1 print:text-sm"
-      >
-        {title}
-      </h2>
-      <ul className="space-y-3 print:space-y-0">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3 text-gray-700 dark:text-gray-300">
-            <FaCheck className="mt-1 shrink-0 text-accent print:hidden" aria-hidden="true" />
-            <span className="leading-relaxed">{item}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
 }
 
 export default function ResumePage() {
@@ -116,40 +91,6 @@ export default function ResumePage() {
               development practices, and creating exceptional user experiences.
             </p>
           </section>
-
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3 print:grid-cols-3 print:gap-4">
-            <Highlights
-              title="Experience"
-              items={[
-                `${years} years of professional experience`,
-                "Diverse skill set and industry exposure in web development",
-                "UX & DevX centric approach to building products",
-                "Team collaboration and leadership",
-                "Strong communication, problem-solving and analytical skills",
-              ]}
-            />
-            <Highlights
-              title="Attributes"
-              items={[
-                "Curious, adaptable, and quick learner",
-                "Creative problem solver with a growth mindset",
-                "Committed to continuous learning and improvement",
-                "People-first culture and team player",
-                "Empathetic leader and mentor",
-                "Accountable and takes ownership",
-              ]}
-            />
-            <Highlights
-              title="Values"
-              items={[
-                "Deliver high-value solutions while reducing waste",
-                "Full ownership of work, accountability and exceed expectations",
-                "Open, honest, and respectful communication",
-                "Lead by listening, fostering collaboration and inspiring innovation",
-                "Reduce costs and build user-centric products and features",
-              ]}
-            />
-          </div>
 
           <div className="mx-auto mt-16 max-w-5xl print:mt-6">
             <Timeline groups={getResumeGroups()} />

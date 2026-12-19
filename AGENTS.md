@@ -185,7 +185,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── about/page.tsx               # About: article-style layout (hero, title, tech badges, social links, bio, stats, resume CTA)
 │   ├── tags/page.tsx                # All tags taxonomy
 │   ├── tag/[tag]/page.tsx           # Content by tag
-│   ├── resume/page.tsx              # Resume: article-style header, summary, highlight cards, filterable timeline
+│   ├── resume/page.tsx              # Resume: article-style header, summary, filterable timeline
 │   ├── resume/[slug]/page.tsx       # Individual resume entry
 │   ├── community/page.tsx
 │   ├── privacy/page.tsx
