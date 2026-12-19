@@ -178,6 +178,7 @@ const resume = defineCollection({
       name: z.string().optional(),
       description: z.string().optional(),
       logo: z.string().optional(),
+      website: z.url().optional(),
       category: z.string().optional(),
       company: z.string().optional(),
       jobTitle: z.string().optional(),

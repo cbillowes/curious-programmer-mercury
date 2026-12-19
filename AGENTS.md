@@ -112,7 +112,7 @@ Content lives in `data/` and is processed at build time by `content-collections`
 
 - ~35 files, one per role/education entry
 - Route: `/resume/<slug>`
-- Frontmatter includes a `resume:` object with `name`, `company`, `jobTitle`, `type`, `arrangement`, `location`, `start`, `end`, `tech[]`, `logo`, `category`
+- Frontmatter includes a `resume:` object with `name`, `company`, `jobTitle`, `type`, `arrangement`, `location`, `start`, `end`, `tech[]`, `logo`, `website`, `category`
 
 ### Drafts (`data/drafts/`)
 
@@ -129,7 +129,7 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | `` `youtube:URL` ``                     | Embeds YouTube iframe               |
 | `` `gif:filename:caption=...` ``        | Renders GIF player with still frame |
 | `` `alert:type=...:message` ``          | Renders an alert box                |
-| `` `tags:tag1,tag2` ``                  | Renders pink badge tags             |
+| `` `tags:tag1,tag2` ``                  | Renders small blue badge tags       |
 | `` `badge:className,text=...` ``        | Renders a badge                     |
 | `` `pronounce:word` ``                  | Renders inline code style           |
 | `` `img:...` ``                         | Renders ArticleImage component      |
@@ -186,7 +186,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── tags/page.tsx                # All tags taxonomy
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/page.tsx              # Resume: article-style header, summary, filterable timeline
-│   ├── resume/[slug]/page.tsx       # Individual resume entry
+│   ├── resume/[slug]/page.tsx       # Individual resume entry (static params, metadata)
 │   ├── community/page.tsx
 │   ├── privacy/page.tsx
 │   └── api/
@@ -197,7 +197,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── footer.tsx
 │   ├── page.tsx                     # Page wrapper (Header + Footer)
 │   ├── markdown.tsx                 # ReactMarkdown renderer with custom directive handling
-│   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent, ResumeContent; exports PageTitle
+│   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent; exports PageTitle
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── preview.tsx                  # Article card/preview
@@ -212,13 +212,15 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
 │   ├── accordion.tsx                # Accordion with independently opening panels (tags page)
-│   └── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
+│   ├── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
+│   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
+│   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
 │
 ├── lib/                             # Server-side data access and utilities
 │   ├── articles.ts                  # getArticles(), getArticlesByYear(), getArticlesByYearOrSlug()
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
-│   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeGroups(), CAREER_START_YEAR
+│   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
 │   ├── tags.ts                      # getTags(), prettifyTag(), getByTag()
 │   ├── config.ts                    # Env var constants (Algolia, website URL, IS_DEV)
 │   ├── theme-mode.ts                # Light/dark/auto mode helpers + pre-paint script for <head>

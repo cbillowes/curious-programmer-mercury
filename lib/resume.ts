@@ -52,6 +52,11 @@ export function getResumeBySlug(slug: string) {
   return allResumes.find((resume) => `/resume/${slug}` === resume.slug);
 }
 
+/** The slug of every resume entry, without the `/resume/` prefix. */
+export function getResumeSlugs() {
+  return allResumes.map((resume) => resume.slug.replace(/^\/resume\//, ""));
+}
+
 function formatDate(date: Date, options: Intl.DateTimeFormatOptions) {
   return date.toLocaleDateString("en-GB", { timeZone: "UTC", ...options });
 }
@@ -121,4 +126,63 @@ export function getResumeGroups(): ResumeGroup[] {
     ...category,
     entries: entries.filter((entry) => entry.category === category.key),
   }));
+}
+
+/** A labelled detail about an entry, such as where or how the work was done. */
+export type ResumeFact = { label: string; value: string };
+
+/** Everything a resume entry's own page shows. */
+export type ResumeEntryDetail = {
+  entry: ResumeEntry;
+  /** The summary, when the page should lead with it. */
+  lead?: string;
+  facts: ResumeFact[];
+  website?: string;
+  /** The image used when the page is shared. */
+  share: string;
+  content: string;
+  /** The next more recent entry in the same category. */
+  newer?: ResumeEntry;
+  /** The next older entry in the same category. */
+  older?: ResumeEntry;
+};
+
+function normalise(text: string) {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+/** A resume entry with its content and neighbours, for its own page. */
+export function getResumeEntry(slug: string): ResumeEntryDetail | undefined {
+  const resume = getResumeBySlug(slug);
+  if (!resume) return undefined;
+
+  const entry = toEntry(resume);
+  const siblings = getResume()
+    .map(toEntry)
+    .filter(({ category }) => category === entry.category);
+  const index = siblings.findIndex((sibling) => sibling.slug === entry.slug);
+
+  const { location, type, arrangement, website } = resume.resume;
+  const facts = [
+    { label: "Location", value: location },
+    { label: "Type", value: type },
+    { label: "Arrangement", value: arrangement },
+  ].filter((fact): fact is ResumeFact => Boolean(fact.value));
+
+  // A testimonial's content is the quote itself, and some entries open with
+  // their summary word for word: leading with it then only repeats it.
+  const { summary } = entry;
+  const repeatsContent = summary && normalise(resume.content).includes(normalise(summary));
+  const lead = entry.category === "Testimonial" || repeatsContent ? undefined : summary;
+
+  return {
+    entry,
+    lead,
+    facts,
+    website,
+    share: resume.share,
+    content: resume.content,
+    newer: index > 0 ? siblings[index - 1] : undefined,
+    older: index >= 0 ? siblings[index + 1] : undefined,
+  };
 }

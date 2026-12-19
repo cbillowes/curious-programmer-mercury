@@ -1,43 +1,40 @@
 import { notFound } from "next/navigation";
 
-import { getResumeBySlug } from "@/lib/resume";
+import { getResumeEntry, getResumeSlugs } from "@/lib/resume";
 import { getPageMetadata } from "@/lib/utils";
 import { Container } from "@/components/container";
-import { ResumeContent } from "@/components/content";
 import { Page } from "@/components/page";
+import { ResumeEntryPage } from "@/components/resume-entry";
 
-type Props = {
-  params: {
-    slug: string;
-  };
-};
-
-export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  const data = getResumeBySlug(slug);
-  if (data) {
-    return getPageMetadata({
-      title: data.resume?.company ?? data.resume?.name ?? "Resume",
-      description: data.resume?.summary ?? "",
-      slug: data.slug,
-      image: data.share,
-      type: "article",
-    });
-  }
+export function generateStaticParams() {
+  return getResumeSlugs().map((slug) => ({ slug }));
 }
 
-export default async function ResumePage({ params }: Props) {
+export async function generateMetadata({ params }: PageProps<"/resume/[slug]">) {
   const { slug } = await params;
+  const detail = getResumeEntry(slug);
+  if (!detail) return;
 
-  const data = getResumeBySlug(slug);
-  if (!data) {
-    notFound();
-  }
+  const { entry } = detail;
+  const isRole = entry.category === "Career" || entry.category === "Education";
+  return getPageMetadata({
+    title: isRole && entry.subtitle ? `${entry.title} at ${entry.subtitle}` : entry.title,
+    description: entry.summary ?? "",
+    slug: entry.slug,
+    image: detail.share,
+    type: "article",
+  });
+}
+
+export default async function ResumeEntryRoute({ params }: PageProps<"/resume/[slug]">) {
+  const { slug } = await params;
+  const detail = getResumeEntry(slug);
+  if (!detail) notFound();
 
   return (
     <Page>
       <Container>
-        <ResumeContent resumePage={data} />
+        <ResumeEntryPage detail={detail} />
       </Container>
     </Page>
   );

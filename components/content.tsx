@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { Article, Course, Resume, Scribble } from "@/.content-collections/generated";
+import { Article, Course, Scribble } from "@/.content-collections/generated";
 import { FaBook } from "react-icons/fa6";
 import { MdOutlineSchool } from "react-icons/md";
 import { RiArticleLine, RiPagesLine } from "react-icons/ri";
@@ -254,34 +254,6 @@ export function ArticleContent({ article }: { article: Article }) {
       <Navigation previous={previous} next={next} />
       <Comments />
       <Summary summary={summary ?? abstract} text={content} />
-    </article>
-  );
-}
-
-export function ResumeContent({ resumePage }: { resumePage: Resume }) {
-  if (!resumePage) return null;
-  const { resume } = resumePage;
-  return (
-    <article>
-      <header className="mb-2 lg:mb-4">
-        {resume.logo && (
-          <ImageContainer
-            width={112}
-            height={112}
-            src={`/logos/${resume.logo}`}
-            alt={resume.company ?? (resume.name || "Logo")}
-            className="rounded-md bg-white p-2"
-            containerClassName="mx-auto"
-            priority={true}
-            fill={false}
-          />
-        )}
-        <PageTitle>{resume.company ?? resume.name}</PageTitle>
-      </header>
-      <PageStickyHeader title={resume.company ?? ""} type="resume" to="/resume" />
-      <section id="article" className="mx-auto mb-8 max-w-3xl">
-        <Markdown content={resumePage.content} />
-      </section>
     </article>
   );
 }

@@ -40,9 +40,9 @@ function YouTubeEmbed({ url }: { url: string }) {
 
 function Tag({ tag }: { tag: string }) {
   return (
-    <Badge className="rounded-md bg-pink-600! px-4 text-lg text-pink-100! hover:bg-blue-600!">
-      {tag}
-    </Badge>
+    <li className="m-0! list-none! p-0! leading-none!">
+      <Badge className="rounded-sm">{tag}</Badge>
+    </li>
   );
 }
 
@@ -132,11 +132,11 @@ export function Markdown({ content }: { content: string }) {
             if (children.startsWith("tags:")) {
               const tags = children.replace("tags:", "").trim().split(",");
               return (
-                <div className="my-4 flex flex-wrap gap-2">
+                <ul className="my-4! ml-0! flex flex-wrap gap-2">
                   {tags.map((tag) => (
                     <Tag key={tag.trim()} tag={tag.trim()} />
                   ))}
-                </div>
+                </ul>
               );
             }
             if (children.startsWith("badge:")) {

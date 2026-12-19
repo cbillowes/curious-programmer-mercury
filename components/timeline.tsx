@@ -1,99 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { IconType } from "react-icons";
-import {
-  FaApple,
-  FaArrowRight,
-  FaBriefcase,
-  FaCode,
-  FaGraduationCap,
-  FaLinux,
-  FaMicrophone,
-  FaNewspaper,
-  FaPodcast,
-  FaPrint,
-  FaQuoteLeft,
-  FaWindows,
-} from "react-icons/fa6";
+import { FaArrowRight, FaPrint } from "react-icons/fa6";
 
 import type { ResumeEntry, ResumeGroup } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
-
-const ALL = "All";
-
-type CategoryStyle = {
-  icon: IconType;
-  /** The filter chip when selected. */
-  active: string;
-  /** The filter chip's hover and focus colours when not selected. */
-  idle: string;
-  /** The category's dot on the timeline. */
-  dot: string;
-};
-
-const categoryStyles: Record<string, CategoryStyle> = {
-  [ALL]: {
-    icon: FaBriefcase,
-    active: "border-indigo-600 bg-indigo-600 text-white",
-    idle: "hover:border-indigo-500 hover:text-indigo-600 focus-visible:ring-indigo-500/30 dark:hover:text-indigo-400",
-    dot: "bg-indigo-600",
-  },
-  Career: {
-    icon: FaBriefcase,
-    active: "border-orange-600 bg-orange-600 text-white",
-    idle: "hover:border-orange-500 hover:text-orange-600 focus-visible:ring-orange-500/30 dark:hover:text-orange-400",
-    dot: "bg-orange-600",
-  },
-  Education: {
-    icon: FaGraduationCap,
-    active: "border-pink-600 bg-pink-600 text-white",
-    idle: "hover:border-pink-500 hover:text-pink-600 focus-visible:ring-pink-500/30 dark:hover:text-pink-400",
-    dot: "bg-pink-600",
-  },
-  Project: {
-    icon: FaCode,
-    active: "border-purple-600 bg-purple-600 text-white",
-    idle: "hover:border-purple-500 hover:text-purple-600 focus-visible:ring-purple-500/30 dark:hover:text-purple-400",
-    dot: "bg-purple-600",
-  },
-  Talk: {
-    icon: FaMicrophone,
-    active: "border-teal-600 bg-teal-600 text-white",
-    idle: "hover:border-teal-500 hover:text-teal-600 focus-visible:ring-teal-500/30 dark:hover:text-teal-400",
-    dot: "bg-teal-600",
-  },
-  Podcast: {
-    icon: FaPodcast,
-    active: "border-blue-600 bg-blue-600 text-white",
-    idle: "hover:border-blue-500 hover:text-blue-600 focus-visible:ring-blue-500/30 dark:hover:text-blue-400",
-    dot: "bg-blue-600",
-  },
-  Publication: {
-    icon: FaNewspaper,
-    active: "border-yellow-300 bg-yellow-300 text-yellow-900",
-    idle: "hover:border-yellow-400 hover:text-yellow-700 focus-visible:ring-yellow-400/30 dark:hover:text-yellow-300",
-    dot: "bg-yellow-300 text-yellow-900",
-  },
-  Testimonial: {
-    icon: FaQuoteLeft,
-    active: "border-green-600 bg-green-600 text-white",
-    idle: "hover:border-green-500 hover:text-green-600 focus-visible:ring-green-500/30 dark:hover:text-green-400",
-    dot: "bg-green-600",
-  },
-};
-
-function getCategoryStyle(category: string) {
-  return categoryStyles[category] ?? categoryStyles.Career;
-}
-
-const osIcons: Record<string, { icon: IconType; name: string }> = {
-  windows: { icon: FaWindows, name: "Windows" },
-  macOS: { icon: FaApple, name: "macOS" },
-  linux: { icon: FaLinux, name: "Linux" },
-};
+import { ALL, getCategoryStyle, getOs } from "@/components/resume-category";
 
 function FilterButton({
   category,
@@ -142,7 +56,7 @@ function Entry({ entry }: { entry: ResumeEntry }) {
   const { slug, category, title, subtitle, logo, dates, duration, details, os, tech, summary } =
     entry;
   const { icon: Icon, dot } = getCategoryStyle(category);
-  const Os = os ? osIcons[os] : undefined;
+  const Os = getOs(os);
   const isTestimonial = category === "Testimonial";
 
   return (
