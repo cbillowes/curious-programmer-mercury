@@ -128,18 +128,19 @@ Content lives in `data/` and is processed at build time by `content-collections`
 
 Custom inline code directives supported in `components/markdown.tsx`:
 
-| Directive                               | Effect                              |
-| --------------------------------------- | ----------------------------------- |
-| `` `youtube:URL` ``                     | Embeds YouTube iframe               |
-| `` `gif:filename:caption=...` ``        | Renders GIF player with still frame |
-| `` `alert:type=...:message` ``          | Renders an alert box                |
-| `` `tags:tag1,tag2` ``                  | Renders small blue badge tags       |
-| `` `badge:className,text=...` ``        | Renders a badge                     |
-| `` `pronounce:word` ``                  | Renders inline code style           |
-| `` `img:...` ``                         | Renders ArticleImage component      |
-| Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title |
-| Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame  |
-| Fenced ` ```footnote `                  | Small centred caption under a block |
+| Directive                               | Effect                                   |
+| --------------------------------------- | ---------------------------------------- |
+| `` `youtube:URL` ``                     | Embeds YouTube iframe                    |
+| `` `gif:filename:caption=...` ``        | Renders GIF player with still frame      |
+| `` `alert:type=...:message` ``          | Renders an alert box                     |
+| `` `tags:tag1,tag2` ``                  | Renders small blue badge tags            |
+| `` `badge:className,text=...` ``        | Renders a badge                          |
+| `` `pronounce:word` ``                  | Renders inline code style                |
+| `` `img:...` ``                         | Renders ArticleImage component           |
+| Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title      |
+| Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame       |
+| Fenced ` ```footnote `                  | Small centred caption under a block      |
+| Twitter embed code (`twitter-tweet`)    | Static tweet card; its script is dropped |
 
 Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 
@@ -218,6 +219,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── mermaid.tsx                  # Mermaid diagram renderer: site-palette theme, redrawn on light/dark change
 │   ├── footnote.tsx                 # Footnote: caption under a diagram, image or code block (```footnote)
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
+│   ├── tweet.tsx                    # Tweet card drawn from Twitter embed code; nothing loaded from Twitter
 │   ├── button.tsx                   # Primary button
 │   ├── badge.tsx                    # Small label/tag badge
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)

@@ -14,6 +14,7 @@ import { GifPlayer } from "@/components/gif-player";
 import { getHeadingId, HeadingLink } from "@/components/heading-link";
 import { Link } from "@/components/link";
 import { Table } from "@/components/table";
+import { isTweetScript, parseTweet, Tweet } from "@/components/tweet";
 
 function YouTubeEmbed({ url }: { url: string }) {
   // Extract video ID from various YouTube URL formats
@@ -133,6 +134,12 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
           );
         },
         table: ({ children }) => <Table>{children}</Table>,
+        // Twitter's embed code becomes a card, so its script is not needed.
+        blockquote: ({ node, children, ...props }) => {
+          const tweet = parseTweet(node);
+          return tweet ? <Tweet {...tweet} /> : <blockquote {...props}>{children}</blockquote>;
+        },
+        script: ({ node, ...props }) => (isTweetScript(node) ? null : <script {...props} />),
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         code: ({ inline, className, children }: any) => {
           if (typeof children === "string") {

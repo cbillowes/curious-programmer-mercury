@@ -269,12 +269,13 @@ body {
   @apply list-decimal;
 }
 
-#article blockquote {
+/* A tweet's text is a quote too, but its card frames it instead. */
+#article blockquote:not(.tweet) {
   @apply relative mb-8 border-l-8 border-pink-600 pl-14;
 }
 
 /* Decorative opening quote mark, hanging in the gutter beside the text. */
-#article blockquote::before {
+#article blockquote:not(.tweet)::before {
   content: "\201C";
   content: "\201C" / "";
   @apply pointer-events-none absolute top-0 left-3 font-serif text-7xl leading-none text-pink-600 select-none dark:text-pink-500;
