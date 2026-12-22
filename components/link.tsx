@@ -27,6 +27,8 @@ export function Link(props: Props) {
   } = props;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Leave ⌘/Ctrl/Shift/Alt-clicks to the browser: they open a new tab or window, or download.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (!href) return;
     NProgress.start();
