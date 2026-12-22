@@ -7,7 +7,8 @@ import { clearNextImageCache, imageChanges, lockImages, mostOriginal } from "./i
 /*
  * Makes a .webp and a .jpg of every image. Images that share a name are copies
  * of one picture: when a new one is dropped in, it replaces all the others, and
- * is itself scaled down and compressed the same way.
+ * is itself scaled down and compressed the same way. GIFs are the exception:
+ * they are read to make copies, but never compressed or replaced.
  *
  * Usage: node scripts/optimize-images.mjs <file or folder> [quality] [--all]
  * With --all, every image is also compressed again, and rewritten where that
@@ -23,8 +24,9 @@ const MAX_WIDTH = 2560;
 // as each lossy pass loses a little more of the picture.
 const MIN_SAVING = 0.1;
 const REQUIRED = [".webp", ".jpg"];
-// Animations are kept as they are: re-encoding a GIF rarely makes it smaller.
-const KEEP_AS_IS = new Set([".gif"]);
+// GIFs are never written, neither compressed nor replaced by a copy: writing
+// one can drop its animation. They are only read, to make their copies.
+const NEVER_WRITTEN = new Set([".gif"]);
 
 // Formats that hold one frame take only the first frame of an animation.
 const firstFrame = (options) => ({ ...options, animated: false });
@@ -35,7 +37,6 @@ const ENCODERS = {
   // A palette of up to 256 colours: a quarter of the size, and no more visible
   // loss than a .webp or .jpg at the same quality.
   ".png": (input, options) => sharp(input, firstFrame(options)).png({ palette: true, quality }),
-  ".gif": (input, options) => sharp(input, options).gif(),
 };
 
 await lockImages();
@@ -44,6 +45,14 @@ let replaced = false;
 
 function extension(file) {
   return path.extname(file).toLowerCase();
+}
+
+function isImage(file) {
+  return extension(file) in ENCODERS || NEVER_WRITTEN.has(extension(file));
+}
+
+function isWritable(file) {
+  return !NEVER_WRITTEN.has(extension(file));
 }
 
 function pickSource(files) {
@@ -118,9 +127,9 @@ async function processGroup(stem, files) {
   // Copies are made when missing, replaced along with the picture, and with
   // --all compressed again.
   const copies = (isReplacement || recompressAll ? [...files, ...missing] : missing).filter(
-    (file) => !sameFile(file, source),
+    (file) => !sameFile(file, source) && isWritable(file),
   );
-  const compressSource = (isReplacement || recompressAll) && !KEEP_AS_IS.has(extension(source));
+  const compressSource = (isReplacement || recompressAll) && isWritable(source);
 
   if (copies.length === 0 && !compressSource) return;
 
@@ -148,7 +157,7 @@ function collectFiles(dir) {
     const fullPath = path.join(dir, file);
     if (fs.statSync(fullPath).isDirectory()) {
       results.push(...collectFiles(fullPath));
-    } else if (extension(file) in ENCODERS) {
+    } else if (isImage(file)) {
       results.push(fullPath);
     }
   }
@@ -174,7 +183,7 @@ const files = fs.statSync(fromPath).isDirectory()
   : fs
       .readdirSync(path.dirname(fromPath))
       .map((file) => path.join(path.dirname(fromPath), file))
-      .filter((file) => stemOf(file) === stemOf(fromPath) && extension(file) in ENCODERS);
+      .filter((file) => stemOf(file) === stemOf(fromPath) && isImage(file));
 
 console.log(
   `🧪 Processing ${files.length} image(s) from ${fromPath} (quality: ${quality}${recompressAll ? ", compressing all" : ""})...`,
