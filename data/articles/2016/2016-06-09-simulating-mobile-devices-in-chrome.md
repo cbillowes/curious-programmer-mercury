@@ -1,7 +1,7 @@
 ---
-title: Simulating mobile devices in Chrome
+title: Simulating Mobile Devices in Chrome
 date: 2016-06-09 00:17:28 +0200
-cover: device-emulation-preview.jpg
+cover: emulation.jpg
 tags:
   - Chrome
   - Chrome DevTools
@@ -50,7 +50,7 @@ used to achieve this but is beyond the scope of this topic.
       - Windows: `Ctrl` + `Shift` + `M`
       - Mac: `Cmd` + `Shift` + `M`
 
-      ![Toggle Device Toolbar](device-toggle.png)
+      ![Toggle Device Toolbar](/articles/device-toggle.png)
 
       You can disable Device Mode by clicking on the icon or using the same
       shortcuts as above.
@@ -61,7 +61,7 @@ These controls give you the ability to test your web page across a variety of
 devices or directly interact with the responsive nature of it. You can change
 the device, width, height, zoom and orientation _(if height is present)_.
 
-![Screenshot](./viewport-controls.jpg "iPad device selected through the Viewport controls")
+![Screenshot](/articles/viewport-controls.jpg "iPad device selected through the Viewport controls")
 _Source of image: Screenshot of viewport controls in Chrome Developer Tools_
 
 ### Configure devices
@@ -80,7 +80,7 @@ You can get a comprehensive list from
 > it takes to draw a single pixel used by CSS. The more screen pixels used, the
 > sharper the image. You should be able to distinguish the difference between standard, HiDPI and Retina displays.
 
-![Screenshot](./emulated-devices.jpg "Selected Galaxy Note 3 and Galaxy Note II in emulated devices to add them to the list of devices")
+![Screenshot](/articles/emulated-devices.jpg "Selected Galaxy Note 3 and Galaxy Note II in emulated devices to add them to the list of devices")
 _Source of image: Screenshot of emulated devices in Chrome_
 
 ## Media queries
@@ -88,7 +88,7 @@ _Source of image: Screenshot of emulated devices in Chrome_
 You can use the media query inspector by clicking on **Show media queries** in
 the vertical three dot menu at the top-right corner of the Viewport controls.
 
-![Screenshot](./show-media-queries.jpg "Media queries inspector on iPad display")
+![Screenshot](/articles/show-media-queries.jpg "Media queries inspector on iPad display")
 _Source of image: Screenshot of media queries in the Chrome Developer Tools_
 
 The media queries for the web page are detected and displayed as colored bars.
