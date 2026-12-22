@@ -101,9 +101,9 @@ export default async function TagsPage() {
   return (
     <Page>
       <Container>
-        <div className="mx-auto max-w-sm md:max-w-3xl lg:max-w-5xl">
+        <div className="mx-auto max-w-sm md:max-w-3xl">
           <PageHeading>Tags</PageHeading>
-          <p className="mx-auto max-w-3xl text-center text-gray-600 dark:text-gray-300">
+          <p className="text-center text-gray-600 dark:text-gray-300">
             I write about a variety of topics related to software development, including technical
             and soft skills. To help you find content that interests you, I use tags to categorize
             my articles. Browse the tags below to discover articles on specific topics.
