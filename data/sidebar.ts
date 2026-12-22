@@ -37,7 +37,7 @@ export const sidebarItems = [
   {
     name: "Legalities",
     items: [
-      { to: "/privacy", name: "Privacy" },
+      { to: "/privacy", name: "Privacy policy" },
       { to: "/community", name: "Community guidelines" },
     ],
   },
