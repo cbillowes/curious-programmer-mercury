@@ -236,6 +236,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── not-found.tsx                # NotFoundMessage: StatusMessage showing the missing path, home and blog links
 │   ├── timeline.tsx                 # Resume timeline: category + skill filters, print button, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
+│   ├── entry-steps.tsx              # Dots + arrow keys that step through a resume category's entries
+│   ├── skill-trail.tsx              # Resume entry tech badges: press one to see where else it was used
 │   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
 │
 ├── lib/                             # Server-side data access and utilities

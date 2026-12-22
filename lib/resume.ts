@@ -145,6 +145,10 @@ export type ResumeEntryDetail = {
   content: string;
   /** Links to the blog's tag pages for the content's tags that are also blog tags. */
   tagLinks: Record<string, string>;
+  /** Every entry in the same category, this one included, newest first. */
+  siblings: ResumeEntry[];
+  /** The other entries that use each of this entry's skills. */
+  trails: Record<string, ResumeEntry[]>;
   /** The next more recent entry in the same category. */
   newer?: ResumeEntry;
   /** The next older entry in the same category. */
@@ -168,9 +172,12 @@ export function getResumeEntry(slug: string): ResumeEntryDetail | undefined {
   if (!resume) return undefined;
 
   const entry = toEntry(resume);
-  const siblings = getResume()
-    .map(toEntry)
-    .filter(({ category }) => category === entry.category);
+  const entries = getResume().map(toEntry);
+  const siblings = entries.filter(({ category }) => category === entry.category);
+  const others = entries.filter((other) => other.slug !== entry.slug);
+  const trails = Object.fromEntries(
+    entry.tech.map((skill) => [skill, others.filter(({ tech }) => tech.includes(skill))]),
+  );
   const index = siblings.findIndex((sibling) => sibling.slug === entry.slug);
 
   const { location, type, arrangement, website } = resume.resume;
@@ -194,6 +201,8 @@ export function getResumeEntry(slug: string): ResumeEntryDetail | undefined {
     share: resume.share,
     content: resume.content,
     tagLinks: getTagLinks(getContentTags(resume.content)),
+    siblings,
+    trails,
     newer: index > 0 ? siblings[index - 1] : undefined,
     older: index >= 0 ? siblings[index + 1] : undefined,
   };

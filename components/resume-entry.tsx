@@ -2,14 +2,16 @@ import { FaArrowLeft, FaArrowRight, FaGlobe } from "react-icons/fa6";
 
 import type { ResumeEntry, ResumeEntryDetail } from "@/lib/resume";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/badge";
 import { PageTitle } from "@/components/content";
+import { EntrySteps } from "@/components/entry-steps";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Markdown } from "@/components/markdown";
 import { getCategoryStyle, getOs } from "@/components/resume-category";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { SkillTrail } from "@/components/skill-trail";
 import { StickyHeader } from "@/components/sticky-header";
+import { Tilt } from "@/components/tilt";
 
 function toHostname(url: string) {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -36,6 +38,7 @@ function Logo({ entry, size }: { entry: ResumeEntry; size: number }) {
 
 function Facts({ detail }: { detail: ResumeEntryDetail }) {
   const { entry, facts } = detail;
+  const { hoverBorder } = getCategoryStyle(entry.category);
   const Os = getOs(entry.os);
   const items = [...facts, ...(Os ? [{ label: "Worked on", value: Os.name, icon: Os.icon }] : [])];
   if (items.length === 0) return null;
@@ -47,19 +50,44 @@ function Facts({ detail }: { detail: ResumeEntryDetail }) {
         return (
           <div
             key={label}
-            className="rounded-xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0"
+            className={cn(
+              "group/fact rounded-xl border border-gray-200 bg-white px-4 py-3 transition duration-300 ease-spring hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0",
+              hoverBorder,
+            )}
           >
             <dt className="text-xs font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400">
               {label}
             </dt>
             <dd className="mt-1 flex items-center gap-1.5 font-semibold text-gray-900 dark:text-white">
-              {Icon && <Icon aria-hidden="true" />}
+              {Icon && (
+                <Icon
+                  aria-hidden="true"
+                  className="transition-transform duration-500 ease-spring group-hover/fact:scale-125 group-hover/fact:-rotate-12 motion-reduce:transform-none"
+                />
+              )}
               {value}
             </dd>
           </div>
         );
       })}
     </dl>
+  );
+}
+
+/** A key to press, which leans the way it leads when its link is hovered. */
+function ArrowKey({ direction }: { direction: "newer" | "older" }) {
+  const isOlder = direction === "older";
+  const Arrow = isOlder ? FaArrowRight : FaArrowLeft;
+  return (
+    <kbd
+      aria-hidden="true"
+      className={cn(
+        "inline-flex size-5 items-center justify-center rounded-sm border border-b-2 border-gray-300 transition-transform duration-300 ease-spring motion-reduce:transform-none dark:border-gray-600",
+        isOlder ? "group-hover:translate-x-1" : "group-hover:-translate-x-1",
+      )}
+    >
+      <Arrow className="size-2.5" />
+    </kbd>
   );
 }
 
@@ -76,8 +104,9 @@ function NeighbourLink({
   return (
     <Link
       href={entry.slug}
+      aria-keyshortcuts={isOlder ? "ArrowRight" : "ArrowLeft"}
       className={cn(
-        "group flex h-full w-full items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 transition-colors dark:border-gray-800 dark:bg-gray-800",
+        "group flex h-full w-full items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 transition duration-300 hover:shadow-xl dark:border-gray-800 dark:bg-gray-800",
         hoverBorder,
         isOlder && "md:flex-row-reverse md:text-right",
       )}
@@ -92,11 +121,11 @@ function NeighbourLink({
         >
           {isOlder ? (
             <>
-              Older <FaArrowRight aria-hidden="true" />
+              Older <ArrowKey direction="older" />
             </>
           ) : (
             <>
-              <FaArrowLeft aria-hidden="true" /> Newer
+              <ArrowKey direction="newer" /> Newer
             </>
           )}
         </span>
@@ -119,7 +148,7 @@ function NeighbourLink({
 }
 
 export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
-  const { entry, lead, website, content, tagLinks, newer, older } = detail;
+  const { entry, lead, website, content, tagLinks, siblings, trails, newer, older } = detail;
   const { category, title, subtitle, dates, tech } = entry;
   const { icon: CategoryIcon, label, dot, text, hoverText, border } = getCategoryStyle(category);
   const isTestimonial = category === "Testimonial";
@@ -127,23 +156,38 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
   return (
     <article className="mx-auto w-full">
       <ScrollProgress />
-      <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl print:hidden">
+      <nav
+        aria-label="Breadcrumb"
+        className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-3 print:hidden"
+      >
         <Link
           href="/resume"
           className={cn(
-            "inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors dark:text-gray-400",
+            "group inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors dark:text-gray-400",
             hoverText,
           )}
         >
-          <FaArrowLeft aria-hidden="true" /> Back to resume
+          <FaArrowLeft
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:-translate-x-1 motion-reduce:transform-none"
+          />
+          Back to resume
         </Link>
+        <EntrySteps entries={siblings} current={entry.slug} label={label} />
       </nav>
 
       <header className="mt-6 mb-2 lg:mb-4">
         {entry.logo && (
-          <div className="mx-auto w-fit rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700 print:hidden">
-            <Logo entry={entry} size={112} />
-          </div>
+          <Tilt className="mx-auto w-fit animate-rise print:hidden">
+            <div
+              className={cn(
+                "shadow-lg ring-1 ring-gray-200 transition-shadow duration-300 hover:shadow-2xl dark:ring-gray-700",
+                isTestimonial ? "rounded-full" : "rounded-xl",
+              )}
+            >
+              <Logo entry={entry} size={112} />
+            </div>
+          </Tilt>
         )}
         <p
           className={cn(
@@ -189,27 +233,7 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
             )}
           </div>
         )}
-        {tech.length > 0 && (
-          <ul
-            className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-2"
-            aria-label="Tech"
-          >
-            {tech.map((t) => (
-              <li key={t}>
-                <Badge
-                  color={null}
-                  className={cn(
-                    "rounded-sm text-white",
-                    dot,
-                    "print:bg-transparent print:p-0 print:text-black",
-                  )}
-                >
-                  {t}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        )}
+        {tech.length > 0 && <SkillTrail tech={tech} trails={trails} category={category} />}
       </header>
 
       <StickyHeader>
@@ -232,11 +256,11 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
 
       {isTestimonial ? (
         <section aria-label="Testimonial" className="mx-auto mt-12 mb-8 max-w-3xl print:mt-4">
-          <figure className="relative rounded-2xl border border-gray-200 bg-white p-8 md:p-10 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0">
+          <figure className="group/quote relative reveal rounded-2xl border border-gray-200 bg-white p-8 md:p-10 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0">
             <span
               aria-hidden="true"
               className={cn(
-                "absolute -top-5 left-8 flex size-10 items-center justify-center rounded-full text-white print:hidden",
+                "absolute -top-5 left-8 flex size-10 items-center justify-center rounded-full text-white transition-transform duration-500 ease-spring group-hover/quote:scale-125 group-hover/quote:-rotate-12 motion-reduce:transform-none print:hidden",
                 dot,
               )}
             >
@@ -260,12 +284,16 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
         <section
           id="article"
           aria-label="Details"
-          className="mx-auto mt-10 mb-8 max-w-3xl print:mt-4"
+          className={cn(
+            "mx-auto mt-10 mb-8 max-w-3xl print:mt-4 [&_li]:reveal",
+            // Groups of tags that follow each other sit close together.
+            "[&_.paragraph:has(>ul)+.paragraph:has(>ul)]:-mt-5",
+          )}
         >
           {lead && (
             <p
               className={cn(
-                "border-l-4 pl-5 text-lg! leading-relaxed! text-gray-800 md:text-xl! dark:text-gray-200",
+                "reveal border-l-4 pl-5 text-lg! leading-relaxed! text-gray-800 md:text-xl! dark:text-gray-200",
                 border,
               )}
             >
