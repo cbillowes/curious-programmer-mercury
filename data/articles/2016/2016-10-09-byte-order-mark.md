@@ -1,9 +1,11 @@
 ---
-title: "Byte order mark"
-cover: "https://picsum.photos/1600/800/?image=8"
+title: Byte Order Mark
+cover: bom.jpg
 date: 2016-10-09 14:28:00 +0200
 tags:
-  - Web Development
+  - Unicode
+  - UTF-8
+  - Endianness
 ---
 
 > The byte order mark or BOM is an invisible Unicode magic number that can be
@@ -85,9 +87,12 @@ little-endian.
 Bytes can be processed from left to right (big-endian: most significant byte
 first) or from right to left (little-endian: least significant byte first).
 
-![Interpretation](/static/gifs/endianness.gif "Example of a 32-bit integer committed to memory differently for big-endian and little-endian")
+![Interpretation](/articles/endianness.gif)
 
-_Source of image: Clarice Bouwer_
+```footnote
+Example of a 32-bit integer committed to memory differently for big-endian and little-endian.
+Source: Curious Programmer
+```
 
 As the word size for UTF-8 streams is 8-bits, one byte is read or written at a
 time. This means the encoding form is byte-oriented so there is no byte order
@@ -129,9 +134,12 @@ This table shows encoding forms with their BOM byte sequence and byte order.
 Let's say we have a text stream of the following characters: `¶@«®`. The Unicode
 code points for each are `U+00B6`, `U+0040`, `U+00AB` and `U+00AE`.
 
-![Interpretation](/static/gifs/bom.gif "The byte order mark for UTF-16 (big-endian and little-endian) and UTF-8")
+![Interpretation](/articles/bom.gif)
 
-_Source of image: Clarice Bouwer_
+```footnote
+The byte order mark for UTF-16 (big-endian and little-endian) and UTF-8
+Source: Curious Programmer
+```
 
 When the UTF-16 streams are opened, the BOM defines the order the bytes must be
 read in and are read two bytes (16-bits) at a time. The way the bytes are mapped
