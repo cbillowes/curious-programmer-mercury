@@ -70,7 +70,7 @@ differently now, we believed that it must be the add-on. We needed to test it.
 - We disabled the line-ending conversion in the add-on but had to add the BOM
   back.
 
-- We opened the file in [Notepad++](https://notepad-plus-plus.org/download/v7.html)
+- We opened the file in [Notepad++](https://notepad-plus-plus.org/downloads/)
   (before we knew we could save it in Visual Studio)
   `Encoding > Encode in UTF-8-BOM`, saved the file, viewed it and it displayed
   correctly.
@@ -103,7 +103,7 @@ investigated and documented my findings.
 ## References
 
 - [Stop Visual Studio from mixing line endings in files](http://stackoverflow.com/questions/3994909/stop-visual-studio-from-mixing-line-endings-in-files)
-- [Notepad++](https://notepad-plus-plus.org/download/v7.html) - Free source
+- [Notepad++](https://notepad-plus-plus.org/downloads/) - Free source
   code editor which supports several programming languages running under the
   Microsoft Windows environment.
 - [HxD](https://mh-nexus.de/en/hxd/) - Freeware Hex Editor and Disk Editor.

@@ -40,7 +40,7 @@ On the front end, **lein** is used to replace JavaScript tooling such as:
 | **Build tools**         | Webpack, Grunt, Gulp, Browserify |
 | **Package managers**    | npm, yarn, bower                 |
 
-_This table is adapted from [Why I chose ClojureScript over JavaScript](https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e) by akiroz._
+_This table is adapted from [Why I chose ClojureScript over JavaScript](https://web.archive.org/web/20170516124528/https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e) by akiroz._
 
 ## ClojureScript (Clojure to JavaScript)
 
@@ -446,12 +446,12 @@ This abstracted HTTP API allows web applications to be constructed of modular co
 - [clojuredocs.org](https://clojuredocs.org/) has documentation and examples contributed by the community.
 - [Clojure TV](https://www.youtube.com/channel/UCaLlzGqiPE2QRj6sSOawJRg) is a YouTube channel with Clojure talks and presentations. Other video gems are available in YouTube when searching for Clojure.
 - [The Re-frame Building Blocks Guide](https://purelyfunctional.tv/guide/re-frame-building-blocks/)
-- [Learn Reagent Free](https://www.jacekschae.com/learn-reagent-free?coupon=SHADOW)
+- [Learn Reagent Free](https://web.archive.org/web/20210410142153/https://www.jacekschae.com/learn-reagent-free?coupon=SHADOW)
 
 ### **Interesting articles**
 
 - [A Noob's Walkthrough of a re-frame Application](http://www.multunus.com/blog/2016/02/noobs-walkthrough-re-frame-app/)
-- [Why I chose ClojureScript over JavaScript](https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e)
+- [Why I chose ClojureScript over JavaScript](https://web.archive.org/web/20170516124528/https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e)
 - [6 mistakes that Reacters do that re-framers avoid](https://purelyfunctional.tv/article/react-vs-re-frame/)
 
 ### **Referenced links**

@@ -65,7 +65,7 @@ $ lsb-release -a # print distribution specific information
 - **Release**: 9.4
 - **Codename**: (stretch)
 
-**Want more?** Some tips and tricks can be found [here](https://www.tecmint.com/commands-to-collect-system-and-hardware-information-in-linux/), [here](https://www.tecmint.com/tag/linux-tricks/) and [here](https://www.cyberciti.biz/faq/linux-command-to-find-the-system-configuration-and-hardware-information/).
+**Want more?** Some tips and tricks can be found [here](https://www.tecmint.com/commands-to-collect-system-and-hardware-information-in-linux/), [here](https://web.archive.org/web/20190204102459/https://www.tecmint.com/tag/linux-tricks/) and [here](https://www.cyberciti.biz/faq/linux-command-to-find-the-system-configuration-and-hardware-information/).
 
 ### Graphical User Interface
 

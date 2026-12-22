@@ -4,8 +4,8 @@ title: How I got started with my first Gatsby source & remark plugin
 date: 2020-05-03 03:00:00 +0400
 cover: gatsby.png
 credit: gatsbyjs
-creditLink: https://www.gatsbyjs.org/
-creditSource: gatsbyjs.org
+creditLink: https://www.gatsbyjs.com/
+creditSource: gatsbyjs.com
 tags:
   - Gatsby
   - npm
@@ -81,17 +81,17 @@ npm publish
    periodically to include plugins.
 
 [1]: https://www.gatsbyjs.com/docs/creating-a-source-plugin/
-[2]: https://www.gatsbyjs.org/tutorial/remark-plugin-tutorial/
+[2]: https://web.archive.org/web/20200426172900/https://www.gatsbyjs.org/tutorial/remark-plugin-tutorial/
 [3]: https://gifs.curiousprogrammer.dev
 [4]: https://github.com/cbillowes/gatsby-remark-interactive-gifs
-[5]: https://www.gatsbyjs.org/docs/
-[6]: https://www.gatsbyjs.org/docs/quick-start/
-[7]: https://www.gatsbyjs.org/docs/naming-a-plugin
+[5]: https://www.gatsbyjs.com/docs/
+[6]: https://www.gatsbyjs.com/docs/quick-start/
+[7]: https://www.gatsbyjs.com/docs/how-to/plugins-and-themes/naming-a-plugin/
 [8]: https://docs.npmjs.com/creating-a-package-json-file
 [9]: https://github.com/gatsbyjs/gatsby-starter-default
-[10]: https://www.gatsbyjs.org/docs/what-is-a-plugin/
+[10]: https://www.gatsbyjs.com/docs/plugins/
 [11]: https://stackoverflow.com/questions/44552348/should-i-commit-yarn-lock-and-package-lock-json-files
-[12]: https://www.gatsbyjs.org/contributing/submit-to-plugin-library/
-[13]: https://www.gatsbyjs.org/docs/files-gatsby-looks-for-in-a-plugin/
+[12]: https://web.archive.org/web/20200809183849/https://www.gatsbyjs.org/contributing/submit-to-plugin-library/
+[13]: https://www.gatsbyjs.com/docs/how-to/plugins-and-themes/using-a-plugin-in-your-site/
 [14]: https://github.com/conventional-changelog/standard-version
 [15]: https://www.algolia.com/

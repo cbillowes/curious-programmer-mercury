@@ -465,7 +465,7 @@ frequently and seriously the Imposter Phenomenon interferes in a person’s life
 - [Twitter Moments](https://twitter.com/i/moments/830378337516322816)
 - [Leaving Comfort Behind](http://developeronfire.com/podcast/episode-202-clarice-bouwer-leaving-comfort-behind) - Episode 202 on the Developer On Fire podcast
 - [I'm a phony. Are you?](http://www.hanselman.com/blog/ImAPhonyAreYou.aspx) by Scott Hanselman
-- [The Imposter](https://thedesignteam.io/the-imposter-ddbe96b14e14) by Pablo Stanley on Medium
+- [The Imposter](https://web.archive.org/web/20241007114801/https://thedesignteam.io/the-imposter-ddbe96b14e14) by Pablo Stanley on Medium
 - [How To Fight The Programmer Imposter Syndrome?](https://www.youtube.com/channel/UCFxdcuY-S6yjZGq_2cjilHg) by John Sonmez on the Simple Programmer YouTube channel
 - **Presentations**
   - [Chris Lema](https://www.youtube.com/watch?v=uKTm3TV9u4M) at WordCampPhx

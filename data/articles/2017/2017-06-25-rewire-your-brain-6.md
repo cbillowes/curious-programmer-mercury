@@ -172,21 +172,21 @@ one's brain.
 
 ## References
 
-1.  <a id="footnote-1-ref"></a>[Neuroplasticity](https://en.oxforddictionaries.com/definition/neuroplasticity), English Oxford Dictionaries
+1.  <a id="footnote-1-ref"></a>[Neuroplasticity](https://web.archive.org/web/20180209003032/https://en.oxforddictionaries.com/definition/neuroplasticity), English Oxford Dictionaries
 
-2.  <a id="footnote-2-ref"></a>[Ten Fundamentals Of Rewiring Your Brain](https://www.thebestbrainpossible.com/the-10-fundamentals-of-rewiring-your-brain/),
+2.  <a id="footnote-2-ref"></a>[Ten Fundamentals Of Rewiring Your Brain](https://thebestbrainpossible.com/the-10-fundamentals-of-rewiring-your-brain/),
     The Best Brain Possible, Debbie Hampton, October 4, 2015
 
-3.  <a id="footnote-3-ref"></a>[You’re Not Stuck With The Brain You Were Born With](https://www.thebestbrainpossible.com/youre-not-stuck-with-the-brain-you-were-born-with-2/),
+3.  <a id="footnote-3-ref"></a>[You’re Not Stuck With The Brain You Were Born With](https://thebestbrainpossible.com/youre-not-stuck-with-the-brain-you-were-born-with-2/),
     The Best Brain Possible, Debbie Hampton, September 14, 2014
 
-4.  <a id="footnote-4-ref"></a>[Can We Talk?](https://www.thebestbrainpossible.com/can-we-talk/), The Best Brain Possible,
+4.  <a id="footnote-4-ref"></a>[Can We Talk?](https://thebestbrainpossible.com/can-we-talk/), The Best Brain Possible,
     The Best Brain Possible, Debbie Hampton, September 8, 2014. Focusing on Cognitive Behavioral Therapy.
 
-5.  <a id="footnote-5-ref"></a>[You Are Not Your Thoughts](https://www.thebestbrainpossible.com/in-a-daze-on-purpose-2/), The Best Brain Possible,
+5.  <a id="footnote-5-ref"></a>[You Are Not Your Thoughts](https://thebestbrainpossible.com/in-a-daze-on-purpose-2/), The Best Brain Possible,
     The Best Brain Possible, Debbie Hampton, September 8, 2014. Focusing on Meditation.
 
-6.  <a id="footnote-6-ref"></a>[The Meaning Of Mindfulness](https://www.thebestbrainpossible.com/the-meaning-of-mindfulness-2/), The Best Brain Possible,
+6.  <a id="footnote-6-ref"></a>[The Meaning Of Mindfulness](https://thebestbrainpossible.com/the-meaning-of-mindfulness-2/), The Best Brain Possible,
     The Best Brain Possible, Debbie Hampton, September 8, 2014. Focusing on Mindfulness.
 
 7 <a id="footnote-7-ref"></a>[After watching this, your brain will not be the same](https://www.youtube.com/watch?v=LNHBMFCzznE)

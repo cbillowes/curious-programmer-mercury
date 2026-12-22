@@ -136,7 +136,7 @@ If this approach is taken, I believe that teams need:
 
 - Efficient and reliable continuous delivery pipelines ([Docker](https://www.docker.com/))
 - Visibility to [monitoring](https://www.paessler.com/prtg) of services
-- Overview [diagrams](https://trace.risingstack.com) and/or documentation of
+- Overview [diagrams](https://web.archive.org/web/20161202061246/https://trace.risingstack.com/) and/or documentation of
   the architecture
 - Useful integration tests
 - Stable and predictable environments

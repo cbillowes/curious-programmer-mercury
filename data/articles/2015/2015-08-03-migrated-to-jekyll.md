@@ -25,7 +25,7 @@ I created thinky.co.za as an experimental brand to practice being Agile in a pro
 
 Things were a bit rushed in the beginning so after I spent a few hours playing around with Jekyll, I decided to get my [Product Owner](https://www.mountaingoatsoftware.com/agile/scrum/product-owner) hat on and get the migration going. I wanted my deployments to be iterative so I created stories for an MVP (Minimum Viable Product). This was a lot easier because I got to decide what that was.
 
-- Installed [Ruby on Rails](http://rubyonrails.org/download/)
+- Installed [Ruby on Rails](https://guides.rubyonrails.org/install_ruby_on_rails.html)
 - Created a [Jekyll](http://jekyllrb.com/) website in [Atom](https://atom.io/)
 - I created a backlog in [Trello](https://trello.com)
 - Worked on a few of stories and deployed.

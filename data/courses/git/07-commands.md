@@ -615,7 +615,7 @@ basics and be ready for intermediate to advanced concepts.
 [gitignore-templates]: https://github.com/github/gitignore
 [git-diff]: https://initialcommit.com/blog/git-diff
 [vim]: https://www.tutorialspoint.com/vim/vim_quick_guide.htm
-[dolly-the-sheep]: https://dolly.roslin.ed.ac.uk/facts/the-life-of-dolly/index.html
+[dolly-the-sheep]: https://web.archive.org/web/20210106073848/https://dolly.roslin.ed.ac.uk/facts/the-life-of-dolly/index.html
 [git-clone]: https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-clone
 [git-syncing]: https://www.atlassian.com/git/tutorials/syncing
 [git-workflow]: https://www.atlassian.com/git/tutorials/comparing-workflows
@@ -623,6 +623,6 @@ basics and be ready for intermediate to advanced concepts.
 [advanced-merging]: https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging
 [wsl]: https://ubuntu.com/wsl
 [git-config]: https://www.atlassian.com/git/tutorials/setting-up-a-repository/git-config
-[codewithmosh-cheatsheet]: https://codewithmosh.lpages.co/git-cheat-sheet/
-[git-legit-cheatsheet]: https://www.pauline-vos.nl/git-legit-cheatsheet/
+[codewithmosh-cheatsheet]: https://web.archive.org/web/20221205112531/https://codewithmosh.lpages.co/git-cheat-sheet/
+[git-legit-cheatsheet]: https://web.archive.org/web/20210121081136/https://www.pauline-vos.nl/git-legit-cheatsheet/
 [notion-notes]: https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbkNOSXJUNGNzZW80NlFzeEtNanR2VGFVeEMtZ3xBQ3Jtc0ttMS1FMzBXVzJtWi1GZlJIWm1COFBEOTlRcEMyRFplU0UyZEtRZjZndlloeVdmaHBzaXc3OEVkNVJuVDdsTTJ6OUQ0dXZiLUFrbnRUZ0lpTG95bUl4bUxydlZwNXpTcm1qdzdIbEhaNFpqbFBMakplVQ&q=https%3A%2F%2Fwww.notion.so%2FIntroduction-to-Git-ac396a0697704709a12b6a0e545db049&v=USjZcfj8yxE

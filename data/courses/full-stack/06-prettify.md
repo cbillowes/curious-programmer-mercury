@@ -406,5 +406,5 @@ You are going to remove hardcoded variables by adding environment variables.
 - [Tailwind Crash Course | Project From Scratch][tailwindcss-vid] - Traversy Media on YouTube
 - [Prettify with Tailwind CSS][guide] - Curious Programmer
 
-[guide]: https://curiousprogrammer.dev/courses/jamstack/08/prettify-with-tailwind-css
+[guide]: https://curiousprogrammer.dev/courses/jamstack/09/prettify-with-tailwind-css
 [tailwindcss-vid]: https://www.youtube.com/watch?v=dFgzHOX84xQ

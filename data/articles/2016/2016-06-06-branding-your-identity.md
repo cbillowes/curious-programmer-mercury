@@ -76,7 +76,7 @@ more with the community.
   [Jozi-JUG](http://meetup.com/Jozi-JUG/events/229688441/) on 4 June 2016
 
 Admittedly it's easier to get started if you have help. I started my blog by
-taking a [course](http://devcareerboost.com/blog-course/) from
+taking a [course](https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/) from
 [John Sonmez](https://twitter.com/jsonmez) and he personally guided and
 motivated me through this step. _It's a free three week email course
 that I would encourage any software developer to take._

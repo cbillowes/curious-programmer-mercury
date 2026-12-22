@@ -103,7 +103,7 @@ users. I never want to lose sight of my goal: **making software for people
 with people** and having fun while doing so. To me, this is what people
 oriented software is about.
 
-### Side note:
+### Side note
 
 Sometimes it's not easy to communicate and engage throughout the SDLC
 due to certain organizational structures. Structures and rules

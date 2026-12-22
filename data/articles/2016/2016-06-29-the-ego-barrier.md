@@ -15,7 +15,7 @@ I'm sure you've experienced the ego and superiority complex within the
 software development community.
 
 It becomes a
-[liability](https://www.willmcgugan.com/blog/tech/post/on-ego-and-software-development/)
+[liability](https://web.archive.org/web/20161107013651/https://www.willmcgugan.com/blog/tech/post/on-ego-and-software-development/)
 as it can restrict people from improving. They become blind to learning better
 habits, concepts, practices, and technologies through others.
 
@@ -48,7 +48,7 @@ We can do this by finding ways to reduce the influence our ego has on us.
 
 > When the ego becomes imbalanced, all its hideous, negative aspects can act out.
 > Therefore it is my intention to balance the ego, not to destroy it.
-> ~ [Steve Mueller](http://sumo.ly/bMCD)
+> ~ Steve Mueller
 
 ## Don't sweat the small stuff
 

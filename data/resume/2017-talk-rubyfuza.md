@@ -2,7 +2,7 @@
 slug: talk-at-rubyfuza-2017
 share: microphone.webp
 resume:
-  website: https://www.rubyfuza.org/
+  website: https://web.archive.org/web/20180107194731/https://www.rubyfuza.org/
   category: Talk
   name: The Imposter Within
   description: Rubyfuza 2017 Conference

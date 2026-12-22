@@ -11,7 +11,7 @@ I was leaving the corporate world behind and needed to rebrand. I had a hard dea
 
 I could have rebranded my old blog but I didn't take that approach. In retrospect, it wouldn't have been a bad idea to have done that. Oh well.
 
-I still love the idea of a database-free blog. All my content is kept in markdown files. I started using [Gatsby](https://www.gatsbyjs.org/) instead of [Jekyll](https://jekyllrb.com/). It's a site generator that uses React - so that I could learn React, at the worst possible time. 😂 The learning curve was a mountain.
+I still love the idea of a database-free blog. All my content is kept in markdown files. I started using [Gatsby](https://www.gatsbyjs.com/) instead of [Jekyll](https://jekyllrb.com/). It's a site generator that uses React - so that I could learn React, at the worst possible time. 😂 The learning curve was a mountain.
 
 That lead to some pressure. Features were missing; components didn't work, some were buggy; styling and usability needed tweaking. I put something together.
 

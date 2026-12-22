@@ -14,17 +14,17 @@ Get started with the essentials of Datomic from installing Datomic, running a tr
 
 The goal of this series is to expose a collection of queries that I find useful that can be conveniently referenced in projects.
 
-## Overview [(more)](https://docs.datomic.com/on-prem/getting-started/brief-overview.html)
+## Overview [(more)](https://docs.datomic.com/datomic-overview.html)
 
 In a nutshell, Datomic is a distributed database and implementation of Datalog, a declarative logic programming language often used as a query language for deductive databases. Datomic has ACID transactions, is immutable, queryable and flexible.
 
-It's important to note that this cheat sheet series focuses on using the **[Datomic On-Prem](https://docs.datomic.com/on-prem/index.html)** solution with the **[Peer Library](https://docs.datomic.com/on-prem/peer-getting-started.html)** and **[Dev Storage](https://docs.datomic.com/on-prem/dev-setup.html)** components.
+It's important to note that this cheat sheet series focuses on using the **[Datomic On-Prem](https://docs.datomic.com/on-prem/index.html)** solution with the **[Peer Library](https://docs.datomic.com/operation/peer-getting-started.html)** and **[Dev Storage](https://docs.datomic.com/setup/pro-setup.html)** components.
 
-## Getting started [(more)](https://docs.datomic.com/on-prem/get-datomic.html)
+## Getting started [(more)](https://docs.datomic.com/setup/pro-setup.html#get-datomic)
 
 1. Datomic requires the Java 7 or 8 SDK.
 2. Register a [My Datomic](https://my.datomic.com/login) account.
-3. [Download](https://my.datomic.com/downloads/free) the free version for testing.
+3. [Download](https://docs.datomic.com/setup/pro-setup.html#get-datomic) the free version for testing.
 4. Extract the copy to a local path.
 5. **Use the license sent to you via email**.
 
@@ -32,7 +32,7 @@ It's important to note that this cheat sheet series focuses on using the **[Dato
 cd /path/to/datomic/datomic-pro-0.9.5561
 ```
 
-## Run a transactor [(more)](https://docs.datomic.com/on-prem/dev-setup.html#run-dev-transactor)
+## Run a transactor [(more)](https://docs.datomic.com/setup/pro-setup.html#run-a-transactor)
 
 ```bash
 # Create a properties file from the template
@@ -47,7 +47,7 @@ license-key=<INSERT HERE>
 bin/transactor path/to/dev-transactor.properties
 ```
 
-## Datomic Console [(more)](https://docs.datomic.com/on-prem/dev-setup.html#console)
+## Datomic Console [(more)](https://docs.datomic.com/resources/console.html)
 
 ```bash
 # New shell
@@ -56,7 +56,7 @@ bin/transactor path/to/dev-transactor.properties
 
 Browse to [http://localhost:8080/browse/](http://localhost:8080/browse/).
 
-## Run the REPL [(more)](https://docs.datomic.com/on-prem/dev-setup.html#create-db)
+## Run the REPL [(more)](https://docs.datomic.com/peer-tutorial/connect-to-a-database.html)
 
 ```bash
 /path/to/datomic/bin/repl #./repl
@@ -81,7 +81,7 @@ lein repl
 
 _Use <b>pro</b> to access the <b>dev</b> protocol._
 
-## Create a database [(more)](https://docs.datomic.com/on-prem/dev-setup.html#create-db)
+## Create a database [(more)](https://docs.datomic.com/peer-tutorial/connect-to-a-database.html)
 
 ```clojure
 ; Create a connection to an anonymous to an in-memory database
@@ -102,7 +102,7 @@ _Use <b>pro</b> to access the <b>dev</b> protocol._
 (def conn (d/connect db-uri))
 ```
 
-## Restore a database [(more)](https://docs.datomic.com/on-prem/backup.html)
+## Restore a database [(more)](https://docs.datomic.com/operation/backup.html)
 
 Grab a copy of the [mbrainz 1968-1973 sample set](https://github.com/Datomic/mbrainz-sample#getting-the-data) to follow along with some of the examples throughout the cheat sheet series.
 
@@ -113,7 +113,7 @@ pwd # get path/to/backup
 bin/datomic restore-db file:///path/to/backup/mbrainz-1968-1973 datomic:dev://localhost:4334/mbrainz-1968-1973
 ```
 
-## Create a schema [(more)](https://docs.datomic.com/on-prem/getting-started/transact-schema.html)
+## Create a schema [(more)](https://docs.datomic.com/peer-tutorial/transact-schema.html)
 
 ```clojure
 (require '[datomic.api :as d])
@@ -151,7 +151,7 @@ bin/datomic restore-db file:///path/to/backup/mbrainz-1968-1973 datomic:dev://lo
        :where [?e :db/doc ?doc]] db)
 ```
 
-## Schema attributes [(more)](https://docs.datomic.com/on-prem/schema.html#attributes)
+## Schema attributes [(more)](https://docs.datomic.com/schema/schema-reference.html#defining-schema)
 
 ### Attributes
 
@@ -176,7 +176,7 @@ bin/datomic restore-db file:///path/to/backup/mbrainz-1968-1973 datomic:dev://lo
 | :db.type/instant | Value type for instants in time. Stored internally as a number of milliseconds since midnight, January 1, 1970 UTC. Maps to java.util.Date on Java platforms.       |
 | :db.type/uuid    | Value type for UUIDs. Maps to java.util.UUID on Java platforms.                                                                                                     |
 | :db.type/uri     | Value type for URIs. Maps to java.net.URI on Java platforms.                                                                                                        |
-| :db.type/bytes   | Value type for small binary data. Maps to byte array on Java platforms. See [limitations](https://docs.datomic.com/on-prem/schema.html#bytes-limitations).          |
+| :db.type/bytes   | Value type for small binary data. Maps to byte array on Java platforms. See [limitations](https://docs.datomic.com/schema/schema-reference.html#bytes-limitations). |
 
 ### Cardinality
 
@@ -185,7 +185,7 @@ Specifies whether an attribute associates a single value or set of values with a
 - :db.cardinality/one
 - :db.cardinality/many
 
-## Adding data [(more)](https://docs.datomic.com/on-prem/getting-started/transact-data.html)
+## Adding data [(more)](https://docs.datomic.com/peer-tutorial/transact-data.html)
 
 ```clojure
 (require '[datomic.api :as d])

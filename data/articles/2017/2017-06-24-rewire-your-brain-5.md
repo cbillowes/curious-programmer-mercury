@@ -162,11 +162,11 @@ can impact us and how we can get to a point where we can thrive.
 - [Virginia Satir Change Curve](https://www.flickr.com/photos/jurgenappelo/5201852636),
   Flicker, Jurgen Appelo says this illustration is part of the book [Management 3.0](http://www.management30.com)
 
-- [Chaos during change – don’t try to avoid it, manage it](http://10minutehr.com/2013/11/11/chaos-in-the-organisational-change-process-dont-try-to-avoid-it-manage-it/)
+- [Chaos during change – don’t try to avoid it, manage it](https://web.archive.org/web/20171125021740/http://10minutehr.com/2013/11/11/chaos-in-the-organisational-change-process-dont-try-to-avoid-it-manage-it/)
 
 - [You Can't Fight Change](https://www.stickyminds.com/article/you-cant-fight-change)
 
-- [Stress Is Needed For Success In NYC](http://www.hypnosisrapport.com/stress-is-needed-for-success-in-nyc/)
+- [Stress Is Needed For Success In NYC](https://web.archive.org/web/20140628013341/http://www.hypnosisrapport.com/stress-is-needed-for-success-in-nyc/)
 
 - [Think Visually When Building an Agile Enterprise Change Plan](http://agileconsulting.blogspot.co.za/)
 

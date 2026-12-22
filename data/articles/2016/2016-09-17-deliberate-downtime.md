@@ -188,4 +188,4 @@ vacation or sabbatical, find ways to keep replenishing your mind.
   [Takealot.com](http://www.takealot.com/how-to-have-a-good-day-ebook/PLID41212844),
   anywhere else online or your favorite book store.
 - Why Your Brain Needs Downtime by [Ferris Jabr](http://www.scientificamerican.com/article/mental-downtime/).
-- We stayed at [Zilwa Attitude Resort](http://zilwa-hotel-mauritius.com/) in Mauritius.
+- We stayed at [Zilwa Attitude Resort](https://web.archive.org/web/20161119095129/http://zilwa-hotel-mauritius.com/) in Mauritius.

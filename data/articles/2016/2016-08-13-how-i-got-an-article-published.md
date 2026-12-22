@@ -99,7 +99,7 @@ experience was exhilarating.
 
 While the iterations were nearing an end, I started thinking about creating a
 blog that I would consistently contribute to. This is when Corporate Programmer
-was born, thanks to a great [blogging course](http://devcareerboost.com/blog-course/)
+was born, thanks to a great [blogging course](https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/)
 from John Sonmez.
 
 By publishing at least three posts a week, I was able to bulk up my blog and
@@ -132,6 +132,6 @@ community, WriteSpeakCode recorded a panel that shares some great tips that can
 help you.
 
 Check out the
-[story](https://storify.com/chiuki/writing-for-developers-panel-2016),
+[story](https://web.archive.org/web/20180322222914/https://storify.com/chiuki/writing-for-developers-panel-2016),
 complete with the video,
 compiled by [Chiu-Ki Chan](https://twitter.com/chiuki).

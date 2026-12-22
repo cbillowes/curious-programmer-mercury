@@ -384,7 +384,7 @@ Read more about Figwheel [classpaths][classpaths].
 [ebook-cljs]: https://www.learn-clojurescript.com/
 [cljs-reagent-tutorial]: https://purelyfunctional.tv/guide/reagent/
 [purelyfunctional-cljs-tutorial]: https://purelyfunctional.tv/guide/clojurescript-tutorial/
-[clj-from-scratch]: https://oli.me.uk/clojure-projects-from-scratch/
+[clj-from-scratch]: https://web.archive.org/web/20220120200452/https://oli.me.uk/clojure-projects-from-scratch/
 [deps.edn]: https://github.com/practicalli/clojure-deps-edn
 [classpaths]: https://figwheel.org/docs/classpaths.html
 [hiccup-like]: https://github.com/weavejester/hiccup

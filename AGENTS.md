@@ -278,6 +278,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
     ├── hero/                        # Article/page hero images (.webp, .jpg, .png)
     ├── share/                       # Auto-generated OG share images (.jpg) from hero/
     ├── articles/                    # Per-article images referenced in markdown
+    ├── slides/                      # Talk slides linked from articles (reveal.js deck, PDF)
     └── logos/                       # Company/employer logos used in resume
 ````
 

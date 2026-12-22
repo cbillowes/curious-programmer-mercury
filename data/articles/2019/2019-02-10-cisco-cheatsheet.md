@@ -118,4 +118,4 @@ oxygen(config-if)# `nameif Inside`
 - [](https://www.cisco.com/c/en/us/td/docs/security/asa/asa72/configuration/guide/conf_gd/intparam.pdf)
   [Cisco ASA](https://en.wikipedia.org/wiki/Cisco_ASA) - Wikipedia
 - [Cisco Adaptive Security Appliance (ASA) Software](https://www.cisco.com/c/en/us/products/security/adaptive-security-appliance-asa-software/index.html) - cisco.com
-- [Cisco ASA series part one: Intro to the Cisco ASA](https://www.nccgroup.trust/au/about-us/newsroom-and-events/blogs/2017/september/cisco-asa-series-part-one-intro-to-the-cisco-asa/) - nccgroup
+- [Cisco ASA series part one: Intro to the Cisco ASA](https://web.archive.org/web/20191020093134/https://www.nccgroup.trust/au/about-us/newsroom-and-events/blogs/2017/september/cisco-asa-series-part-one-intro-to-the-cisco-asa/) - nccgroup

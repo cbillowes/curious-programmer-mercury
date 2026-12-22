@@ -1,5 +1,6 @@
 ---
 title: "Datomic Cheat Sheet Series - Queries (Part 1)"
+slug: datomic-cheat-sheet-series-queries-part-1
 cover: "clojure.png"
 date: 2018-09-15 06:00:00 +0200
 credit: ChatGPT
@@ -10,7 +11,7 @@ tags:
   - Cheat Sheet
 ---
 
-In this post I work through querying the [Datomic MusicBrainz](https://github.com/Datomic/mbrainz-sample) sample database. The example queries are grabbed from the [Datomic Docs](https://docs.datomic.com/on-prem/query.html). _If you want to get started with Datomic, check out the [previous post](/blog/datomic-cheat-sheet-series-getting-started) in the series._
+In this post I work through querying the [Datomic MusicBrainz](https://github.com/Datomic/mbrainz-sample) sample database. The example queries are grabbed from the [Datomic Docs](https://docs.datomic.com/query/query-data-reference.html). _If you want to get started with Datomic, check out the [previous post](/blog/datomic-cheat-sheet-series-getting-started) in the series._
 
 ![Relationship diagram](https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.png)
 
@@ -135,7 +136,7 @@ Create a database connection as a function
   ;    ...]
 ```
 
-## Multiple inputs [(more)](https://docs.datomic.com/on-prem/query.html#multiple-inputs)
+## Multiple inputs [(more)](https://docs.datomic.com/query/query-data-reference.html#inputs)
 
 ```clojure
 (d/q '[:find [?release-name ...]
@@ -151,7 +152,7 @@ Create a database connection as a function
   ;    ...]
 ```
 
-## Tuple binding [(more)](https://docs.datomic.com/on-prem/query.html#tuple-binding)
+## Tuple binding [(more)](https://docs.datomic.com/query/query-data-reference.html#tuple-binding)
 
 ```clojure
 (d/q '[:find [?release ...]
@@ -164,7 +165,7 @@ Create a database connection as a function
   ;=> [17592186157686 17592186157672 17592186157690 17592186157658]
 ```
 
-## Collection binding [(more)](https://docs.datomic.com/on-prem/query.html#collection-binding)
+## Collection binding [(more)](https://docs.datomic.com/query/query-data-reference.html#collection-binding)
 
 ```clojure
   (d/q '[:find [?release-name ...]
@@ -180,7 +181,7 @@ Create a database connection as a function
   ;    ...]
 ```
 
-## Relation binding [(more)](https://docs.datomic.com/on-prem/query.html#relation-binding)
+## Relation binding [(more)](https://docs.datomic.com/query/query-data-reference.html#relation-binding)
 
 ```clojure
   (d/q '[:find [?release ...]
@@ -194,7 +195,7 @@ Create a database connection as a function
   ;=> [17592186157686 17592186157672 17592186157690 17592186157658 17592186063566]
 ```
 
-## Find specifications [(more)](https://docs.datomic.com/on-prem/query.html#find-specifications)
+## Find specifications [(more)](https://docs.datomic.com/query/query-data-reference.html#find-specs)
 
 ```clojure
   (d/q '[:find ?artist-name ?release-name

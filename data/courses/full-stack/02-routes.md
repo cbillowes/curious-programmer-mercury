@@ -276,7 +276,7 @@ on things.
 - [React Router 6 - Tutorial for Beginners][react-router-vid] - freeCodeCamp.org on YouTube
 - [&lt;Outlet /&gt; component][outlet] - Official documentation
 
-[react-router-dom]: https://reactrouter.com/en/main
+[react-router-dom]: https://reactrouter.com/home
 [react-router-vid]: https://www.youtube.com/watch?v=59IXY5IDrBA
 [so-usehref]: https://stackoverflow.com/questions/70220413/error-usehref-may-be-used-only-in-the-context-of-a-router-component-it-wor
-[outlet]: https://reactrouter.com/en/main/components/outlet
+[outlet]: https://reactrouter.com/api/components/Outlet

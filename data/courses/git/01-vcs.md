@@ -125,7 +125,7 @@ This video offers a quick introduction to Git, why it should be learned and wher
 [cvs]: https://www.nongnu.org/cvs/
 [svn]: https://subversion.apache.org/
 [mercurial]: https://www.mercurial-scm.org/
-[bazaar]: https://bazaar.canonical.com/
+[bazaar]: https://web.archive.org/web/20080704184118/https://bazaar.canonical.com/
 [monotone]: https://www.monotone.ca/
 [git-workflow]: https://www.atlassian.com/git/tutorials/comparing-workflows
 [git-guides]: https://youtu.be/xQujH0ElTUg

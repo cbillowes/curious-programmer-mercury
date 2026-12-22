@@ -185,7 +185,7 @@ to share let me know."
       _PrairieCode() 2016 presentation_, Heather Downing
     - [21 Proven Ways To Overcome Impostor Syndrome](http://startupbros.com/21-ways-overcome-impostor-syndrome/)
       _StartupBros_, Kyle Eschenroeder (2016)
-    - [High-achievers suffering from 'Imposter Syndrome'](http://www.news.com.au/finance/highachievers-suffering-from-imposter-syndrome/story-e6frfm1i-1226779707766)
+    - [High-achievers suffering from 'Imposter Syndrome'](https://web.archive.org/web/20161113074743/http://www.news.com.au/finance/highachievers-suffering-from-imposter-syndrome/story-e6frfm1i-1226779707766)
       _News.com.au_ (2013)
 
 2.  <a id="footnote-2-ref"></a>**Research** ([Navigate back](#footnote-2))<br/>
@@ -195,7 +195,7 @@ to share let me know."
     DOI: 10.5860/crl12-423
 
 3.  <a id="footnote-3-ref"></a>**Techniques to deal with self-doubt** ([Navigate back](#footnote-3))<br/>
-    - [10 Powerful Ways to Overcome Self-Doubt So You Can Move Forward in Life](http://www.positivityblog.com/index.php/2015/12/16/overcome-self-doubt/)
+    - [10 Powerful Ways to Overcome Self-Doubt So You Can Move Forward in Life](https://web.archive.org/web/20161121104829/http://www.positivityblog.com/index.php/2015/12/16/overcome-self-doubt/)
       _The Positivity Blog_, Henrik Edberg
     - [Tweet](https://twitter.com/Rubberduck203/status/795798471727087619)
       _Twitter_, Chris McClellan (2016)<br/>

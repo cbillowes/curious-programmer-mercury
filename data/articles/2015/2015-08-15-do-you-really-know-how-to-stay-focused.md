@@ -22,7 +22,7 @@ These are some of the suggestions he shared with the group:
 
 - **Create a TODO list**
 
-  Create a TODO list and **keep true to it**. Use a medium that you are comfortable to work with. This can be paper, sticky notes or even a digital medium such as [Wunderlist](https://www.wunderlist.com/). Do this even if you have an Agile board of some sort. You can break down your tasks even further, prioritise and keep track of them. Your tasks can also be non-sprint related like replying to an important e-mail or contacting a third party.
+  Create a TODO list and **keep true to it**. Use a medium that you are comfortable to work with. This can be paper, sticky notes or even a digital medium such as [Wunderlist](https://web.archive.org/web/20160108060737/https://www.wunderlist.com/). Do this even if you have an Agile board of some sort. You can break down your tasks even further, prioritise and keep track of them. Your tasks can also be non-sprint related like replying to an important e-mail or contacting a third party.
 
 - **Focus on one task at a time**
 
@@ -53,7 +53,7 @@ Indran ended the talk with the following striking words: **Act. Assess. Adjust.*
 ### Extra Resources
 
 - [The Cost of Distractions on Developers!](https://www.ironistic.com/the-cost-of-distractions-on-developers/) by Tom Lydon - **A must read!**
-- [10 Tips to Manage Your Scattered Brain](http://onewithnow.com/10-tips-to-manage-your-scattered-brain/) by Manal Ghoshain
+- [10 Tips to Manage Your Scattered Brain](https://web.archive.org/web/20151222121123/http://onewithnow.com/10-tips-to-manage-your-scattered-brain/) by Manal Ghoshain
 - [How to Stay Focused: Train Your Brain](http://www.entrepreneur.com/article/225321) by Nadia Goodman
 - [Why programmers work at night](http://swizec.com/blog/why-programmers-work-at-night/swizec/3198) by Swizec Teller - Funny read and you may pick up some focus tips in the comments.
 - [This is why you shouldn't interrupt a programmer](https://twitter.com/detly/status/394755439314755584) comic by Jason Heeris

@@ -78,7 +78,7 @@ Solutions, the Enneagram is an archetypal framework that offers in-depth
 insight to individuals, groups and collectives.
 
 It consists of
-[three centres of intelligence](https://www.integrative.co.za/enneagram/centres/),
+three centres of intelligence,
 [nine main Enneagram types](https://www.integrative.co.za/Enneagram/Introduction/),
 [18 wings](https://www.integrative.co.za/enneagram/wings-lines-integration/), and
 [three subtypes and Triadic styles](https://www.integrative.co.za/enneagram/27-subtypes/).

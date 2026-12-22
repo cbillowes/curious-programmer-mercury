@@ -102,11 +102,11 @@ Over and above negative reinforcing loops it's important to
 
 ## References
 
-- [Why Is Sleep Important?](https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/why),
+- [Why Is Sleep Important?](https://web.archive.org/web/20171211054840/https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/why),
   NHLBI, NIH (National Institutes of Health, National Heart, Lung and Blood Institute).
   Last updated February 22, 2012.
 
-- [Strategies for Getting Enough Sleep](https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/strategies),
+- [Strategies for Getting Enough Sleep](https://web.archive.org/web/20171207035630/https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/strategies),
   NHLBI, NIH (National Institutes of Health, National Heart, Lung and Blood Institute).
   Last updated February 22, 2012.
 

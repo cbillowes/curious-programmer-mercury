@@ -302,6 +302,6 @@ Open `src/example_app/core.cljs` and change the `app` function as follows:
 [postcss-import]: https://github.com/postcss/postcss-import
 [autoprefixer]: https://github.com/postcss/autoprefixer
 [shadow-cljs-tailwindcss]: https://github.com/jacekschae/shadow-cljs-tailwindcss
-[cljs-app-from-scratch-guide]: /blog/how-can-i-create-a-clojure-script-web-app-from-scratch-with-reagent-and-npm/
+[cljs-app-from-scratch-guide]: /blog/how-can-i-create-a-clojurescript-web-app-from-scratch-with-reagent-and-npm/
 [cljs-app-from-scratch-template]: https://github.com/cbillowes/cljs-app-from-scratch
 [cljs-app-with-tailwindcss-template]: https://github.com/cbillowes/cljs-app-with-tailwindcss

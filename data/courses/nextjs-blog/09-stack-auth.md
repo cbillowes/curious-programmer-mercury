@@ -30,7 +30,7 @@ In this chapter, you're going to do the following:
 - Add navigation links for login, logout, and profile
 - Sign in and view your users in the Stack Auth dashboard
 
-[Stack Auth](https://docs.stack-auth.com/docs/overview) is a powerful, 100% open-source, out-of-the-box authentication solution that works great with Next.js.
+[Stack Auth](https://docs.stack-auth.com/) is a powerful, 100% open-source, out-of-the-box authentication solution that works great with Next.js.
 You will need an account and you can use the free tier plan for this course.
 It provides features like social logins, email/password authentication, and user management, and it is super powerful and easy to use.
 

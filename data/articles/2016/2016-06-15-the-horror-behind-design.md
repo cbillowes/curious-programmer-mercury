@@ -156,4 +156,4 @@ learn from our mistakes (and that of others) and always aim to improve.
 - [C#'s Greatest Mistakes - Jon Skeet](https://vimeo.com/17151234)
 - [The Daily WTF](http://thedailywtf.com/)
 - [The most EVIL code you've ever seen](http://stackoverflow.com/questions/434414/what-is-the-most-evil-code-you-have-ever-seen-in-a-production-enterprise-environ)
-- [Hardcore JavaScript or Power of 30 lines](http://ipestov.com/hardcore-javascript-or-power-of-30-lines/)
+- [Hardcore JavaScript or Power of 30 lines](https://web.archive.org/web/20160811063004/http://ipestov.com/hardcore-javascript-or-power-of-30-lines/)

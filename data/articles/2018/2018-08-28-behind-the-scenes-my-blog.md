@@ -33,7 +33,7 @@ While I was planning to [leave the corporate world](/blog/sayonara/), I started 
  </g>
 </svg>
 
-I wanted a new blog. I was introduced to [Gatsby](https://www.gatsbyjs.org/), a blazing fast static site generator for React.
+I wanted a new blog. I was introduced to [Gatsby](https://www.gatsbyjs.com/), a blazing fast static site generator for React.
 
 This was handy as I wanted to learn React. Off I went to implement it using the [Gatsby Advanced Starter](https://github.com/Vagr9K/gatsby-advanced-starter), because why start small?
 
@@ -63,7 +63,7 @@ When I push my changes to my public [GitHub](https://github.com/cbillowes/curiou
 
 I am interested in knowing what the quality of my code is and found websites that verify it automatically on build.
 
-I registered with both [Code Climate](https://codeclimate.com/github/cbillowes/curious-programmer-oxygen) and [Codacy](https://app.codacy.com/project/cbillowes/curious-programmer-oxygen/dashboard) to get these insights. After each deployment, I get a report telling me what standard my code is in. I seem to have some work to do 😉
+I registered with both [Code Climate](https://codeclimate.com/github/cbillowes/curious-programmer-oxygen) and [Codacy](https://app.codacy.com/gh/cbillowes/curious-programmer-oxygen/dashboard) to get these insights. After each deployment, I get a report telling me what standard my code is in. I seem to have some work to do 😉
 
 ---
 
@@ -76,7 +76,7 @@ I hope that some of these technologies can be useful to you when developing a bl
 ## Resources
 
 - [Jekyll](https://jekyllrb.com/)
-- [Gatsby](https://www.gatsbyjs.org/)
+- [Gatsby](https://www.gatsbyjs.com/)
 - [GoDaddy](https://godaddy.com)
 - [BlueHost](https://www.bluehost.com/)
 - [Netlify](https://www.netlify.com/)

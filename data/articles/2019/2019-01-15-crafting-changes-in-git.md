@@ -277,7 +277,7 @@ Sorry, cannot split this hunk
 > below and went for 9 more lines. The +1,11 means that we want to replace the
 > original portion with the following code starting at line 1 and spanning the
 > next 11 lines. ~
-> [http://blog.jimbaca.com](http://blog.jimbaca.com/manually-edit-git-hunks-to-stage/)
+> [http://blog.jimbaca.com](https://web.archive.org/web/20190719053149/http://blog.jimbaca.com/manually-edit-git-hunks-to-stage/)
 
 To wrap it up, select the related files and create the related hunks. Stage
 them. Quit and commit. Do it again for the next change.

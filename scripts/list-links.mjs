@@ -7,7 +7,8 @@
  * resume entry's `website`). Links are written as the browser resolves them:
  * same-site links as paths, and links to a heading on the same page as the page's
  * path with the #fragment. Links in code are not links, so they are left out, as
- * are mailto: and tel: links and the localhost links of examples in tutorials.
+ * are mailto: and tel: links, and the localhost and example.com (reserved for
+ * examples) links of examples in tutorials.
  * Check them with scripts/check-links.mjs (`pnpm links:check`).
  *
  * Usage: node scripts/list-links.mjs
@@ -26,8 +27,12 @@ import {
 } from "./content.mjs";
 
 const outputFile = path.join(root, "data", "checks", "links.txt");
-/** Links that cannot be checked: email, phone and local servers from tutorial examples. */
-const SKIPPED = /^(mailto:|tel:|https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)\b)/i;
+/**
+ * Links that cannot be checked: email, phone, and the local servers and reserved
+ * example domains (example.com, .net and .org) of tutorial examples.
+ */
+const SKIPPED =
+  /^(mailto:|tel:|https?:\/\/((localhost|127\.0\.0\.1|0\.0\.0\.0)\b|([\w-]+\.)*example\.(com|net|org)([:/?#]|$)))/i;
 
 /**
  * Returns the links the content renders. Keep the rules in step with

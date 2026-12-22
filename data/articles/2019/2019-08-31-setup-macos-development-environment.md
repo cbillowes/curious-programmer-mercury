@@ -247,8 +247,8 @@ It uses powerful preconfiguration to build a website that uses only static files
 incredibly fast page loads, service workers, code splitting, server-side rendering,
 intelligent image loading, asset optimization, and data prefetching.
 
-[MediaCurrent](https://www.mediacurrent.com/what-is-gatsby.js) |
-[Gatsby](https://www.gatsbyjs.org/docs/quick-start/)
+[MediaCurrent](https://web.archive.org/web/20191114163037/https://www.mediacurrent.com/what-is-gatsby.js) |
+[Gatsby](https://www.gatsbyjs.com/docs/quick-start/)
 
 ```bash
 npm install -g gatsby-cli
@@ -322,8 +322,8 @@ I now use `apropospriate-dark` configured under themes in the `.spacemacs` confi
 
 This layer sets up a file navigation and project explorer side-window via Treemacs.
 
-[Layer](http://develop.spacemacs.org/layers/+filetree/treemacs/README.html) |
-[Keybindings](http://develop.spacemacs.org/layers/+filetree/treemacs/README.html#key-bindings)
+[Layer](https://www.spacemacs.org/layers/+filetree/treemacs/README.html) |
+[Keybindings](https://www.spacemacs.org/layers/+filetree/treemacs/README.html#key-bindings)
 
 ```lisp
 (setq-default dotspacemacs-configuration-layers '(

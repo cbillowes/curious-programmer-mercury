@@ -1,16 +1,15 @@
 ---
 title: "Datomic Cheat Sheet Series - Queries (Part 2)"
+slug: datomic-cheat-sheet-series-queries-part-2
 cover: "clojure.png"
 date: 2018-09-20 05:30:00 +0200
-credit: ChatGPT
-creditLink: https://chatgpt.com/
 tags:
   - Datomic
   - Database
   - Cheat Sheet
 ---
 
-In this post I work through more querying capabilities using the [Datomic MusicBrainz](https://github.com/Datomic/mbrainz-sample) sample database. The example queries are grabbed from the [Datomic Docs](https://docs.datomic.com/on-prem/query.html). _If you want to get started with Datomic, check out the [first post](/blog/datomic-cheat-sheet-series-getting-started) in the series. If you want to see some basic queries, then check out [part 1](/blog/datomic-cheat-sheet-series-queries-part-1)._
+In this post I work through more querying capabilities using the [Datomic MusicBrainz](https://github.com/Datomic/mbrainz-sample) sample database. The example queries are grabbed from the [Datomic Docs](https://docs.datomic.com/query/query-data-reference.html). _If you want to get started with Datomic, check out the [first post](/blog/datomic-cheat-sheet-series-getting-started) in the series. If you want to see some basic queries, then check out [part 1](/blog/datomic-cheat-sheet-series-queries-part-1)._
 
 ![Relationship diagram](https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.png)
 
@@ -40,7 +39,7 @@ Create a database connection as a function
     db))
 ```
 
-## Not clauses [(more)](https://docs.datomic.com/on-prem/query.html#not-caluses)
+## Not clauses [(more)](https://docs.datomic.com/query/query-data-reference.html#not-clauses)
 
 ```clojure
 ; count all artists who are not Canadian
@@ -70,7 +69,7 @@ Create a database connection as a function
                  [?artist :artist/name "Bill Withers"])] db)
 ```
 
-## Or clauses [(more)](https://docs.datomic.com/on-prem/query.html#or-clauses)
+## Or clauses [(more)](https://docs.datomic.com/query/query-data-reference.html#or-clauses)
 
 ```clojure
 ; the number of vinyl media
@@ -102,9 +101,9 @@ Create a database connection as a function
 ; => 2124
 ```
 
-## Expression clauses [(more)](https://docs.datomic.com/on-prem/query.html#expression-clauses)
+## Expression clauses [(more)](https://docs.datomic.com/query/query-data-reference.html#where-clauses)
 
-### [Predicate expressions](https://docs.datomic.com/on-prem/query.html#predicate-expressions)
+### [Predicate expressions](https://docs.datomic.com/query/query-data-reference.html#predicates)
 
 ```clojure
 ; get artists who started before 1600
@@ -116,7 +115,7 @@ Create a database connection as a function
 ;      ["Heinrich Schütz" 1585]}
 ```
 
-### [Function expressions](https://docs.datomic.com/on-prem/query.html#function-expressions)
+### [Function expressions](https://docs.datomic.com/query/query-data-reference.html#functions)
 
 ```clojure
 ; the minutes of each John Lennon track
@@ -146,9 +145,9 @@ Create a database connection as a function
 ; => 212
 ```
 
-## Built-in expression functions and predicates [(more)](https://docs.datomic.com/on-prem/query.html#built-in-expressions)
+## Built-in expression functions and predicates [(more)](https://docs.datomic.com/query/query-data-reference.html#built-in-functions)
 
-### [get-else](https://docs.datomic.com/on-prem/query.html#get-else)
+### [get-else](https://docs.datomic.com/query/query-data-reference.html#get-else)
 
 ```clojure
 ; show "N/A" when the artist's startYear is not in the database
@@ -160,7 +159,7 @@ Create a database connection as a function
 ; => #{["Crosby & Nash" "N/A"] ["Crosby, Stills & Nash" 1968]}
 ```
 
-### [get-some](https://docs.datomic.com/on-prem/query.html#get-some)
+### [get-some](https://docs.datomic.com/query/query-data-reference.html#get-some)
 
 ```clojure
 ; find :country/name for entity and then falls back to :artist/name
@@ -171,7 +170,7 @@ Create a database connection as a function
 ; => [:country/US 84 "United States"]
 ```
 
-### [missing](https://docs.datomic.com/on-prem/query.html#missing)
+### [missing](https://docs.datomic.com/query/query-data-reference.html#missing)
 
 ```clojure
 ; all artists whose start year has not been recorded
@@ -186,7 +185,7 @@ Create a database connection as a function
 ;   ...}
 ```
 
-### [tx-ids](https://docs.datomic.com/on-prem/query.html#tx-ids)
+### [tx-ids](https://docs.datomic.com/reference/log.html#log-in-query)
 
 ```clojure
 ; all transactions from time t 1000 through 1050
@@ -198,7 +197,7 @@ Create a database connection as a function
 ; => [13194139534340 13194139534312 13194139534313 13194139534314])
 ```
 
-### [tx-data](https://docs.datomic.com/on-prem/query.html#tx-data)
+### [tx-data](https://docs.datomic.com/reference/log.html#log-in-query)
 
 ```clojure
 ; find entities referenced by the transaction id
@@ -210,9 +209,9 @@ Create a database connection as a function
 ; => [13194139534312 63 0 64 65 66 67 68 69 70 71 ...]
 ```
 
-## Calling Java methods [(more)](https://docs.datomic.com/on-prem/query.html#calling-java)
+## Calling Java methods [(more)](https://docs.datomic.com/query/query-data-reference.html#calling-java-methods)
 
-### [Static methods](https://docs.datomic.com/on-prem/query.html#calling-static-methods)
+### [Static methods](https://docs.datomic.com/query/query-data-reference.html#calling-static-methods)
 
 ```clojure
 ; calls System.getProperties, binding property names to ?k and property values to ?v
@@ -227,7 +226,7 @@ Create a database connection as a function
 ;   ...}
 ```
 
-### [Instance methods](https://docs.datomic.com/on-prem/query.html#calling-instance-methods)
+### [Instance methods](https://docs.datomic.com/query/query-data-reference.html#calling-instance-methods)
 
 ```clojure
 ; calls System.getProperties, binding property names to ?k and property values to ?v
@@ -242,7 +241,7 @@ Create a database connection as a function
 ;   ...}
 ```
 
-## Clojure functions [(more)](https://docs.datomic.com/on-prem/query.html#calling-clojure)
+## Clojure functions [(more)](https://docs.datomic.com/query/query-data-reference.html#calling-clojure-functions)
 
 ```clojure
 ; extract the first 5 letters of each word
@@ -259,7 +258,7 @@ Create a database connection as a function
 ; => #{[1] [2] [3] [4] [5] [6] [7] [8] [9]}
 ```
 
-## Aggregates [(more)](https://docs.datomic.com/on-prem/query.html#aggregates)
+## Aggregates [(more)](https://docs.datomic.com/query/query-data-reference.html#aggregates)
 
 ```clojure
 ; the number of heads possessed by a set of mythological monsters
@@ -272,7 +271,7 @@ Create a database connection as a function
 ; => 6
 ```
 
-### [Aggregates returning a single value](https://docs.datomic.com/on-prem/query.html#aggregates-returning-a-single-value)
+### [Aggregates returning a single value](https://docs.datomic.com/query/query-data-reference.html#aggregates-returning-a-single-value)
 
 ```clojure
 (min ?xs)
@@ -327,7 +326,7 @@ Create a database connection as a function
 ;  ...]
 ```
 
-### [Aggregates returning collections](https://docs.datomic.com/on-prem/query.html#aggregates-returning-a-single-value)
+### [Aggregates returning collections](https://docs.datomic.com/query/query-data-reference.html#aggregates-returning-collections)
 
 ```clojure
 (distinct ?xs)
@@ -370,7 +369,7 @@ Create a database connection as a function
 ; => [("Cléo" "Santana") ["Audience" "Dave Holland Quartet"]]
 ```
 
-## Custom aggregates [(more)](https://docs.datomic.com/on-prem/query.html#custom-aggregates)
+## Custom aggregates [(more)](https://docs.datomic.com/query/query-data-reference.html#aggregates)
 
 ```clojure
 ; What is the most common release medium length, in tracks?

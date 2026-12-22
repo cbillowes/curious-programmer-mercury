@@ -103,7 +103,7 @@ error you can always fix it by doing a `git commit --amend` to
 [amend your last commit](https://www.atlassian.com/git/tutorials/rewriting-history/).
 
 If you are wary of losing important changes by discarding then
-[stash](https://git-scm.com/book/no-nb/v1/Git-Tools-Stashing) your
+[stash](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning) your
 changes. Apply them and discard your lines. You could always apply
 the stash again later. When you are done, delete your stash.
 

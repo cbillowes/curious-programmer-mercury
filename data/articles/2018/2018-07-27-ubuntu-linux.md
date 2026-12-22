@@ -91,7 +91,7 @@ Linux oxygen 4.15.0-29-generic #31-Ubuntu SMP Tue Jul 17 15:39:52 UTC 2018 x86_6
 
 ---
 
-**htop** - its like **top** but hotter. It shows you processes. Interact with them by scrolling through them or selecting them. You can sort, tag, untag, trace, kill. [Options](https://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/)! It comes with options!
+**htop** - its like **top** but hotter. It shows you processes. Interact with them by scrolling through them or selecting them. You can sort, tag, untag, trace, kill. [Options](https://web.archive.org/web/20190127204707/https://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/)! It comes with options!
 
 ![](./htop.png)
 
@@ -199,7 +199,7 @@ load-nvmrc() {
 
 ---
 
-**Freaking sound!** If I ever lose my sound card association again - because that happened 😢 - I can test my sound using `aplay /usr/share/sounds/alsa/Front_Center.wav` then install a bunch of [drivers](https://help.ubuntu.com/community/SoundTroubleshootingProcedure)
+**Freaking sound!** If I ever lose my sound card association again - because that happened 😢 - I can test my sound using `aplay /usr/share/sounds/alsa/Front_Center.wav` then install a bunch of [drivers](https://web.archive.org/web/20181116012807/https://help.ubuntu.com/community/SoundTroubleshootingProcedure)
 
 ```bash
 sudo apt-get update;
@@ -218,7 +218,7 @@ whoami
 
 ---
 
-I got to play around with Linux on a [Rock64](/blog/building-a-monitoring-display-with-a-rock-64). So much fun!
+I got to play around with Linux on a [Rock64](/blog/building-a-monitoring-display-with-a-rock64). So much fun!
 
 ---
 

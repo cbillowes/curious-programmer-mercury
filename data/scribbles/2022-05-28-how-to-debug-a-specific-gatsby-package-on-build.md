@@ -4,7 +4,7 @@ devTo: https://dev.to/cbillowes/how-to-debug-a-specific-gatsby-package-on-build-
 date: 2022-05-28
 cover: gatsby.png
 credit: gatsbyjs
-creditLink: https://www.gatsbyjs.org/
+creditLink: https://www.gatsbyjs.com/
 tags:
   - Gatsby
   - Logging

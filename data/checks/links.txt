@@ -6,7 +6,7 @@ https://picsum.photos/
 
 # data/articles/2015/2015-06-17-why-is-no-one-taking-responsibility.md
 https://picsum.photos/
-http://www.threeriversinstitute.org/Accountability%20in%20Software%20Development.htm
+https://web.archive.org/web/20150307233814/http://www.threeriversinstitute.org/Accountability%20in%20Software%20Development.htm
 
 # data/articles/2015/2015-06-19-is-your-skill-set-outdated.md
 https://picsum.photos/
@@ -15,14 +15,14 @@ https://picsum.photos/
 https://picsum.photos/
 http://www.robotstxt.org/
 http://humanstxt.org/
-http://blarg.co.uk/tools/robots-vs-humans
+https://web.archive.org/web/20160127044343/http://blarg.co.uk/tools/robots-vs-humans
 https://github.com/wrakky/robots-vs-humans
 
 # data/articles/2015/2015-06-23-detecting-a-value-anywhere-in-a-sql-database.md
 https://picsum.photos/
 https://msdn.microsoft.com/en-us/library/ms174365.aspx
 https://msdn.microsoft.com/en-us/library/ms187113.aspx
-http://beyondrelational.com/modules/2/blogs/70/posts/10883/search-a-value-in-character-column-of-all-tables.aspx
+https://web.archive.org/web/20150905130552/http://beyondrelational.com/modules/2/blogs/70/posts/10883/search-a-value-in-character-column-of-all-tables.aspx
 
 # data/articles/2015/2015-06-23-how-are-your-soft-skills.md
 https://picsum.photos/
@@ -34,7 +34,7 @@ http://www.mweb.co.za/
 https://codex.wordpress.org/Installing_WordPress
 https://www.mysql.com/
 https://www.mountaingoatsoftware.com/agile/scrum/product-owner
-http://rubyonrails.org/download/
+https://guides.rubyonrails.org/install_ruby_on_rails.html
 https://atom.io/
 https://trello.com/
 
@@ -42,10 +42,10 @@ https://trello.com/
 https://picsum.photos/
 https://www.pluralsight.com/
 https://en.wikipedia.org/wiki/Telnet
-http://portforward.com/default_username_password/Huawei.htm
-https://huaweihg612hacking.wordpress.com/2011/07/17/the-atp-cli-and-equipcmd/
+https://web.archive.org/web/20160317054040/http://portforward.com/default_username_password/Huawei.htm
+https://web.archive.org/web/20151018145648/https://huaweihg612hacking.wordpress.com/2011/07/17/the-atp-cli-and-equipcmd/
 http://www.manualsbase.com/manual/238143/network_router/huawei/huawei_technologies_network_router_hg532/
-http://resources.infosecinstitute.com/router-pawning/
+https://web.archive.org/web/20140501141302/http://resources.infosecinstitute.com/router-pawning/
 http://www.devttys0.com/blog/
 http://www.elsotanillo.net/2012/05/how-to-configure-the-comtrends-hg532c-adsl-router-arp-table-for-wol-wake-on-lan-from-internet-using-expect/
 http://www.pcworld.com/article/2861232/vulnerability-in-embedded-web-server-exposes-millions-of-routers-to-hacking.html
@@ -53,13 +53,13 @@ http://www.pcworld.com/article/2861232/vulnerability-in-embedded-web-server-expo
 # data/articles/2015/2015-08-15-do-you-really-know-how-to-stay-focused.md
 https://picsum.photos/
 https://www.twitter.com/indrannaidoo
-https://www.wunderlist.com/
+https://web.archive.org/web/20160108060737/https://www.wunderlist.com/
 https://en.wikipedia.org/wiki/Pomodoro_Technique
 https://www.youtube.com/watch?v=CStypsb3GKI
 https://www.twitter.com/joshilewis
 http://musicforprogramming.net/
 https://www.ironistic.com/the-cost-of-distractions-on-developers/
-http://onewithnow.com/10-tips-to-manage-your-scattered-brain/
+https://web.archive.org/web/20151222121123/http://onewithnow.com/10-tips-to-manage-your-scattered-brain/
 http://www.entrepreneur.com/article/225321
 http://swizec.com/blog/why-programmers-work-at-night/swizec/3198
 https://twitter.com/detly/status/394755439314755584
@@ -79,14 +79,14 @@ http://c2.com/cgi/wiki?KentBeck
 http://irisclasson.com/
 http://lea.verou.me/
 http://www.sadev.co.za/
-http://devcareerboost.com/blog-course/
+https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/
 
 # data/articles/2016/2016-05-01-the-perfect-illusion.md
 https://picsum.photos/1600/800/?image=1004
 https://www.elitedaily.com/life/perfect-just-illusion/1063793
 https://www.hanselman.com/blog/ImAPhonyAreYou.aspx
-https://irisclasson.com/2016/03/01/what-if-i-suck-confessions-of-a-wtf-contributor-by-iris-classon/
-https://devcareerboost.com/blog-course/
+https://web.archive.org/web/20161018125849/https://irisclasson.com/2016/03/01/what-if-i-suck-confessions-of-a-wtf-contributor-by-iris-classon/
+https://web.archive.org/web/20160301210921/https://devcareerboost.com/blog-course/
 http://simpleprogrammer.com/
 https://www.alistapart.com/
 https://en.wikipedia.org/wiki/Ignite_(event)
@@ -127,17 +127,17 @@ http://hitchhikers.wikia.com/wiki/Pan_Galactic_Gargle_Blaster
 https://www.graylog.org/
 https://www.docker.com/
 https://www.paessler.com/prtg
-https://trace.risingstack.com/
+https://web.archive.org/web/20161202061246/https://trace.risingstack.com/
 https://blog.risingstack.com/how-enterprises-benefit-from-microservices-architectures/
 http://martinfowler.com/articles/microservice-trade-offs.html
 http://microservices.io/patterns/microservices.html
 http://cloudacademy.com/blog/microservices-architecture-challenge-advantage-drawback/
 
 # data/articles/2016/2016-05-14-how-this-blog-improved-my-productivity.md
-http://devcareerboost.com/blog-course/
+https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/
 http://gruntjs.com/getting-started
 https://jekyllrb.com/
-/credits
+https://web.archive.org/web/20161205080336/http://www.corporateprogrammer.com/credits/
 
 # data/articles/2016/2016-05-14-importance-of-git-history.md
 https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
@@ -149,7 +149,7 @@ https://www.git-tower.com/learn/git/ebook/en/command-line/branching-merging/stas
 https://www.sourcetreeapp.com/
 https://gitextensions.github.io/
 https://www.atlassian.com/git/tutorials/rewriting-history/
-https://git-scm.com/book/no-nb/v1/Git-Tools-Stashing
+https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning
 http://chris.beams.io/posts/git-commit/
 http://chris.beams.io/posts/git-commit/#separate
 http://chris.beams.io/posts/git-commit/#limit-50
@@ -207,7 +207,7 @@ https://t.co/TIyjkXOHH8
 https://twitter.com/dean_gerber/status/726039414351253504
 /blog/the-perfect-illusion/
 https://twitter.com/cbillowes/status/737637601667059712
-http://www.lifehack.org/400146/7-public-speaking-tips-from-world-class-ted-presenters
+https://web.archive.org/web/20161121080843/http://www.lifehack.org/400146/7-public-speaking-tips-from-world-class-ted-presenters
 http://www.robinsharma.com/
 https://twitter.com/r00k
 http://lonerwolf.com/shadow-work-demons/
@@ -224,7 +224,7 @@ http://www.techrepublic.com/blog/european-technology/there-are-185-million-softw
 https://twitter.com/cbillowes
 http://alistapart.com/
 http://meetup.com/Jozi-JUG/events/229688441/
-http://devcareerboost.com/blog-course/
+https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/
 https://twitter.com/jsonmez
 http://irisclasson.com/
 /slides/branding-your-identity/index.html#/
@@ -256,7 +256,7 @@ http://www.amazon.com/Erich-Gamma/e/B000AQ3QWI/
 https://vimeo.com/17151234
 http://thedailywtf.com/
 http://stackoverflow.com/questions/434414/what-is-the-most-evil-code-you-have-ever-seen-in-a-production-enterprise-environ
-http://ipestov.com/hardcore-javascript-or-power-of-30-lines/
+https://web.archive.org/web/20160811063004/http://ipestov.com/hardcore-javascript-or-power-of-30-lines/
 
 # data/articles/2016/2016-06-16-design-changes-in-html5.md
 https://html.spec.whatwg.org/multipage/syntax.html#the-doctype
@@ -278,7 +278,7 @@ https://github.com/aFarkas/html5shiv
 https://gsnedders.html5.org/
 https://chrome.google.com/webstore/detail/html5-outliner/afoibpobokebhgfnknfndkgemglggomo?hl=en
 http://html5doctor.com/
-http://html5doctor.com/downloads/h5d-sectioning-flowchart.pdf
+https://web.archive.org/web/20161120143822/http://html5doctor.com/downloads/h5d-sectioning-flowchart.pdf
 https://www.w3.org/wiki/HTML_structural_elements
 https://abookapart.com/products/html5-for-web-designers
 http://html5doctor.com/lets-talk-about-semantics/
@@ -286,8 +286,8 @@ https://www.smashingmagazine.com/2011/11/html5-semantics/
 http://wowwiki.wikia.com/
 
 # data/articles/2016/2016-06-18-some-new-html5-elements.md
-/blog/design-changes-in-html-5/
-/blog/html-5-structural-semantics/
+/blog/design-changes-in-html5/
+/blog/html5-structural-semantics/
 https://developer.mozilla.org/en/docs/Web/HTML/Element/main
 http://wowwiki.wikia.com/wiki/
 https://developer.mozilla.org/en/docs/Web/HTML/Element/details
@@ -313,7 +313,7 @@ http://jsfiddle.net/
 https://trello.com/b/LakLkQBW/jsfiddle-roadmap
 http://stackoverflow.com/
 http://sqlfiddle.com/
-http://sqlfiddle.com/about.html
+https://web.archive.org/web/20161210104216/http://sqlfiddle.com/about.html
 https://www.sitepoint.com/7-code-playgrounds/
 
 # data/articles/2016/2016-06-22-what-it-means-to-be-an-expert.md
@@ -326,10 +326,9 @@ http://blog.sqisland.com/2015/03/write-speak-code.html
 https://twitter.com/chiuki
 
 # data/articles/2016/2016-06-29-the-ego-barrier.md
-https://www.willmcgugan.com/blog/tech/post/on-ego-and-software-development/
+https://web.archive.org/web/20161107013651/https://www.willmcgugan.com/blog/tech/post/on-ego-and-software-development/
 https://dzone.com/articles/developer-ego
 http://ryuc.info/creativespirituality/shifting_consciousness.htm
-http://sumo.ly/bMCD
 https://blog.codinghorror.com/the-bad-apple-group-poison/
 /blog/reignite-the-passion/
 
@@ -356,8 +355,8 @@ https://hackhands.com/dont-code-katas/
 # data/articles/2016/2016-08-13-how-i-got-an-article-published.md
 https://alistapart.com/article/finding-opportunities-in-the-mistakes-we-make/
 http://alistapart.com/
-http://devcareerboost.com/blog-course/
-https://storify.com/chiuki/writing-for-developers-panel-2016
+https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/
+https://web.archive.org/web/20180322222914/https://storify.com/chiuki/writing-for-developers-panel-2016
 https://twitter.com/chiuki
 
 # data/articles/2016/2016-09-02-sustainable-living.md
@@ -380,7 +379,7 @@ https://www.amazon.com/How-Have-Good-Day-Behavioral/dp/0553419633
 https://play.google.com/store/books/details/Caroline_Webb_How_To_Have_A_Good_Day?id=Ml3ZCQAAQBAJ
 https://itunes.apple.com/us/book/how-to-have-a-good-day/id999030561?mt=11
 http://www.takealot.com/how-to-have-a-good-day-ebook/PLID41212844
-http://zilwa-hotel-mauritius.com/
+https://web.archive.org/web/20161119095129/http://zilwa-hotel-mauritius.com/
 
 # data/articles/2016/2016-09-24-contributing-to-the-readme.md
 https://twitter.com/cbillowes/status/779058105439182852
@@ -393,7 +392,7 @@ https://git-scm.com/
 http://www.grebulon.com/software/stripem.php
 http://www.hanselman.com/blog/YoureJustAnotherCarriageReturnLineFeedInTheWall.aspx
 http://stackoverflow.com/questions/3994909/stop-visual-studio-from-mixing-line-endings-in-files#8079123
-https://notepad-plus-plus.org/download/v7.html
+https://notepad-plus-plus.org/downloads/
 https://en.wikipedia.org/wiki/Byte_order_mark
 /blog/byte-order-mark/
 http://stackoverflow.com/questions/3994909/stop-visual-studio-from-mixing-line-endings-in-files
@@ -419,7 +418,7 @@ http://www.csail.mit.edu/
 http://www.ercim.eu/
 http://www.keio.ac.jp/
 http://ev.buaa.edu.cn/
-/img/posts/byte-order-mark/bom.gif
+/articles/bom.gif
 
 # data/articles/2016/2016-11-13-the-imposter-within.md
 https://picsum.photos/1600/800/?image=680
@@ -439,10 +438,10 @@ https://en.wikipedia.org/wiki/Impostor_syndrome
 https://www.youtube.com/watch?v=vLpqq0ljawE
 https://www.youtube.com/watch?v=Bcth23hSRC0
 http://startupbros.com/21-ways-overcome-impostor-syndrome/
-http://www.news.com.au/finance/highachievers-suffering-from-imposter-syndrome/story-e6frfm1i-1226779707766
+https://web.archive.org/web/20161113074743/http://www.news.com.au/finance/highachievers-suffering-from-imposter-syndrome/story-e6frfm1i-1226779707766
 /blog/the-imposter-within#footnote-2
 /blog/the-imposter-within#footnote-3
-http://www.positivityblog.com/index.php/2015/12/16/overcome-self-doubt/
+https://web.archive.org/web/20161121104829/http://www.positivityblog.com/index.php/2015/12/16/overcome-self-doubt/
 /blog/the-imposter-within#footnote-4
 /blog/coping-with-unknown-outcomes/
 http://tinybuddha.com/blog/5-ways-to-let-go-and-embrace-an-uncertain-future/
@@ -459,7 +458,7 @@ https://www.youtube.com/watch?v=fkgAc0DY4s8
 https://twitter.com/i/moments/830378337516322816
 http://developeronfire.com/podcast/episode-202-clarice-bouwer-leaving-comfort-behind
 http://www.hanselman.com/blog/ImAPhonyAreYou.aspx
-https://thedesignteam.io/the-imposter-ddbe96b14e14
+https://web.archive.org/web/20241007114801/https://thedesignteam.io/the-imposter-ddbe96b14e14
 https://www.youtube.com/channel/UCFxdcuY-S6yjZGq_2cjilHg
 https://www.youtube.com/watch?v=uKTm3TV9u4M
 https://www.youtube.com/watch?v=vLpqq0ljawE
@@ -477,7 +476,7 @@ https://www.reddit.com/r/programming/comments/5cpaty/ive_had_a_lot_of_problems_w
 https://www.reddit.com/r/programmingcirclejerk/comments/5ct7sx/imposter_syndrome_part_%E2%84%95_or_how_i_stopped/
 http://developeronfire.com/podcast/episode-202-clarice-bouwer-leaving-comfort-behind
 /blog/rubyfuza-2017-conference
-http://www.rubyfuza.org/
+https://web.archive.org/web/20180107194731/http://www.rubyfuza.org/
 /blog/coping-with-fears-of-public-speaking/
 https://www.meetup.com/DeveloperUG/
 http://www.hanselman.com/blog/ThePromisingStateOfDiabetesTechnologyIn2016.aspx
@@ -488,7 +487,6 @@ http://tinybuddha.com/blog/10-journaling-tips-to-help-you-heal-grow-and-thrive/
 https://www.theatlantic.com/health/archive/2014/12/ew-feelings/383475/
 https://www.integrative.co.za/enneagram/
 https://www.16personalities.com/
-https://www.integrative.co.za/enneagram/centres/
 https://www.integrative.co.za/Enneagram/Introduction/
 https://www.integrative.co.za/enneagram/wings-lines-integration/
 https://www.integrative.co.za/enneagram/27-subtypes/
@@ -566,7 +564,6 @@ https://coffitivity.com/
 https://www.calmsound.com/
 https://www.amazon.com/Dialectical-Behavior-Therapy-Skills-Workbook/dp/1572245131
 https://books.google.co.za/books/about/The_Dialectical_Behavior_Therapy_Skills.html?id=pan4976pG6sC&redir_esc=y
-https://myjourneythroughmadness.files.wordpress.com/2017/01/dbt.pdf
 
 # data/articles/2017/2017-06-24-rewire-your-brain-4.md
 /blog/rewire-your-brain-3/
@@ -585,9 +582,9 @@ http://stevenmsmith.com/ar-satir-change-model/
 http://dhemery.com/articles/managing_yourself_through_change/
 /blog/rewire-your-brain-5#footnote-3
 http://www.billsynnotandassociates.com.au/kb/257-framework-59-virginia-satir-change-process.html
-http://10minutehr.com/2013/11/11/chaos-in-the-organisational-change-process-dont-try-to-avoid-it-manage-it/
+https://web.archive.org/web/20171125021740/http://10minutehr.com/2013/11/11/chaos-in-the-organisational-change-process-dont-try-to-avoid-it-manage-it/
 https://www.stickyminds.com/article/you-cant-fight-change
-http://www.hypnosisrapport.com/stress-is-needed-for-success-in-nyc/
+https://web.archive.org/web/20140628013341/http://www.hypnosisrapport.com/stress-is-needed-for-success-in-nyc/
 http://agileconsulting.blogspot.co.za/
 http://www.freepik.com/
 http://www.flaticon.com/
@@ -602,18 +599,18 @@ http://creativecommons.org/licenses/by/3.0/
 /blog/rewire-your-brain-6#footnote-5-ref
 /blog/rewire-your-brain-6#footnote-6-ref
 /blog/rewire-your-brain-6#footnote-7-ref
-https://en.oxforddictionaries.com/definition/neuroplasticity
-https://www.thebestbrainpossible.com/the-10-fundamentals-of-rewiring-your-brain/
-https://www.thebestbrainpossible.com/youre-not-stuck-with-the-brain-you-were-born-with-2/
-https://www.thebestbrainpossible.com/can-we-talk/
-https://www.thebestbrainpossible.com/in-a-daze-on-purpose-2/
-https://www.thebestbrainpossible.com/the-meaning-of-mindfulness-2/
+https://web.archive.org/web/20180209003032/https://en.oxforddictionaries.com/definition/neuroplasticity
+https://thebestbrainpossible.com/the-10-fundamentals-of-rewiring-your-brain/
+https://thebestbrainpossible.com/youre-not-stuck-with-the-brain-you-were-born-with-2/
+https://thebestbrainpossible.com/can-we-talk/
+https://thebestbrainpossible.com/in-a-daze-on-purpose-2/
+https://thebestbrainpossible.com/the-meaning-of-mindfulness-2/
 https://www.youtube.com/watch?v=LNHBMFCzznE
 
 # data/articles/2017/2017-06-25-rewire-your-brain-7.md
 /blog/rewire-your-brain-6/
-https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/why
-https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/strategies
+https://web.archive.org/web/20171211054840/https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/why
+https://web.archive.org/web/20171207035630/https://www.nhlbi.nih.gov/health/health-topics/topics/sdd/strategies
 https://play.google.com/store/apps/details?id=com.urbandroid.sleep
 http://www.webmd.com/bipolar-disorder/guide/living-healthy-life-with-bipolar
 https://breakingmuscle.com/learn/10-life-changing-reasons-to-drink-more-water
@@ -661,7 +658,7 @@ https://www.pine64.org/
 https://wiki.pine64.org/wiki/ROCK64
 https://systutorials.com/docs/linux/man/1-lsb_release/
 https://www.tecmint.com/commands-to-collect-system-and-hardware-information-in-linux/
-https://www.tecmint.com/tag/linux-tricks/
+https://web.archive.org/web/20190204102459/https://www.tecmint.com/tag/linux-tricks/
 https://www.cyberciti.biz/faq/linux-command-to-find-the-system-configuration-and-hardware-information/
 https://mate-desktop.org/
 https://en.wikipedia.org/wiki/GNOME
@@ -695,7 +692,7 @@ https://github.com/adriancooney
 https://github.com/adriancooney/console.image
 
 # data/articles/2018/2018-07-27-iterative-design.md
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://jekyllrb.com/
 
 # data/articles/2018/2018-07-27-ubuntu-linux.md
@@ -703,11 +700,11 @@ https://chatgpt.com/
 https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/
 https://www.geeksforgeeks.org/piping-in-unix-or-linux/
 https://security.stackexchange.com/questions/20706/what-is-the-difference-between-authorized-keys-and-known-hosts-file-for-ssh
-https://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/
+https://web.archive.org/web/20190127204707/https://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/
 https://www.cyberciti.biz/faq/howto-shutdown-linux/
 https://github.com/robbyrussell/oh-my-zsh
-https://help.ubuntu.com/community/SoundTroubleshootingProcedure
-/blog/building-a-monitoring-display-with-a-rock-64
+https://web.archive.org/web/20181116012807/https://help.ubuntu.com/community/SoundTroubleshootingProcedure
+/blog/building-a-monitoring-display-with-a-rock64
 https://twitter.com/cloudafrica?ref_src=twsrc%5Etfw
 https://t.co/TQ0gXEiFzi
 https://twitter.com/cbillowes/status/1014845132418543620?ref_src=twsrc%5Etfw
@@ -722,7 +719,7 @@ https://twitter.com/cbillowes/status/1018109554121412609?ref_src=twsrc%5Etfw
 https://chatgpt.com/
 https://leiningen.org/
 https://github.com/technomancy/leiningen/blob/stable/doc/TUTORIAL.md
-https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e
+https://web.archive.org/web/20170516124528/https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e
 https://clojurescript.org/
 https://developers.google.com/closure/
 https://docs.datomic.com/cloud/index.html
@@ -756,7 +753,7 @@ https://twitter.com/nonrecursive
 https://clojuredocs.org/
 https://www.youtube.com/channel/UCaLlzGqiPE2QRj6sSOawJRg
 https://purelyfunctional.tv/guide/re-frame-building-blocks/
-https://www.jacekschae.com/learn-reagent-free?coupon=SHADOW
+https://web.archive.org/web/20210410142153/https://www.jacekschae.com/learn-reagent-free?coupon=SHADOW
 http://www.multunus.com/blog/2016/02/noobs-walkthrough-re-frame-app/
 https://purelyfunctional.tv/article/react-vs-re-frame/
 
@@ -764,78 +761,75 @@ https://purelyfunctional.tv/article/react-vs-re-frame/
 https://jekyllrb.com/
 https://github.com/Shopify/liquid/wiki
 /blog/sayonara/
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://github.com/Vagr9K/gatsby-advanced-starter
 https://godaddy.com/
 https://www.bluehost.com/
 https://www.netlify.com/
 https://github.com/cbillowes/curious-programmer-oxygen
 https://codeclimate.com/github/cbillowes/curious-programmer-oxygen
-https://app.codacy.com/project/cbillowes/curious-programmer-oxygen/dashboard
+https://app.codacy.com/gh/cbillowes/curious-programmer-oxygen/dashboard
 https://github.com/
 https://codeclimate.com/
 https://www.codacy.com/
 
 # data/articles/2018/2018-09-06-datomic-cheat-sheet-series-getting-started.md
 https://chatgpt.com/
-https://docs.datomic.com/on-prem/getting-started/brief-overview.html
+https://docs.datomic.com/datomic-overview.html
 https://docs.datomic.com/on-prem/index.html
-https://docs.datomic.com/on-prem/peer-getting-started.html
-https://docs.datomic.com/on-prem/dev-setup.html
-https://docs.datomic.com/on-prem/get-datomic.html
+https://docs.datomic.com/operation/peer-getting-started.html
+https://docs.datomic.com/setup/pro-setup.html
+https://docs.datomic.com/setup/pro-setup.html#get-datomic
 https://my.datomic.com/login
-https://my.datomic.com/downloads/free
-https://docs.datomic.com/on-prem/dev-setup.html#run-dev-transactor
-https://docs.datomic.com/on-prem/dev-setup.html#console
-https://docs.datomic.com/on-prem/dev-setup.html#create-db
-https://docs.datomic.com/on-prem/backup.html
+https://docs.datomic.com/setup/pro-setup.html#run-a-transactor
+https://docs.datomic.com/resources/console.html
+https://docs.datomic.com/peer-tutorial/connect-to-a-database.html
+https://docs.datomic.com/operation/backup.html
 https://github.com/Datomic/mbrainz-sample#getting-the-data
-https://docs.datomic.com/on-prem/getting-started/transact-schema.html
-https://docs.datomic.com/on-prem/schema.html#attributes
-https://docs.datomic.com/on-prem/schema.html#bytes-limitations
-https://docs.datomic.com/on-prem/getting-started/transact-data.html
+https://docs.datomic.com/peer-tutorial/transact-schema.html
+https://docs.datomic.com/schema/schema-reference.html#defining-schema
+https://docs.datomic.com/schema/schema-reference.html#bytes-limitations
+https://docs.datomic.com/peer-tutorial/transact-data.html
 
 # data/articles/2018/2018-09-15-datomic-cheat-sheet-series-queries-part-1.md
 https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
-https://docs.datomic.com/on-prem/query.html
+https://docs.datomic.com/query/query-data-reference.html
 /blog/datomic-cheat-sheet-series-getting-started
 https://my.datomic.com/account
-https://docs.datomic.com/on-prem/query.html#multiple-inputs
-https://docs.datomic.com/on-prem/query.html#tuple-binding
-https://docs.datomic.com/on-prem/query.html#collection-binding
-https://docs.datomic.com/on-prem/query.html#relation-binding
-https://docs.datomic.com/on-prem/query.html#find-specifications
+https://docs.datomic.com/query/query-data-reference.html#inputs
+https://docs.datomic.com/query/query-data-reference.html#tuple-binding
+https://docs.datomic.com/query/query-data-reference.html#collection-binding
+https://docs.datomic.com/query/query-data-reference.html#relation-binding
+https://docs.datomic.com/query/query-data-reference.html#find-specs
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-2.md
-https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
-https://docs.datomic.com/on-prem/query.html
+https://docs.datomic.com/query/query-data-reference.html
 /blog/datomic-cheat-sheet-series-getting-started
 /blog/datomic-cheat-sheet-series-queries-part-1
-https://docs.datomic.com/on-prem/query.html#not-caluses
-https://docs.datomic.com/on-prem/query.html#or-clauses
-https://docs.datomic.com/on-prem/query.html#expression-clauses
-https://docs.datomic.com/on-prem/query.html#predicate-expressions
-https://docs.datomic.com/on-prem/query.html#function-expressions
-https://docs.datomic.com/on-prem/query.html#built-in-expressions
-https://docs.datomic.com/on-prem/query.html#get-else
-https://docs.datomic.com/on-prem/query.html#get-some
-https://docs.datomic.com/on-prem/query.html#missing
-https://docs.datomic.com/on-prem/query.html#tx-ids
-https://docs.datomic.com/on-prem/query.html#tx-data
-https://docs.datomic.com/on-prem/query.html#calling-java
-https://docs.datomic.com/on-prem/query.html#calling-static-methods
-https://docs.datomic.com/on-prem/query.html#calling-instance-methods
-https://docs.datomic.com/on-prem/query.html#calling-clojure
-https://docs.datomic.com/on-prem/query.html#aggregates
-https://docs.datomic.com/on-prem/query.html#aggregates-returning-a-single-value
-https://docs.datomic.com/on-prem/query.html#custom-aggregates
+https://docs.datomic.com/query/query-data-reference.html#not-clauses
+https://docs.datomic.com/query/query-data-reference.html#or-clauses
+https://docs.datomic.com/query/query-data-reference.html#where-clauses
+https://docs.datomic.com/query/query-data-reference.html#predicates
+https://docs.datomic.com/query/query-data-reference.html#functions
+https://docs.datomic.com/query/query-data-reference.html#built-in-functions
+https://docs.datomic.com/query/query-data-reference.html#get-else
+https://docs.datomic.com/query/query-data-reference.html#get-some
+https://docs.datomic.com/query/query-data-reference.html#missing
+https://docs.datomic.com/reference/log.html#log-in-query
+https://docs.datomic.com/query/query-data-reference.html#calling-java-methods
+https://docs.datomic.com/query/query-data-reference.html#calling-static-methods
+https://docs.datomic.com/query/query-data-reference.html#calling-instance-methods
+https://docs.datomic.com/query/query-data-reference.html#calling-clojure-functions
+https://docs.datomic.com/query/query-data-reference.html#aggregates
+https://docs.datomic.com/query/query-data-reference.html#aggregates-returning-a-single-value
+https://docs.datomic.com/query/query-data-reference.html#aggregates-returning-collections
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-3.md
 https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
-https://docs.datomic.com/on-prem/query.html
+https://docs.datomic.com/query/query-data-reference.html
 https://github.com/Datomic/mbrainz-sample/wiki/Queries
 /blog/datomic-cheat-sheet-series-getting-started
 /blog/datomic-cheat-sheet-series-queries-part-1
@@ -844,7 +838,7 @@ https://github.com/Datomic/mbrainz-sample/wiki/Queries
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-4.md
 https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
-https://docs.datomic.com/on-prem/query.html
+https://docs.datomic.com/query/query-data-reference.html
 /blog/datomic-cheat-sheet-series-getting-started
 /blog/datomic-cheat-sheet-series-queries-part-1
 /blog/datomic-cheat-sheet-series-queries-part-2
@@ -852,12 +846,12 @@ https://docs.datomic.com/on-prem/query.html
 
 # data/articles/2018/2018-10-18-datomic-cheat-sheet-series-queries-part-5.md
 https://chatgpt.com/
-https://docs.datomic.com/on-prem/transactions.html
+https://docs.datomic.com/transactions/transaction-data-reference.html
 /blog/datomic-cheat-sheet-series-getting-started/
 /blog/datomic-cheat-sheet-series-queries-part-1/
 /blog/datomic-cheat-sheet-series-queries-part-2/
 /blog/datomic-cheat-sheet-series-queries-part-3-rules/
-/blog/datomic-cheat-sheat-series-queries-part-4/
+/blog/datomic-cheat-sheet-series-queries-part-4-pull/
 
 # data/articles/2018/2018-10-20-setting-up-my-environment-in-fedora-apps.md
 /blog/setting-up-my-environment-in-fedora/
@@ -870,7 +864,7 @@ https://gnometerminator.blogspot.com/p/introduction.html
 https://www.realvnc.com/en/connect/download/viewer/linux/
 https://slack.com/downloads/linux
 https://www.skype.com/en/get-skype/
-https://my.datomic.com/downloads/free
+https://docs.datomic.com/setup/pro-setup.html#get-datomic
 https://confluence.jetbrains.com/display/IDEADEV/Inotify+Watches+Limit
 https://leiningen.org/
 
@@ -882,7 +876,7 @@ https://wiki.gnome.org/Apps/Gnote
 
 # data/articles/2018/2018-10-20-setting-up-my-environment-in-fedora-boot-disk.md
 /blog/setting-up-my-environment-in-fedora/
-https://getfedora.org/en_GB/workstation/download/
+https://fedoraproject.org/workstation/download
 http://www.linuxlookup.com/linux_iso
 http://www.linux-databook.info/?page_id=4074
 https://fedoramagazine.org/make-fedora-usb-stick/
@@ -919,18 +913,17 @@ https://lucidworks.com/2013/06/13/indexing-web-sites-in-solr-with-python/
 https://tecadmin.net/crontab-in-linux-with-20-examples-of-cron-schedule/
 https://www.freenom.com/
 https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
-https://example.com/solr/collection_name/select
 https://gist.github.com/Stanback/7145487
 https://opensourceconnections.com/blog/2015/03/26/going-cross-origin-with-solr/
-https://blog.michaelyin.info/scrapy-tutorial-3-how-install-scrapy-linux/
+https://docs.scrapy.org/en/latest/intro/install.html
 https://doc.scrapy.org/en/latest/intro/install.html
 https://stackoverflow.com/questions/8959612/match-rest-of-string-with-regex
 https://regex101.com/
 https://www.cyberciti.biz/faq/ubuntu-change-hostname-command/
-https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
+https://nginx.org/en/docs/install.html
 https://developer.fedoraproject.org/start/sw/web-app/nginx.html
 https://letsencrypt.org/getting-started/
-https://certbot.eff.org/lets-encrypt/fedora-nginx
+https://certbot.eff.org/instructions?ws=nginx&os=fedora
 
 # data/articles/2019/2019-01-08-a-service-has-gone-rogue.md
 https://github.com/cbillowes/curious-programmer-helium
@@ -960,19 +953,19 @@ https://www.crybit.com/difference-between-tar-and-gzip/
 http://www.gnu.org/software/tar/manual/html_node/compare.html
 https://askubuntu.com/questions/267344/how-can-i-update-a-tar-gz-file
 https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z/122150
-http://www.gnu.org/software/tar/manual/html_node/how-to-update.html
+https://www.gnu.org/software/tar/manual/html_node/how-to-update.html
 https://unix.stackexchange.com/questions/137703/difference-between-ls-l-and-ll?newreg=745ff77aab654a0fbb9b0c8b92a5a688
 https://unix.stackexchange.com/questions/6596/how-do-i-zip-unzip-on-the-unix-command-line
 https://unix.stackexchange.com/questions/153862/remove-all-files-directories-except-for-one-file
 https://www.howtogeek.com/248780/how-to-compress-and-extract-files-using-the-tar-command-on-linux/
-https://www.hacksparrow.com/how-to-zip-and-unzip-in-linux-the-zip-and-unzip-linux-commands.html
+https://web.archive.org/web/20160927013111/https://www.hacksparrow.com/how-to-zip-and-unzip-in-linux-the-zip-and-unzip-linux-commands.html
 https://www.cyberciti.biz/faq/linux-unix-extracting-specific-files/
 
 # data/articles/2019/2019-01-15-crafting-changes-in-git.md
 https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
 https://www.reddit.com/r/programming/comments/agxi5o/how_to_craft_your_changes_into_small_atomic/
 /blog/why-i-create-atomic-commits-in-git/
-http://blog.jimbaca.com/manually-edit-git-hunks-to-stage/
+https://web.archive.org/web/20190719053149/http://blog.jimbaca.com/manually-edit-git-hunks-to-stage/
 https://git-scm.com/book/en/v2/Git-Tools-Interactive-Staging
 https://stackoverflow.com/questions/348170/how-to-undo-git-add-before-commit
 
@@ -1030,7 +1023,7 @@ https://wallpapercave.com/w/wp4434765
 https://www.cisco.com/c/en/us/td/docs/security/asa/asa72/configuration/guide/conf_gd/intparam.pdf
 https://en.wikipedia.org/wiki/Cisco_ASA
 https://www.cisco.com/c/en/us/products/security/adaptive-security-appliance-asa-software/index.html
-https://www.nccgroup.trust/au/about-us/newsroom-and-events/blogs/2017/september/cisco-asa-series-part-one-intro-to-the-cisco-asa/
+https://web.archive.org/web/20191020093134/https://www.nccgroup.trust/au/about-us/newsroom-and-events/blogs/2017/september/cisco-asa-series-part-one-intro-to-the-cisco-asa/
 
 # data/articles/2019/2019-02-15-change-message-of-the-day.md
 https://www.kammerl.de/ascii/AsciiSignature.php
@@ -1046,7 +1039,7 @@ https://github.com/clojure/clojurescript/blob/master/src/main/cljs/cljs/test.clj
 https://github.com/bensu/doo
 https://github.com/weavejester/compojure
 https://github.com/clj-commons/secretary
-https://www.codementor.io/tamizhvendan/developing-restful-apis-in-clojure-using-compojure-api-and-toucan-part-1-oc6yzsigc
+https://web.archive.org/web/20190723065416/https://www.codementor.io/tamizhvendan/developing-restful-apis-in-clojure-using-compojure-api-and-toucan-part-1-oc6yzsigc
 https://github.com/metosin/compojure-api
 https://github.com/metabase/toucan
 https://www.jetbrains.com/idea/
@@ -1095,8 +1088,8 @@ https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 https://git-scm.com/download/mac
 https://desktop.github.com/
 https://www.codexpedia.com/text-editor/turn-on-syntax-highlighting-for-vim-on-mac-os/
-https://www.mediacurrent.com/what-is-gatsby.js
-https://www.gatsbyjs.org/docs/quick-start/
+https://web.archive.org/web/20191114163037/https://www.mediacurrent.com/what-is-gatsby.js
+https://www.gatsbyjs.com/docs/quick-start/
 https://en.wikipedia.org/wiki/Emacs
 https://emacsformacosx.com/
 https://en.wikipedia.org/wiki/Spacemacs
@@ -1106,11 +1099,11 @@ https://github.com/ggreer/the_silver_searcher
 https://gist.github.com/cbillowes/094ab477b6b28f31e0809bc9655f5c67
 https://github.com/practicalli/spacemacs.d/blob/live/init.el
 https://github.com/waymondo/apropospriate-theme
-http://develop.spacemacs.org/layers/+filetree/treemacs/README.html
-http://develop.spacemacs.org/layers/+filetree/treemacs/README.html#key-bindings
+https://www.spacemacs.org/layers/+filetree/treemacs/README.html
+https://www.spacemacs.org/layers/+filetree/treemacs/README.html#key-bindings
 
 # data/articles/2019/2019-09-01-gatsby-remark-emojis.md
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://raw.githubusercontent.com/omnidan/node-emoji/master/lib/emoji.json
 https://projects.iamcal.com/emoji-data/table.htm
 
@@ -1118,20 +1111,20 @@ https://projects.iamcal.com/emoji-data/table.htm
 https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
 
 # data/articles/2020/2020-05-03-gatsby-source-plugin.md
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://www.gatsbyjs.com/docs/creating-a-source-plugin/
-https://www.gatsbyjs.org/tutorial/remark-plugin-tutorial/
+https://web.archive.org/web/20200426172900/https://www.gatsbyjs.org/tutorial/remark-plugin-tutorial/
 https://gifs.curiousprogrammer.dev/
 https://github.com/cbillowes/gatsby-remark-interactive-gifs
-https://www.gatsbyjs.org/docs/
-https://www.gatsbyjs.org/docs/quick-start/
+https://www.gatsbyjs.com/docs/
+https://www.gatsbyjs.com/docs/quick-start/
 https://github.com/gatsbyjs/gatsby-starter-default
-https://www.gatsbyjs.org/docs/naming-a-plugin
+https://www.gatsbyjs.com/docs/how-to/plugins-and-themes/naming-a-plugin/
 https://docs.npmjs.com/creating-a-package-json-file
-https://www.gatsbyjs.org/contributing/submit-to-plugin-library/
+https://web.archive.org/web/20200809183849/https://www.gatsbyjs.org/contributing/submit-to-plugin-library/
 https://stackoverflow.com/questions/44552348/should-i-commit-yarn-lock-and-package-lock-json-files
-https://www.gatsbyjs.org/docs/what-is-a-plugin/
-https://www.gatsbyjs.org/docs/files-gatsby-looks-for-in-a-plugin/
+https://www.gatsbyjs.com/docs/plugins/
+https://www.gatsbyjs.com/docs/how-to/plugins-and-themes/using-a-plugin-in-your-site/
 https://github.com/conventional-changelog/standard-version
 https://www.algolia.com/
 
@@ -1168,7 +1161,7 @@ https://www.algolia.com/
 https://tailwindcss.com/
 https://www.gatsbyjs.com/docs/glossary#hydration
 https://tailwindcss.com/docs/optimizing-for-production
-https://webpagetest.org/
+https://www.webpagetest.org/
 https://developers.google.com/speed/pagespeed/insights/
 https://gtmetrix.com/
 https://www.brokenlinkcheck.com/
@@ -1227,7 +1220,7 @@ https://youtu.be/7b5114xE_GA
 https://betweentwoparens.com/blog/start-a-clojurescript-app-from-scratch/
 https://www.learn-clojurescript.com/
 https://purelyfunctional.tv/guide/reagent/
-https://oli.me.uk/clojure-projects-from-scratch/
+https://web.archive.org/web/20220120200452/https://oli.me.uk/clojure-projects-from-scratch/
 https://github.com/practicalli/clojure-deps-edn
 
 # data/articles/2021/2021-11-20-clojurescript-tailwindcss.md
@@ -1238,7 +1231,7 @@ https://clojure.org/guides/deps_and_cli
 https://clojurescript.org/
 https://webpack.js.org/
 https://tailwindcss.com/
-/blog/how-can-i-create-a-clojure-script-web-app-from-scratch-with-reagent-and-npm/
+/blog/how-can-i-create-a-clojurescript-web-app-from-scratch-with-reagent-and-npm/
 https://github.com/cbillowes/cljs-app-from-scratch
 https://www.npmjs.com/package/npm-run-all
 https://www.npmjs.com/package/cross-env
@@ -1296,7 +1289,7 @@ https://www.cloudsure.mu/
 https://github.com/cbillowes/smart-compliance
 https://paperswithcode.com/sota/face-verification-on-labeled-faces-in-the
 https://streamlit.io/
-https://vis-www.cs.umass.edu/lfw/
+https://web.archive.org/web/20231230085426/https://vis-www.cs.umass.edu/lfw/
 
 # data/articles/2024/2024-08-05-sorted-square-array.md
 https://en.wikipedia.org/wiki/Algorithm#/media/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg
@@ -1330,7 +1323,7 @@ https://www.dk.com/us/book/9781465435439-dk-essential-managers-managing-people/
 https://chatgpt.com/
 /blog/the-imposter-within/
 https://www.linkedin.com/in/cedpoilly/
-https://frontend.mu/meetup/58
+https://web.archive.org/web/20250325093330/https://frontend.mu/meetup/58
 
 # data/articles/2024/2024-10-18-belonging.md
 https://www.freepik.com/pikaso/ai-image-generator
@@ -1443,7 +1436,7 @@ https://trello.com/
 
 # data/articles/2025/2025-08-26-metabase.md
 https://www.metabase.com/docs/latest/dashboards/start
-https://github.com/cbillowes/metabase?tab=readme-ov-file#quick-setup-dev-environment
+https://www.metabase.com/docs/latest/developers-guide/devenv
 
 # data/articles/2025/2025-08-27-clojure-get-started.md
 https://chatgpt.com/
@@ -1501,9 +1494,9 @@ https://dev.to/ivadyhabimana/how-to-create-a-react-app-without-using-create-reac
 https://www.youtube.com/watch?v=DEdO37kkodo
 
 # data/courses/full-stack/02-routes.md
-https://reactrouter.com/en/main
+https://reactrouter.com/home
 https://stackoverflow.com/questions/70220413/error-usehref-may-be-used-only-in-the-context-of-a-router-component-it-wor
-https://reactrouter.com/en/main/components/outlet
+https://reactrouter.com/api/components/Outlet
 https://www.youtube.com/watch?v=59IXY5IDrBA
 
 # data/courses/full-stack/03-express.md
@@ -1529,7 +1522,7 @@ https://reactjs.org/docs/forwarding-refs.html
 https://www.youtube.com/watch?v=4KHiSt0oLJ0
 
 # data/courses/full-stack/06-prettify.md
-/courses/jamstack/08/prettify-with-tailwind-css
+/courses/jamstack/09/prettify-with-tailwind-css
 https://www.youtube.com/watch?v=dFgzHOX84xQ
 
 # data/courses/full-stack/07-vars.md
@@ -1563,7 +1556,7 @@ https://git-scm.com/
 https://www.nongnu.org/cvs/
 https://subversion.apache.org/
 https://www.mercurial-scm.org/
-https://bazaar.canonical.com/
+https://web.archive.org/web/20080704184118/https://bazaar.canonical.com/
 https://www.monotone.ca/
 https://www.atlassian.com/git/tutorials/what-is-version-control
 https://about.gitlab.com/topics/version-control/
@@ -1600,10 +1593,10 @@ https://docs.github.com/authentication/connecting-to-github-with-ssh/about-ssh
 https://docs.github.com/authentication/troubleshooting-ssh
 
 # data/courses/git/07-commands.md
-https://dolly.roslin.ed.ac.uk/facts/the-life-of-dolly/index.html
-https://www.pauline-vos.nl/git-legit-cheatsheet/
+https://web.archive.org/web/20210106073848/https://dolly.roslin.ed.ac.uk/facts/the-life-of-dolly/index.html
+https://web.archive.org/web/20210121081136/https://www.pauline-vos.nl/git-legit-cheatsheet/
 https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbkNOSXJUNGNzZW80NlFzeEtNanR2VGFVeEMtZ3xBQ3Jtc0ttMS1FMzBXVzJtWi1GZlJIWm1COFBEOTlRcEMyRFplU0UyZEtRZjZndlloeVdmaHBzaXc3OEVkNVJuVDdsTTJ6OUQ0dXZiLUFrbnRUZ0lpTG95bUl4bUxydlZwNXpTcm1qdzdIbEhaNFpqbFBMakplVQ&q=https%3A%2F%2Fwww.notion.so%2FIntroduction-to-Git-ac396a0697704709a12b6a0e545db049&v=USjZcfj8yxE
-https://codewithmosh.lpages.co/git-cheat-sheet/
+https://web.archive.org/web/20221205112531/https://codewithmosh.lpages.co/git-cheat-sheet/
 https://www.freecodecamp.org/news/gitignore-what-is-it-and-how-to-add-to-repo
 https://github.com/github/gitignore
 https://initialcommit.com/blog/git-diff
@@ -1645,7 +1638,7 @@ https://thegymnasium.com/courses/GYM/006/0/about
 https://www.udemy.com/course/git-expert-4-hours/
 https://www.coursera.org/learn/version-control-with-git
 https://egghead.io/courses/how-to-contribute-to-an-open-source-project-on-github
-https://egghead.io/courses/practical-git-for-everyday-professional-use
+https://web.archive.org/web/20201126172441/https://egghead.io/courses/practical-git-for-everyday-professional-use
 https://martinfowler.com/articles/branching-patterns.html
 https://www.weave.works/technologies/gitops/
 https://dev.to/milu_franz/series/6989
@@ -1746,7 +1739,7 @@ https://docs.netlify.com/build/data-and-storage/netlify-db/
 
 # data/courses/nextjs-blog/09-stack-auth.md
 https://stack-auth.com/
-https://docs.stack-auth.com/docs/overview
+https://docs.stack-auth.com/
 https://app.stack-auth.com/
 
 # data/courses/nextjs-blog/11-flowbite.md
@@ -1818,7 +1811,7 @@ https://www.headspace.com/
 https://www.reddit.com/r/cscareerquestions/comments/6ez8ag/accidentally_destroyed_production_database_on/
 
 # data/resume/2017-talk-rubyfuza.md
-https://www.rubyfuza.org/
+https://web.archive.org/web/20180107194731/https://www.rubyfuza.org/
 https://www.youtube.com/watch?v=fkgAc0DY4s8
 https://twitter.com/i/moments/830378337516322816
 /blog/rubyfuza-2017-conference/
@@ -1936,7 +1929,7 @@ https://dev.to/cbillowes/how-to-write-stdout-both-to-the-terminal-and-a-file-3do
 https://phoenixnap.com/kb/linux-tee#:~:text=What%20Does%20tee%20Command%20Do,can%20precede%20or%20follow%20it.
 
 # data/scribbles/2022-05-28-how-to-debug-a-specific-gatsby-package-on-build.md
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://dev.to/cbillowes/how-to-debug-a-specific-gatsby-package-on-build-3bid
 https://github.com/gatsbyjs/gatsby/issues/34051#issuecomment-1077425897
 
@@ -1967,11 +1960,11 @@ https://dev.to/cbillowes/why-you-will-see-the-error-loading-chunk-d-failed-1ne4
 https://styled-components.com/docs/faqs#why-am-i-getting-a-warning-about-several-instances-of-module-on-the-page
 
 # data/scribbles/2022-10-09-gatsby-image-process-stalling.md
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://github.com/gatsbyjs/gatsby/issues/34051
 
 # data/scribbles/2022-10-09-how-to-show-code-filenames.md
-https://www.gatsbyjs.org/
+https://www.gatsbyjs.com/
 https://www.gatsbyjs.com/plugins/gatsby-remark-code-titles/
 
 # data/scribbles/2022-10-09-npm-dependency-check.md
@@ -1980,7 +1973,7 @@ https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 # data/scribbles/2022-10-18-node-envs.md
 https://en.wikipedia.org/wiki/Node.js#/media/File:Node.js_logo.svg
 https://www.npmjs.com/package/dotenv
-https://nodejs.dev/en/learn/how-to-read-environment-variables-from-nodejs/
+https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs
 
 # data/scribbles/2022-11-01-vscode-extensions.md
 https://commons.wikimedia.org/wiki/File:Visual_Studio_Code_1.35_icon.svg

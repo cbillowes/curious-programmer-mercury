@@ -36,7 +36,7 @@ from searching online.
 - [Become an expert in Git and GitHub in 4 hours](https://www.udemy.com/course/git-expert-4-hours/) - Jad Khalili
 - [Version Control with Git](https://www.coursera.org/learn/version-control-with-git) - Atlassian
 - [How to Contribute to an Open Source project on GitHub](https://egghead.io/courses/how-to-contribute-to-an-open-source-project-on-github) - Kent C. Dodds
-- [Practical Git For Everyday Professional Use](https://egghead.io/courses/practical-git-for-everyday-professional-use) - Trevor Miller
+- [Practical Git For Everyday Professional Use](https://web.archive.org/web/20201126172441/https://egghead.io/courses/practical-git-for-everyday-professional-use) - Trevor Miller
 
 ## Articles
 

@@ -312,12 +312,12 @@ unzip archive.zip
 - [Comparing Archive Members with the File System](http://www.gnu.org/software/tar/manual/html_node/compare.html) - gnu.org
 - [How can I update a tar.gz file?](https://askubuntu.com/questions/267344/how-can-i-update-a-tar-gz-file) - AskUbuntu
 - [What's the difference between .tar.gz and .gz, or .tar.7z and .7z?](https://askubuntu.com/questions/122141/whats-the-difference-between-tar-gz-and-gz-or-tar-7z-and-7z/122150) - AskUbuntu
-- [How to Update an Archive Using '--update'](http://www.gnu.org/software/tar/manual/html_node/how-to-update.html) - StackExchange
+- [How to Update an Archive Using '--update'](https://www.gnu.org/software/tar/manual/html_node/how-to-update.html) - StackExchange
 - [Difference between ls -l and ll?](https://unix.stackexchange.com/questions/137703/difference-between-ls-l-and-ll?newreg=745ff77aab654a0fbb9b0c8b92a5a688) - Unix & Linux StackExchange
 - [How do I zip/unzip on the unix command line?](https://unix.stackexchange.com/questions/6596/how-do-i-zip-unzip-on-the-unix-command-line) - Unix & Linux StackExchange
 - [Remove all files/directories except for one file](https://unix.stackexchange.com/questions/153862/remove-all-files-directories-except-for-one-file) - Unix & Linux StackExchange
 - [How to Compress and Extract Files Using the tar Command on Linux](https://www.howtogeek.com/248780/how-to-compress-and-extract-files-using-the-tar-command-on-linux/)
   \- How-To Geek
-- [How to Zip and Unzip in Linux: The Zip and Unzip Linux Commands](https://www.hacksparrow.com/how-to-zip-and-unzip-in-linux-the-zip-and-unzip-linux-commands.html)
+- [How to Zip and Unzip in Linux: The Zip and Unzip Linux Commands](https://web.archive.org/web/20160927013111/https://www.hacksparrow.com/how-to-zip-and-unzip-in-linux-the-zip-and-unzip-linux-commands.html)
   \- Hack Sparrow
 - [Tar Extract a Single File(s) From a Large Tarball](https://www.cyberciti.biz/faq/linux-unix-extracting-specific-files/)

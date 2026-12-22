@@ -91,4 +91,4 @@ Another interesting approach to this solution would be to dynamically build a qu
 
 [msdn-catalog-views]: https://msdn.microsoft.com/en-us/library/ms174365.aspx
 [metadata-visibility-configuration]: https://msdn.microsoft.com/en-us/library/ms187113.aspx
-[madhivanan's post]: http://beyondrelational.com/modules/2/blogs/70/posts/10883/search-a-value-in-character-column-of-all-tables.aspx
+[madhivanan's post]: https://web.archive.org/web/20150905130552/http://beyondrelational.com/modules/2/blogs/70/posts/10883/search-a-value-in-character-column-of-all-tables.aspx

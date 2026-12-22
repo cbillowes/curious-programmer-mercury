@@ -3,8 +3,8 @@ title: gatsby-remark-emoji
 date: 2019-09-01 02:30:00 +0200
 cover: gatsby.png
 credit: gatsbyjs
-creditLink: https://www.gatsbyjs.org/
-creditSource: gatsbyjs.org
+creditLink: https://www.gatsbyjs.com/
+creditSource: gatsbyjs.com
 tags:
   - Gatsby
 ---

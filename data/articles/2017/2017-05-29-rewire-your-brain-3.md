@@ -355,7 +355,7 @@ and [Google Books](https://books.google.co.za/books/about/The_Dialectical_Behavi
 - [Behavioral Tech](http://behavioraltech.org),
   The Linehan Institute, Behavioral Tech Research
 
-- [The Dialectical Behavior Therapy Skills Workbook](https://myjourneythroughmadness.files.wordpress.com/2017/01/dbt.pdf),
+- The Dialectical Behavior Therapy Skills Workbook,
   Practical DBT exercises for learning Mindfulness, Interpersonal Effectiveness,
   Emotion Regulation and Distress Tolerance by Matthew McKay, PH.D, Jeffrey C. Wood,
   Psy.D, Jeffrey Brantley, MD

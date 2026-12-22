@@ -37,7 +37,7 @@ Here are some of the apps I use and where to download them from.
 - [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/linux/)
 - [Slack](https://slack.com/downloads/linux)
 - [Skype](https://www.skype.com/en/get-skype/)
-- [Datomic](https://my.datomic.com/downloads/free)
+- [Datomic](https://docs.datomic.com/setup/pro-setup.html#get-datomic)
 
 ### IntelliJ
 

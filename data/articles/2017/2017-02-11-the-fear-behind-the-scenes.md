@@ -62,7 +62,7 @@ I [wrote](/blog/the-imposter-within/) about it, shared it on Reddit on
 [/r/programming](https://www.reddit.com/r/programming/comments/5cpaty/ive_had_a_lot_of_problems_with_imposter_syndrome/),
 then someone else shared it [/r/programmingcirclejerk/](https://www.reddit.com/r/programmingcirclejerk/comments/5ct7sx/imposter_syndrome_part_%E2%84%95_or_how_i_stopped/),
 I was interviewed on a [podcast](http://developeronfire.com/podcast/episode-202-clarice-bouwer-leaving-comfort-behind)
-and then I [spoke](/blog/rubyfuza-2017-conference) about it at the [Rubyfuza 2017 Conference](http://www.rubyfuza.org/)
+and then I [spoke](/blog/rubyfuza-2017-conference) about it at the [Rubyfuza 2017 Conference](https://web.archive.org/web/20180107194731/http://www.rubyfuza.org/)
 in Cape Town.
 
 The post I wrote was successful. It gained a lot of traction through the Reddit

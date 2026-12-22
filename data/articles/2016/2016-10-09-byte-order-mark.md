@@ -256,5 +256,5 @@ identify the invisible bytes in a file.
 [Keio](http://www.keio.ac.jp/), [Beihang](http://ev.buaa.edu.cn/)).
 This document includes material copied from or derived from
 [The byte-order mark (BOM) in HTML](https://www.w3.org/International/questions/qa-byte-order-mark)."
-The [BOM](/img/posts/byte-order-mark/bom.gif)
+The [BOM](/articles/bom.gif)
 image in this post adapted from their endianness image.

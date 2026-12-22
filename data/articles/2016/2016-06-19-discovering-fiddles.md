@@ -162,7 +162,7 @@ directly into your question or answer. How cool is that?
 with T-SQL scripts on a variety of relational databases including MySql,
 Oracle, PostgreSQL, SQLite and MS SQL Server.
 
-Check [this](http://sqlfiddle.com/about.html) out if you want to learn more
+Check [this](https://web.archive.org/web/20161210104216/http://sqlfiddle.com/about.html) out if you want to learn more
 about it.
 
 ![Screenshot](./sqlfiddle.jpg "SQL Fiddle layout")

@@ -175,7 +175,7 @@ using the Metrics tools below.
 Use tools to test and analyze your website. You can get reports that offer scores,
 essentials, diagnostics, opportunities and audits.
 
-- [WebPageTest](https://webpagetest.org/) -
+- [WebPageTest](https://www.webpagetest.org/) -
   reports security insights for a website security check, along with other
   speed tests and performance metrics.
 - [Google Page Speed](https://developers.google.com/speed/pagespeed/insights/) -

@@ -50,7 +50,7 @@ lein new re-frame kashikoi-app +less +garden +10x +re-frisk +test +handler +rout
 lein new app kashikoi-api
 ```
 
-Follow the [instructions](https://www.codementor.io/tamizhvendan/developing-restful-apis-in-clojure-using-compojure-api-and-toucan-part-1-oc6yzsigc)
+Follow the [instructions](https://web.archive.org/web/20190723065416/https://www.codementor.io/tamizhvendan/developing-restful-apis-in-clojure-using-compojure-api-and-toucan-part-1-oc6yzsigc)
 to create an API using [Compojure](https://github.com/metosin/compojure-api)
 (web APIs, includes Swagger) and
 [Toucan](https://github.com/metabase/toucan)
@@ -73,6 +73,6 @@ click on **Open Module Settings** or File > **Project Structure** or `Ctrl + Alt
 ## References
 
 - [IntelliJ IDEA](https://www.jetbrains.com/idea/)
-- [Developing RESTful APIs in Clojure Using Compojure-API and Toucan (Part-1)](https://www.codementor.io/tamizhvendan/developing-restful-apis-in-clojure-using-compojure-api-and-toucan-part-1-oc6yzsigc)
+- [Developing RESTful APIs in Clojure Using Compojure-API and Toucan (Part-1)](https://web.archive.org/web/20190723065416/https://www.codementor.io/tamizhvendan/developing-restful-apis-in-clojure-using-compojure-api-and-toucan-part-1-oc6yzsigc)
   Codementor Community - Tamizhvendan S
 - [Day8 / re-frame template](https://github.com/Day8/re-frame-template) - Github

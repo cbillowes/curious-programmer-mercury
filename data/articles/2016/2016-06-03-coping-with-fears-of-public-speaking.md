@@ -75,7 +75,7 @@ deal with my fears which I'd like to share with you.
 ### Take tips from the Pros
 
 LifeHack shared some great
-[content](http://www.lifehack.org/400146/7-public-speaking-tips-from-world-class-ted-presenters)
+[content](https://web.archive.org/web/20161121080843/http://www.lifehack.org/400146/7-public-speaking-tips-from-world-class-ted-presenters)
 about public speaking tips from world-class TED presenters.
 
 - Show up to give, not take

@@ -65,10 +65,10 @@ I picked up that these people - no matter how famous or experienced - all have f
 Many feel like [imposters](https://www.hanselman.com/blog/ImAPhonyAreYou.aspx) or
 that they are not good enough.
 
-Some people just stick their necks out and [give stuff a try](https://irisclasson.com/2016/03/01/what-if-i-suck-confessions-of-a-wtf-contributor-by-iris-classon/).
+Some people just stick their necks out and [give stuff a try](https://web.archive.org/web/20161018125849/https://irisclasson.com/2016/03/01/what-if-i-suck-confessions-of-a-wtf-contributor-by-iris-classon/).
 That's what I started doing.
 
-- I took a [blogging course](https://devcareerboost.com/blog-course/) from
+- I took a [blogging course](https://web.archive.org/web/20160301210921/https://devcareerboost.com/blog-course/) from
   John Sonmez at [simpleprogrammer.com](http://simpleprogrammer.com) and got amazing feedback directly from him.
 - I submitted an article to [A List Apart](https://www.alistapart.com) and it got
   accepted.

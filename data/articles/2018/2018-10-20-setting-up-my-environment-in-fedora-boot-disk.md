@@ -18,7 +18,7 @@ USB boot option to the top of the list.
 
 I used the `dd` command to convert and copy the ISO to the USB drive.
 
-1. [Download](https://getfedora.org/en_GB/workstation/download/) the ISO. Check out [LinuxLookup](http://www.linuxlookup.com/linux_iso)
+1. [Download](https://fedoraproject.org/workstation/download) the ISO. Check out [LinuxLookup](http://www.linuxlookup.com/linux_iso)
    for other distros.
 2. Display all disk partitions to get the USB device.
 

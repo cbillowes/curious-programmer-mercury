@@ -536,7 +536,7 @@ Next is actually configuring this solution into a React component on my Gatsby w
 
 ### Scraping
 
-- [Install Scrapy on Linux](https://blog.michaelyin.info/scrapy-tutorial-3-how-install-scrapy-linux/)
+- [Install Scrapy on Linux](https://docs.scrapy.org/en/latest/intro/install.html)
 - [Scrapy installation guide](https://doc.scrapy.org/en/latest/intro/install.html)
 - [Indexing websites in Solr with Python](https://lucidworks.com/2013/06/13/indexing-web-sites-in-solr-with-python/)
 - [Crontab in Linux with 29 useful examples to schedule jobs](https://tecadmin.net/crontab-in-linux-with-20-examples-of-cron-schedule/)
@@ -547,9 +547,9 @@ Next is actually configuring this solution into a React component on my Gatsby w
 
 - [Find a new free domain with freenom](https://www.freenom.com)
 - [Ubuntu Linux Change Hostname (computer name)](https://www.cyberciti.biz/faq/ubuntu-change-hostname-command/)
-- [Nginx install](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
+- [Nginx install](https://nginx.org/en/docs/install.html)
 - [Install Nginx Web Server on Fedora](https://developer.fedoraproject.org/start/sw/web-app/nginx.html)
 - [Getting started with Let's Encrypt](https://letsencrypt.org/getting-started/)
-- [Install Let's Encrypt using certbot with nginx on Fedora](https://certbot.eff.org/lets-encrypt/fedora-nginx)
+- [Install Let's Encrypt using certbot with nginx on Fedora](https://certbot.eff.org/instructions?ws=nginx&os=fedora)
 - [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
 - [Example Nginx configuration for adding cross-origin resource sharing (CORS) support to reverse proxied APIs](https://gist.github.com/Stanback/7145487)

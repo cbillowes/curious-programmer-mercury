@@ -228,7 +228,7 @@ flowchart to help save time when making these decisions. They provide an
 help you get to grips with some of the new elements in HTML5."
 
 ![Analogy](./html5-doctor-flowchart.jpg "HTML5 Sectioning Flowchart")
-_Source of image: [HTML5 Doctor](http://html5doctor.com/downloads/h5d-sectioning-flowchart.pdf)_
+_Source of image: [HTML5 Doctor](https://web.archive.org/web/20161120143822/http://html5doctor.com/downloads/h5d-sectioning-flowchart.pdf)_
 
 ---
 

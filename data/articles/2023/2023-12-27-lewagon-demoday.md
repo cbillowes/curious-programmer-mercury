@@ -167,5 +167,5 @@ Despite challenges, including memory issues with Streamlit, the project fostered
 [Google Slides]: https://docs.google.com/presentation/d/15EKHnaQ7YhQpt4eq3izoLYP2lkwKclwBPkZg00silDI/edit?usp=sharing
 [Cloudsure]: https://www.cloudsure.mu
 [LWF_1]: https://paperswithcode.com/sota/face-verification-on-labeled-faces-in-the
-[LWF_2]: https://vis-www.cs.umass.edu/lfw/
+[LWF_2]: https://web.archive.org/web/20231230085426/https://vis-www.cs.umass.edu/lfw/
 [Streamlit Cloud]: https://streamlit.io/

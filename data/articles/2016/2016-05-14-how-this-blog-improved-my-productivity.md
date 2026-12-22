@@ -10,7 +10,7 @@ tags:
 > Having a pet project has some powerful benefits. Do you have one? What
 > benefits have you observed?
 
-I started this blog as a [course](http://devcareerboost.com/blog-course/).
+I started this blog as a [course](https://web.archive.org/web/20160301210921/http://devcareerboost.com/blog-course/).
 I decided to meticulously create the site from scratch keeping in mind page
 speed and user experience.
 
@@ -80,7 +80,7 @@ said the design was beautiful!
 I was also able to get my hands dirty with node, ruby, analytics, optimization
 and different types of automation in the front-end space.
 
-> Check out the [credits](/credits) page that lists what went into making this
+> Check out the [credits](https://web.archive.org/web/20161205080336/http://www.corporateprogrammer.com/credits/) page that lists what went into making this
 > site.
 
 ## My final thoughts
