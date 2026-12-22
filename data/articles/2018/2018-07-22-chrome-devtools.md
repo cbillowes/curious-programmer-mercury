@@ -98,7 +98,7 @@ Open the Command Menu
 
 Open the Search tab using `Command+Option+F` or `Ctrl+Shift+F` or access the drawer by pressing ESC, go to the kebab and click on search.
 
-!["Search across resources"](search-post.png)
+!["Search across resources"](./search-post.png)
 
 Type in what you are looking for and the tools will search through the text of all your your JavaScript, CSS and HTML files. Stop and think about this for a second. I was completely ecstatic when I found this by chance.
 
@@ -114,7 +114,7 @@ I mention a few shortcuts. They are useful. The DevTools have many that you can 
 2. Go to the settings from the main kebab > Settings > Shortcuts.
 3. Access the [full list of DevTools keyboard shorcuts and gestures](https://developers.google.com/web/tools/chrome-devtools/shortcuts).
 
-!["Shortcuts"](shortcuts.png)
+!["Shortcuts"](./shortcuts.png)
 
 ---
 
@@ -122,7 +122,7 @@ I mention a few shortcuts. They are useful. The DevTools have many that you can 
 
 [@adriancooney](https://github.com/adriancooney) created [console.image](https://github.com/adriancooney/console.image), "the one thing Chrome Dev Tools didn't need" - images in the console. It even supports gifs. ;-)
 
-!["Memes in the console"](meme.png).
+!["Memes in the console"](./meme.png)
 
 ```js
 console.meme(upper text, lower text, meme type|url, width, height)
