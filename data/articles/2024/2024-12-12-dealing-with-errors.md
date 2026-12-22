@@ -7,7 +7,7 @@ tags:
   - Problem Solving
   - Mindset
   - Communication
-creditSource: GPT-4o
+creditSource: ChatGPT
 creditLink: https://chatgpt.com/
 abstract: It is important to know how errors get prioritized and responded to, as well as what steps would be taken to address them effectively while minimizing disruptions.
 ---
