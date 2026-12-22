@@ -48,7 +48,6 @@ https://picsum.photos/1600/800/?image=532
 
 # data/articles/2016/2016-05-07-context-driven-queries.md
 /hero/people-at-a-cafeteria.jpg
-/svgs/context-where-you-are-from.svg
 
 # data/articles/2016/2016-05-09-days-that-rush-away.md
 /hero/busy-station.jpg
@@ -95,8 +94,8 @@ https://picsum.photos/1600/800/?image=633
 https://picsum.photos/1600/800/?image=628
 
 # data/articles/2016/2016-06-09-simulating-mobile-devices-in-chrome.md
-/hero/device-emulation-preview.jpg
-/blog/device-toggle.png
+/hero/emulation.jpg
+/articles/device-toggle.png
 /articles/viewport-controls.jpg
 /articles/emulated-devices.jpg
 /articles/show-media-queries.jpg
