@@ -28,6 +28,9 @@ export default async function ScribblesPage() {
       <Page>
         <Container>
           <PageHeading>Scribbles</PageHeading>
+          <p className="mx-auto mb-8 max-w-sm text-center text-gray-600 md:max-w-3xl dark:text-gray-300">
+            Short notes for something interesting that I often refer back to.
+          </p>
           <div className="mx-auto max-w-sm md:max-w-3xl">
             {data
               .sort((a, b) => b.number - a.number)
