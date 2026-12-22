@@ -2,6 +2,8 @@
 title: "Datomic Cheat Sheet Series - Queries (Part 5) - Transactions"
 cover: "clojure.png"
 date: 2018-10-18 04:54:00 +0200
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Datomic
   - Database

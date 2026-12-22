@@ -2,6 +2,8 @@
 title: Simulating Mobile Devices in Chrome
 date: 2016-06-09 00:17:28 +0200
 cover: emulation.png
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Chrome
   - Chrome DevTools

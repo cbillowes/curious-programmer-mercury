@@ -2,6 +2,8 @@
 title: How to use a Clojure map as a function
 date: 2026-12-22
 cover: clojure.png
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Clojure
 abstract: >

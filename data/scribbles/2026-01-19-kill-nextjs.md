@@ -2,6 +2,8 @@
 title: How to kill an orphaned Next.js dev server
 date: 2026-04-18
 cover: next.png
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Next.js
   - Terminal

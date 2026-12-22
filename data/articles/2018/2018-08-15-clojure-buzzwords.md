@@ -2,6 +2,8 @@
 title: "Clojure Buzzwords I am Learning"
 cover: "clojure.png"
 date: 2018-08-15 20:15:00 +0200
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Clojure
   - Continuous Learning

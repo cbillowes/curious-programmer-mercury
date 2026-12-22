@@ -3,8 +3,8 @@ title: How to run a single Clojure test from the terminal using Leiningen
 devTo: https://dev.to/cbillowes/how-to-run-a-single-clojure-test-from-the-terminal-using-leiningen-e1l
 date: 2022-08-08
 cover: clojure.png
-credit: Tom & Rich Hickey
-creditLink: https://en.wikipedia.org/wiki/Clojure
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Clojure
   - Testing

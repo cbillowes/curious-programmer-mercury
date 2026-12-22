@@ -2,9 +2,8 @@
 title: Creating a Clojure solution using IntelliJ
 date: 2019-04-17 03:28:00 +0200
 cover: clojure.png
-credit: Tom & Rich Hickey
-creditLink: https://en.wikipedia.org/wiki/Clojure
-creditSource: wikipedia
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Clojure
   - IntelliJ

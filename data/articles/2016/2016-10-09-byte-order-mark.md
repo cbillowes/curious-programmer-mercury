@@ -2,6 +2,8 @@
 title: Byte Order Mark
 cover: bom.png
 date: 2016-10-09 14:28:00 +0200
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Unicode
   - UTF-8

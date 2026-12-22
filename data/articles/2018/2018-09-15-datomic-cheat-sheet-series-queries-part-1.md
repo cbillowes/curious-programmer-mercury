@@ -2,6 +2,8 @@
 title: "Datomic Cheat Sheet Series - Queries (Part 1)"
 cover: "clojure.png"
 date: 2018-09-15 06:00:00 +0200
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Datomic
   - Database
