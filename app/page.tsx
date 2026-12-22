@@ -34,7 +34,7 @@ const topics = [
   },
   {
     heading: "Engineering toolkit",
-    tags: ["Visual Studio Code", "MacOS", "DevTools", "Storybook", "Git"],
+    tags: ["VS Code", "MacOS", "Chrome DevTools", "Storybook", "Git"],
     icon: <TbTools className="size-6 text-purple-700 dark:text-purple-300" />,
     iconClassName: "bg-purple-100 dark:bg-purple-900",
   },
