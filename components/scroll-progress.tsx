@@ -1,8 +1,12 @@
 "use client";
 
-import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-export function ScrollProgress({ children }: { children: ReactNode }) {
+/**
+ * How far down the page the reader is: a bar under the header, which can be clicked or
+ * dragged to scroll, and a percentage. For pages of content to read, not lists.
+ */
+export function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -105,7 +109,7 @@ export function ScrollProgress({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div>
+    <>
       <div
         ref={barRef}
         onClick={handleClick}
@@ -130,8 +134,6 @@ export function ScrollProgress({ children }: { children: ReactNode }) {
       <div className="fixed top-20 right-4 z-50 rounded-md border border-gray-200 bg-white p-0 px-2 py-1 text-xs font-bold text-gray-900 shadow-lg print:hidden">
         {Math.round(scrollProgress)}%
       </div>
-
-      {children}
-    </div>
+    </>
   );
 }

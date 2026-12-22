@@ -14,6 +14,7 @@ import { Link } from "@/components/link";
 import { Markdown } from "@/components/markdown";
 import { Metadata } from "@/components/metadata";
 import { Modal, ModalBody, ModalHeader } from "@/components/modal";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { ShareWidget } from "@/components/share";
 import { StickyHeader } from "@/components/sticky-header";
 import { Summary } from "@/components/summary";
@@ -234,6 +235,7 @@ export function ArticleContent({ article }: { article: Article }) {
   } = article;
   return (
     <article className="mx-auto w-full">
+      <ScrollProgress />
       <Navigation previous={previous} next={next} />
       <header className="mb-2 lg:mb-4">
         <Type type={type} to="/blog" number={number} featured={featured} />
@@ -263,6 +265,7 @@ export function ScribbleContent({ scribble }: { scribble: Scribble }) {
     scribble;
   return (
     <article className="mx-auto w-full">
+      <ScrollProgress />
       <Navigation previous={previous} next={next} />
       <header className="mb-2 lg:mb-4">
         <Type type={type} to="/scribbles" number={number} />
@@ -303,6 +306,7 @@ export function CourseContent({ course }: { course: Course }) {
   } = course;
   return (
     <article className="mx-auto w-full">
+      <ScrollProgress />
       <Navigation previous={previous} next={next} />
       <header className="mb-2 lg:mb-4">
         <Type type={type} to="/courses" number={number} />
@@ -370,6 +374,7 @@ export function CoursePageContent({ coursePage, course }: { coursePage: Course; 
   } = coursePage;
   return (
     <article className="mx-auto w-full">
+      <ScrollProgress />
       <Navigation previous={previous} next={next} />
       {number && title && type && (
         <PageStickyHeader

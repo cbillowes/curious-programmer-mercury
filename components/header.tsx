@@ -206,7 +206,7 @@ export function Header() {
         aria-label="Sidebar"
         inert={!isSidebarOpen}
         className={cn(
-          "fixed top-18 bottom-0 left-0 z-50 flex w-[max(18rem,var(--sidebar-gutter,0px))] max-w-full flex-col overflow-hidden border-r border-gray-200 bg-white/50 pt-10 font-normal backdrop-blur-2xl transition-transform duration-300 ease-out motion-reduce:transition-none dark:border-gray-700 dark:bg-gray-800/50 print:hidden",
+          "fixed top-16 bottom-0 left-0 z-50 flex w-[max(18rem,var(--sidebar-gutter,0px))] max-w-full flex-col overflow-hidden border-r border-gray-200 bg-white/50 pt-12 font-normal backdrop-blur-2xl transition-transform duration-300 ease-out motion-reduce:transition-none dark:border-gray-700 dark:bg-gray-800/50 print:hidden",
           isSidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >

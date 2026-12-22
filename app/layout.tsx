@@ -6,7 +6,6 @@ import { fontVariables } from "@/lib/fonts";
 import { THEME_MODE_SCRIPT } from "@/lib/theme-mode";
 import { CookieBanner } from "@/components/cookie-banner";
 import { ProgressBar } from "@/components/progress-bar";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { WebVitals } from "@/app/web-vitals";
 
 import "./globals.css";
@@ -28,7 +27,7 @@ export default async function RootLayout({
       <body className={`${fontVariables} antialiased`}>
         <Suspense fallback={null}>
           <ProgressBar>
-            <ScrollProgress>{children}</ScrollProgress>
+            {children}
             <CookieBanner value={cookieConsent?.value} />
           </ProgressBar>
         </Suspense>

@@ -210,6 +210,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── markdown.tsx                 # ReactMarkdown renderer with custom directive handling
 │   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent; exports PageTitle
 │   ├── code-block.tsx               # Syntax-highlighted code block
+│   ├── scroll-progress.tsx          # Reading progress bar + percentage; only on content pages (content.tsx, resume-entry.tsx)
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── preview.tsx                  # Article card/preview
 │   ├── article-list.tsx             # Numbered article list with All/Featured filter chips (blog page)

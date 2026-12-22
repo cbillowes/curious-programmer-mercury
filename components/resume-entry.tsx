@@ -8,6 +8,7 @@ import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Markdown } from "@/components/markdown";
 import { getCategoryStyle, getOs } from "@/components/resume-category";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { StickyHeader } from "@/components/sticky-header";
 
 function toHostname(url: string) {
@@ -125,6 +126,7 @@ export function ResumeEntryPage({ detail }: { detail: ResumeEntryDetail }) {
 
   return (
     <article className="mx-auto w-full">
+      <ScrollProgress />
       <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl print:hidden">
         <Link
           href="/resume"
