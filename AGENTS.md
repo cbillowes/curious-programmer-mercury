@@ -69,6 +69,8 @@ You should also ensure that the website is functional, responsive and accessible
 | `pnpm format:check`    | Check formatting without writing                        |
 | `pnpm search:index`    | Push content to Algolia (requires `.env.production`)    |
 | `pnpm images:optimize` | Batch optimize images in `public/` to 80% quality       |
+| `pnpm images:list`     | List images used by content in `data/images.txt`        |
+| `pnpm images:check`    | Refresh the list, report problems to `data/broken.txt`  |
 
 ---
 
@@ -238,6 +240,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── data/                            # Static content (processed by content-collections at build time)
 │   ├── sidebar.ts                   # sidebarItems array + getGroup() helper
 │   ├── tags.ts                      # Tag taxonomy: categories → subcategories → tags
+│   ├── images.txt                   # Generated list of images used by content, grouped by source file
+│   ├── broken.txt                   # Generated report of broken, suspicious and warned images
 │   ├── articles/YYYY/               # Articles organized by year (2015–2026)
 │   ├── scribbles/                   # Short-form posts (flat directory)
 │   ├── courses/                     # 4 courses with index.md + numbered pages
@@ -248,7 +252,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── search.mjs                   # Pushes content to Algolia index
 │   ├── optimize-images.mjs          # Batch image optimization via sharp
 │   ├── process-gifs.mjs             # GIF processing (nodemon trigger)
-│   └── share-images.mjs             # Converts hero/ images to share/ JPEGs for OG tags
+│   ├── share-images.mjs             # Converts hero/ images to share/ JPEGs for OG tags
 │
 └── public/                          # Static assets
     ├── hero/                        # Article/page hero images (.webp, .jpg, .png)
