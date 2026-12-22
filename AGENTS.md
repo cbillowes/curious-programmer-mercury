@@ -184,7 +184,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), animations (`animate-rise`, `reveal`…), article styles
 │   ├── sitemap.ts                   # Dynamic sitemap
 │   ├── blog/
-│   │   ├── page.tsx                 # Full article list, filterable to featured articles
+│   │   ├── page.tsx                 # Full article list: filter by text, year, tag or featured
 │   │   └── [slug]/page.tsx          # Single article OR year-filtered list
 │   ├── scribbles/
 │   │   ├── page.tsx                 # All scribbles list
@@ -212,8 +212,11 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── scroll-progress.tsx          # Reading progress bar + percentage; only on content pages (content.tsx, resume-entry.tsx)
 │   ├── hero.tsx                     # Hero image with credit attribution
-│   ├── preview.tsx                  # Article card/preview
-│   ├── article-list.tsx             # Numbered article list with All/Featured filter chips (blog page)
+│   ├── preview.tsx                  # Large article/course preview, alternating sides (courses, tag and year pages)
+│   ├── content-list.tsx             # Blog + scribbles list by year: text/tag/featured filters, cover beside the active row
+│   ├── year-chart.tsx               # Bar per year that filters the content list
+│   ├── surprise.tsx                 # "Surprise me": rolls through the listed posts and settles on one
+│   ├── tilt.tsx                     # Leans its content towards the mouse (preview covers)
 │   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget
@@ -237,6 +240,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │
 ├── lib/                             # Server-side data access and utilities
 │   ├── articles.ts                  # getArticles(), getArticlesByYear(), getArticlesByYearOrSlug()
+│   ├── content-list.ts              # toContentListItems(), getTopTags(): post data for components/content-list.tsx
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR

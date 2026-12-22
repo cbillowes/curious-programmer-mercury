@@ -7,16 +7,16 @@ import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
 import { Ribbon } from "@/components/ribbon";
 import { Thumbnail } from "@/components/thumbnail";
+import { Tilt } from "@/components/tilt";
 import { Type } from "@/components/type";
 
 export function Preview({ index, data }: { index: number; data: Article | Scribble | Course }) {
   const isEven = index % 2 === 0;
   const { title, slug, date, abstract, tags, number, timeToRead, cover, type } = data;
   return (
-    <section
-      key={index}
+    <li
       className={cn(
-        "relative mx-auto flex max-w-full flex-col-reverse justify-center p-5 md:mt-12 md:w-6/12 xl:mb-16 xl:w-screen",
+        "group relative mx-auto flex max-w-full reveal flex-col-reverse justify-center p-5 md:mt-12 md:w-6/12 xl:mb-16 xl:w-screen",
         isEven ? "xl:flex-row-reverse" : "xl:flex-row",
       )}
     >
@@ -105,12 +105,7 @@ export function Preview({ index, data }: { index: number; data: Article | Scribb
           </div>
         </div>
       </div>
-      <div
-        className={cn(
-          "relative w-full text-left xl:w-1/2",
-          isEven ? "xl:text-right" : "xl:text-left",
-        )}
-      >
+      <Tilt className={cn("w-full text-left xl:w-1/2", isEven ? "xl:text-right" : "xl:text-left")}>
         <Ribbon>#{number}</Ribbon>
         <div className={cn(isEven ? "xl:justify-end" : "xl:justify-start")}>
           <Thumbnail
@@ -119,14 +114,15 @@ export function Preview({ index, data }: { index: number; data: Article | Scribb
             sizes="(min-width: 1280px) 575px, 100vw"
             src={cover ?? "default-01.png"}
             alt={title ?? "Hero image"}
-            className="w-full rounded-lg"
+            className="w-full rounded-lg transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
+            containerClassName="overflow-hidden rounded-lg"
             credit={data.credit}
             creditLink={data.creditLink}
             creditSource={data.creditSource}
             featured={data.featured}
           />
         </div>
-      </div>
-    </section>
+      </Tilt>
+    </li>
   );
 }

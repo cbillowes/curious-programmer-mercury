@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 
 import { getArticles } from "@/lib/articles";
+import { toContentListItems } from "@/lib/content-list";
 import { getPageMetadata } from "@/lib/utils";
-import { ArticleList } from "@/components/article-list";
 import { Container } from "@/components/container";
+import { ContentList } from "@/components/content-list";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";
 
@@ -27,11 +28,7 @@ export default async function BlogPage() {
       <Container>
         <PageHeading>Blog</PageHeading>
         <div className="mx-auto max-w-sm md:max-w-3xl">
-          <ArticleList
-            items={data
-              .sort((a, b) => b.number - a.number)
-              .map(({ slug, title, number, featured }) => ({ slug, title, number, featured }))}
-          />
+          <ContentList items={toContentListItems(data)} noun="articles" />
         </div>
       </Container>
     </Page>
