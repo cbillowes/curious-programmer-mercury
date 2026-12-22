@@ -41,7 +41,7 @@ export default async function CoursePagePage({ params }: Props) {
   const course = getCourseBySlug(slug);
 
   return (
-    <Page width="narrow">
+    <Page>
       {data.cover && (
         <Hero
           image={data.cover}

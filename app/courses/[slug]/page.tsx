@@ -34,7 +34,7 @@ export default async function CoursePage({ params }: Props) {
   if (!data) notFound();
 
   return (
-    <Page width="narrow">
+    <Page>
       <Hero
         image={data.cover}
         title={data.title}

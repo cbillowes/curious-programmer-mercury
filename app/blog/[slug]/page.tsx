@@ -47,7 +47,7 @@ export default async function ArticlePage({ params }: Props) {
   if (!Array.isArray(data)) {
     if (data) {
       return (
-        <Page width="narrow">
+        <Page>
           <Hero
             image={data.cover}
             title={data.title}

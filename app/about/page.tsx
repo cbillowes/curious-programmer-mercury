@@ -74,7 +74,7 @@ export default function AboutPage() {
   const year = new Date().getFullYear();
 
   return (
-    <Page width="narrow">
+    <Page>
       <Hero image="/hero/hero.webp" title="Clarice Bouwer" />
       <Container>
         <article className="mx-auto w-full">
