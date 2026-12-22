@@ -172,6 +172,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── app/                             # Next.js App Router
 │   ├── layout.tsx                   # Root layout: theme-mode script, fonts, GA, cookie banner
 │   ├── error.tsx                    # Route error boundary: ErrorMessage inside the site header and footer
+│   ├── not-found.tsx                # 404: NotFoundMessage + compact list of featured reads
 │   ├── global-error.tsx             # Root layout error boundary: own document, styles, fonts and theme
 │   ├── page.tsx                     # Home page: short intro, lead + grid of featured articles, topics
 │   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), article styles
@@ -217,7 +218,9 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
 │   ├── table.tsx                    # Table in a rounded, sideways-scrolling frame (markdown + privacy page)
-│   ├── error.tsx                    # ErrorMessage: error page content with retry, home link and error reference
+│   ├── status.tsx                   # StatusMessage: shared 404/error layout at header width (pill, headline, actions, terminal)
+│   ├── error.tsx                    # ErrorMessage: StatusMessage with retry, home link, error reference and dev stack trace
+│   ├── not-found.tsx                # NotFoundMessage: StatusMessage showing the missing path, home and blog links
 │   ├── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
 │   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
