@@ -5,9 +5,8 @@ index: true
 date: 2022-10-10
 modified: 2022-10-17
 tags:
+  - Technical
   - Git
-  - Tutorial
-  - Beginner
 abstract: This course aims to teach you the basics of Git and introduce practical tips to get going.
 cover: git.png
 credit: Vasil Enchev

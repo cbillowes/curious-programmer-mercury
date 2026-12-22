@@ -68,7 +68,7 @@ const courses = defineCollection({
     modified: z.string().optional(),
     abstract: z.string().optional(),
     summary: z.string().optional(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string()).max(5).optional(),
     cover: z.string().optional(),
     content: z.string(),
     credit: z.string().optional(),

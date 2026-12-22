@@ -5,14 +5,11 @@ index: true
 date: 2022-10-20
 modified: 2022-11-01
 tags:
+  - Technical
   - Jamstack
-  - JavaScript
-  - React
   - Netlify
   - Astra DB
   - Tailwind CSS
-  - Tutorial
-  - Intermediate
 abstract: You will be exposed to various web technologies in this course.
   Dive right in to the code and develop a simple, overrated and primitive todo app
   to cover the concepts of each tech in the chosen stack.

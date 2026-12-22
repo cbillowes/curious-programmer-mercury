@@ -4,13 +4,11 @@ slug: nextjs-blog
 index: true
 date: 2025-11-30
 tags:
+  - Technical
   - Next.js
   - Content Collections
   - Stack Auth
   - Neon
-  - Netlify
-  - Flowbite
-  - Tutorial
 abstract: Create a blog in Next.js with Content Collections, Stack Auth, Neon, Netlify, Flowbite, and more.
 cover: next-course.webp
 credit: Clarice Bouwer
