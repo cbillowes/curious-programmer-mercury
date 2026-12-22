@@ -231,6 +231,7 @@ http://irisclasson.com/
 /blog/coping-with-fears-of-public-speaking/
 
 # data/articles/2016/2016-06-09-simulating-mobile-devices-in-chrome.md
+https://chatgpt.com/
 https://github.com/cbillowes/curious-programmer-titanium/blob/master/articles/2016/2016-06-09-simulating-mobile-devices-in-chrome/index.md
 https://developers.google.com/web/tools/chrome-devtools
 https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
@@ -399,6 +400,7 @@ http://stackoverflow.com/questions/3994909/stop-visual-studio-from-mixing-line-e
 https://mh-nexus.de/en/hxd/
 
 # data/articles/2016/2016-10-09-byte-order-mark.md
+https://chatgpt.com/
 /blog/unicode-displaying-incorrectly/
 http://www.joelonsoftware.com/articles/Unicode.html
 https://en.wikipedia.org/wiki/Code_point
@@ -638,6 +640,7 @@ https://www.cloudafrica.net/
 https://curiousprogrammer.net/about/
 
 # data/articles/2018/2018-07-06-my-first-week-at-cloudafrica.md
+https://chatgpt.com/
 https://www.cloudafrica.net/
 https://stackoverflow.com/questions/14928382/how-can-i-get-a-folder-from-remote-machine-to-local-machine
 https://www.jetbrains.com/idea/
@@ -714,6 +717,7 @@ https://t.co/TldVw1TCmf
 https://twitter.com/cbillowes/status/1018109554121412609?ref_src=twsrc%5Etfw
 
 # data/articles/2018/2018-08-15-clojure-buzzwords.md
+https://chatgpt.com/
 https://circleci.com/gh/technomancy/leiningen
 https://opensource.org/licenses/EPL-1.0
 https://leiningen.org/
@@ -804,6 +808,7 @@ https://codeclimate.com/
 https://www.codacy.com/
 
 # data/articles/2018/2018-09-06-datomic-cheat-sheet-series-getting-started.md
+https://chatgpt.com/
 https://docs.datomic.com/on-prem/getting-started/brief-overview.html
 https://docs.datomic.com/on-prem/index.html
 https://docs.datomic.com/on-prem/peer-getting-started.html
@@ -822,6 +827,7 @@ https://docs.datomic.com/on-prem/schema.html#bytes-limitations
 https://docs.datomic.com/on-prem/getting-started/transact-data.html
 
 # data/articles/2018/2018-09-15-datomic-cheat-sheet-series-queries-part-1.md
+https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
 https://docs.datomic.com/on-prem/query.html
 /blog/datomic-cheat-sheet-series-getting-started
@@ -833,6 +839,7 @@ https://docs.datomic.com/on-prem/query.html#relation-binding
 https://docs.datomic.com/on-prem/query.html#find-specifications
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-2.md
+https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
 https://docs.datomic.com/on-prem/query.html
 /blog/datomic-cheat-sheet-series-getting-started
@@ -857,6 +864,7 @@ https://docs.datomic.com/on-prem/query.html#aggregates-returning-a-single-value
 https://docs.datomic.com/on-prem/query.html#custom-aggregates
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-3.md
+https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
 https://docs.datomic.com/on-prem/query.html
 https://github.com/Datomic/mbrainz-sample/wiki/Queries
@@ -865,6 +873,7 @@ https://github.com/Datomic/mbrainz-sample/wiki/Queries
 /blog/datomic-cheat-sheet-series-queries-part-2
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-4.md
+https://chatgpt.com/
 https://github.com/Datomic/mbrainz-sample
 https://docs.datomic.com/on-prem/query.html
 /blog/datomic-cheat-sheet-series-getting-started
@@ -873,6 +882,7 @@ https://docs.datomic.com/on-prem/query.html
 /blog/datomic-cheat-sheet-series-queries-part-3-rules/
 
 # data/articles/2018/2018-10-18-datomic-cheat-sheet-series-queries-part-5.md
+https://chatgpt.com/
 https://docs.datomic.com/on-prem/transactions.html
 /blog/datomic-cheat-sheet-series-getting-started/
 /blog/datomic-cheat-sheet-series-queries-part-1/
@@ -1058,7 +1068,7 @@ https://www.kammerl.de/ascii/AsciiSignature.php
 http://patorjk.com/software/taag/
 
 # data/articles/2019/2019-04-17-create-clojure-api.md
-https://en.wikipedia.org/wiki/Clojure
+https://chatgpt.com/
 https://github.com/montoux/lein-less
 https://github.com/noprompt/garden
 https://github.com/Day8/re-frame-10x
@@ -1236,7 +1246,7 @@ https://stackoverflow.com/questions/424071/how-do-i-list-all-of-the-files-in-a-c
 https://stackoverflow.com/questions/13398819/look-up-commit-log-for-commit-id-in-git/13398872
 
 # data/articles/2021/2021-11-17-clojurescript-app-from-scratch.md
-https://en.wikipedia.org/wiki/Clojure
+https://chatgpt.com/
 https://github.com/cbillowes/cljs-app-from-scratch
 https://figwheel.org/docs/classpaths.html
 https://clojure.org/guides/getting_started
@@ -1965,7 +1975,7 @@ https://en.wikipedia.org/wiki/File:Webpack.svg
 https://dev.to/cbillowes/how-to-minify-css-files-via-copywebpackplugin-for-webpack5-4fc0
 
 # data/scribbles/2022-06-21-how-to-unmap-a-var-from-clojure-ns.md
-https://en.wikipedia.org/wiki/Clojure
+https://chatgpt.com/
 https://dev.to/cbillowes/how-to-unmap-a-var-from-a-clojure-namespace-n5c
 https://clojuredocs.org/clojure.core/defmulti
 
@@ -1973,12 +1983,12 @@ https://clojuredocs.org/clojure.core/defmulti
 https://dev.to/cbillowes/pro-tip-edit-your-web-page-content-from-the-browser-window-350i
 
 # data/scribbles/2022-08-08-run-single-clojure-test.md
-https://en.wikipedia.org/wiki/Clojure
+https://chatgpt.com/
 https://dev.to/cbillowes/how-to-run-a-single-clojure-test-from-the-terminal-using-leiningen-e1l
 https://stackoverflow.com/questions/41484746/clojure-test-and-leinigen-how-to-run-just-a-single-test-from-command-line
 
 # data/scribbles/2022-08-22-clojure.walk-postwalk.md
-https://en.wikipedia.org/wiki/Clojure
+https://chatgpt.com/
 https://dev.to/cbillowes/redact-values-in-a-map-using-clojurewalkpostwalk-1ne
 
 # data/scribbles/2022-09-06-loading-chunk-failed.md
@@ -2031,3 +2041,9 @@ https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 
 # data/scribbles/2025-12-22-git-config.md
 https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
+
+# data/scribbles/2026-01-19-kill-nextjs.md
+https://chatgpt.com/
+
+# data/scribbles/2026-12-22-clj-map-as-function.md
+https://chatgpt.com/
