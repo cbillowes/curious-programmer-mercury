@@ -234,7 +234,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── status.tsx                   # StatusMessage: shared 404/error layout at header width (pill, headline, actions, terminal)
 │   ├── error.tsx                    # ErrorMessage: StatusMessage with retry, home link, error reference and dev stack trace
 │   ├── not-found.tsx                # NotFoundMessage: StatusMessage showing the missing path, home and blog links
-│   ├── timeline.tsx                 # Resume timeline: category filter chips, print button, entry cards
+│   ├── timeline.tsx                 # Resume timeline: category + skill filters, print button, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
 │   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
 │

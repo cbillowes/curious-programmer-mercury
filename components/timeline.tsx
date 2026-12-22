@@ -1,13 +1,66 @@
 "use client";
 
-import { useState } from "react";
-import { FaArrowRight, FaPrint } from "react-icons/fa6";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { FaArrowRight, FaPrint, FaXmark } from "react-icons/fa6";
 
 import type { ResumeEntry, ResumeGroup } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { ALL, getCategoryStyle, getOs } from "@/components/resume-category";
+
+/** A skill is offered as a filter once this many entries use it. */
+const MIN_SKILL_ENTRIES = 3;
+
+/** The skills used by the most entries, most used first. */
+function getTopSkills(entries: ResumeEntry[]) {
+  const counts = new Map<string, number>();
+  for (const { tech } of entries) {
+    for (const skill of tech) counts.set(skill, (counts.get(skill) ?? 0) + 1);
+  }
+  return [...counts]
+    .filter(([, count]) => count >= MIN_SKILL_ENTRIES)
+    .sort(([, a], [, b]) => b - a)
+    .map(([skill]) => skill);
+}
+
+function scrollTo(element: HTMLElement | null) {
+  if (!element) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  element.focus({ preventScroll: true });
+  element.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+}
+
+function SkillButton({
+  skill,
+  active,
+  onClick,
+  className,
+}: {
+  skill: string;
+  active: boolean;
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium transition duration-200 active:scale-95 motion-reduce:transform-none",
+        "focus-visible:ring-4 focus-visible:ring-pink-500/30 focus-visible:outline-none",
+        active
+          ? "bg-pink-600 text-white"
+          : "bg-gray-100 text-gray-700 hover:bg-pink-100 hover:text-pink-800 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-pink-900 dark:hover:text-pink-100",
+        className,
+      )}
+    >
+      {skill}
+    </button>
+  );
+}
 
 function FilterButton({
   category,
@@ -27,9 +80,10 @@ function FilterButton({
     <button
       type="button"
       aria-pressed={active}
+      disabled={count === 0}
       onClick={onClick}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-2 pl-3 text-sm font-medium transition-colors",
+        "inline-flex cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-2 pl-3 text-sm font-medium transition-colors disabled:cursor-default disabled:opacity-50",
         "focus-visible:ring-4 focus-visible:outline-none",
         active
           ? style.active
@@ -52,25 +106,39 @@ function FilterButton({
   );
 }
 
-function Entry({ entry }: { entry: ResumeEntry }) {
+function Entry({
+  entry,
+  skill,
+  onSkill,
+}: {
+  entry: ResumeEntry;
+  /** The skill the resume is filtered by. */
+  skill: string | null;
+  onSkill: (skill: string) => void;
+}) {
   const { slug, category, title, subtitle, logo, dates, duration, details, os, tech, summary } =
     entry;
-  const { icon: Icon, dot, text, hoverText, border } = getCategoryStyle(category);
+  const { icon: Icon, dot, text, hoverText, border, hoverBorder } = getCategoryStyle(category);
   const Os = getOs(os);
   const isTestimonial = category === "Testimonial";
 
   return (
-    <li className="relative pb-8 pl-12 last:pb-0 print:pb-3 print:pl-0">
+    <li className="group/entry relative pb-8 pl-12 last:pb-0 print:pb-3 print:pl-0">
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-5 left-0 flex size-8 items-center justify-center rounded-full text-sm text-white ring-4 ring-gray-50 dark:ring-gray-900 print:hidden",
+          "absolute top-5 left-0 z-10 flex size-8 items-center justify-center rounded-full text-sm text-white ring-4 ring-gray-50 transition-transform duration-500 ease-spring group-hover/entry:scale-115 group-hover/entry:-rotate-12 motion-reduce:transform-none dark:ring-gray-900 print:hidden",
           dot,
         )}
       >
         <Icon />
       </span>
-      <article className="rounded-xl border border-gray-200 bg-white p-5 md:p-6 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0">
+      <article
+        className={cn(
+          "reveal rounded-xl border border-gray-200 bg-white p-5 transition duration-300 hover:shadow-xl md:p-6 dark:border-gray-800 dark:bg-gray-800 print:border-0 print:p-0",
+          hoverBorder,
+        )}
+      >
         <header className="flex items-start gap-4">
           {logo && (
             <ImageContainer
@@ -130,11 +198,13 @@ function Entry({ entry }: { entry: ResumeEntry }) {
         {tech.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech">
             {tech.map((t) => (
-              <li
-                key={t}
-                className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200 print:bg-transparent print:p-0"
-              >
-                {t}
+              <li key={t}>
+                <SkillButton
+                  skill={t}
+                  active={t === skill}
+                  onClick={() => onSkill(t)}
+                  className="print:bg-transparent print:p-0 print:text-black print:transition-none"
+                />
               </li>
             ))}
           </ul>
@@ -142,19 +212,30 @@ function Entry({ entry }: { entry: ResumeEntry }) {
         <Link
           href={slug}
           className={cn(
-            "mt-4 inline-flex items-center gap-2 text-sm font-medium hover:opacity-75 print:hidden",
+            "group/more mt-4 inline-flex items-center gap-2 text-sm font-medium hover:opacity-75 print:hidden",
             text,
           )}
         >
           Read more <span className="sr-only">about {title}</span>
-          <FaArrowRight aria-hidden="true" />
+          <FaArrowRight
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover/more:translate-x-1 motion-reduce:transform-none"
+          />
         </Link>
       </article>
     </li>
   );
 }
 
-function Group({ group }: { group: ResumeGroup }) {
+function Group({
+  group,
+  skill,
+  onSkill,
+}: {
+  group: ResumeGroup;
+  skill: string | null;
+  onSkill: (skill: string) => void;
+}) {
   const id = `resume-${group.key.toLowerCase()}`;
   return (
     <section aria-labelledby={id} className="mx-auto mt-12 max-w-3xl print:mt-4">
@@ -164,21 +245,53 @@ function Group({ group }: { group: ResumeGroup }) {
       >
         {group.title}
       </h2>
-      <ol className="relative before:absolute before:top-0 before:bottom-0 before:left-4 before:w-px before:bg-gray-200 dark:before:bg-gray-700 print:before:hidden">
+      <ol
+        className={cn(
+          "relative before:absolute before:inset-y-0 before:left-4 before:w-px before:bg-gray-300 dark:before:bg-gray-700 print:before:hidden",
+          // Drawn over the grey line as far as has been read.
+          "after:absolute after:inset-y-0 after:left-[calc(1rem-1px)] after:w-[3px] after:origin-top after:animate-draw-down after:rounded-full after:bg-linear-to-b after:from-violet-400 after:to-pink-600 print:after:hidden",
+        )}
+      >
         {group.entries.map((entry) => (
-          <Entry key={entry.slug} entry={entry} />
+          <Entry key={entry.slug} entry={entry} skill={skill} onSkill={onSkill} />
         ))}
       </ol>
     </section>
   );
 }
 
+/** The resume as a list of entries, narrowed down by category and skill. */
 export function Timeline({ groups }: { groups: ResumeGroup[] }) {
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const [selected, setSelected] = useState(groups[0]?.key ?? ALL);
-  const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
-  const visible = groups.filter(
-    (group) => group.entries.length > 0 && (selected === ALL || group.key === selected),
-  );
+  const [skill, setSkill] = useState<string | null>(null);
+
+  const all = groups.flatMap(({ entries }) => entries);
+  const matchesSkill = ({ tech }: ResumeEntry) => skill === null || tech.includes(skill);
+  const isShown = (entry: ResumeEntry) =>
+    matchesSkill(entry) && (selected === ALL || entry.category === selected);
+
+  const matches = all.filter(matchesSkill);
+  const shown = all.filter(isShown);
+  const visible = groups
+    .map((group) => ({ ...group, entries: group.entries.filter(isShown) }))
+    .filter(({ entries }) => entries.length > 0);
+
+  /** Filters by a skill across every category, or stops when it is already the filter. */
+  function toggleSkill(name: string) {
+    if (skill === name) {
+      setSkill(null);
+      return;
+    }
+    setSkill(name);
+    setSelected(ALL);
+  }
+
+  /** A skill pressed inside an entry leads back up to the start of its results. */
+  function handleEntrySkill(name: string) {
+    flushSync(() => toggleSkill(name));
+    scrollTo(statusRef.current);
+  }
 
   return (
     <div>
@@ -191,18 +304,18 @@ export function Timeline({ groups }: { groups: ResumeGroup[] }) {
           <FilterButton
             category={ALL}
             label="All"
-            count={total}
+            count={matches.length}
             active={selected === ALL}
             onClick={() => setSelected(ALL)}
           />
-          {groups.map((group) => (
+          {groups.map(({ key, title }) => (
             <FilterButton
-              key={group.key}
-              category={group.key}
-              label={group.title}
-              count={group.entries.length}
-              active={selected === group.key}
-              onClick={() => setSelected(group.key)}
+              key={key}
+              category={key}
+              label={title}
+              count={matches.filter(({ category }) => category === key).length}
+              active={selected === key}
+              onClick={() => setSelected(key)}
             />
           ))}
         </div>
@@ -216,10 +329,47 @@ export function Timeline({ groups }: { groups: ResumeGroup[] }) {
           <FaPrint aria-hidden="true" />
         </button>
       </div>
+
+      <div
+        role="group"
+        aria-label="Filter the resume by skill"
+        className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2 print:hidden"
+      >
+        {getTopSkills(all).map((name) => (
+          <SkillButton
+            key={name}
+            skill={name}
+            active={skill === name}
+            onClick={() => toggleSkill(name)}
+          />
+        ))}
+      </div>
+
+      <div className="mt-4 flex min-h-8 flex-wrap items-center justify-center gap-3 text-sm text-gray-600 dark:text-gray-400 print:hidden">
+        <p ref={statusRef} tabIndex={-1} aria-live="polite" className="scroll-mt-24 outline-none">
+          Showing {shown.length} of {all.length} entries
+          {skill && (
+            <>
+              {" "}
+              using <strong className="text-gray-900 dark:text-white">{skill}</strong>
+            </>
+          )}
+        </p>
+        {skill && (
+          <button
+            type="button"
+            onClick={() => setSkill(null)}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 font-medium text-accent hover:underline focus-visible:ring-4 focus-visible:ring-pink-500/30 focus-visible:outline-none dark:text-pink-400"
+          >
+            <FaXmark aria-hidden="true" /> Clear skill
+          </button>
+        )}
+      </div>
+
       {visible.map((group) => (
         // Printing everything prints only the career and qualifications.
         <div key={group.key} className={cn(selected === ALL && !group.printable && "print:hidden")}>
-          <Group group={group} />
+          <Group group={group} skill={skill} onSkill={handleEntrySkill} />
         </div>
       ))}
     </div>

@@ -9,6 +9,7 @@ import { PageTitle } from "@/components/content";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
+import { Tilt } from "@/components/tilt";
 import { Timeline } from "@/components/timeline";
 
 const contacts: { href: string; label: string; icon: IconType }[] = [
@@ -36,16 +37,18 @@ export default function ResumePage() {
       <Container>
         <article className="mx-auto w-full">
           <header className="mb-2 lg:mb-4">
-            <div className="mx-auto w-fit rounded-full bg-linear-to-br from-violet-400 to-pink-600 p-1 shadow-xl shadow-pink-600/25 print:hidden">
-              <ImageContainer
-                width={144}
-                height={144}
-                src="/headshot.webp"
-                alt="Head shot of Clarice Bouwer"
-                className="rounded-full border-4 border-background-light-mode brightness-105 contrast-110 saturate-125 dark:border-background-dark-mode"
-                priority={true}
-              />
-            </div>
+            <Tilt className="mx-auto w-fit animate-rise print:hidden">
+              <div className="rounded-full bg-linear-to-br from-violet-400 to-pink-600 p-1 shadow-xl shadow-pink-600/25">
+                <ImageContainer
+                  width={144}
+                  height={144}
+                  src="/headshot.webp"
+                  alt="Head shot of Clarice Bouwer"
+                  className="rounded-full border-4 border-background-light-mode brightness-105 contrast-110 saturate-125 dark:border-background-dark-mode"
+                  priority={true}
+                />
+              </div>
+            </Tilt>
             <p className="my-3 text-center whitespace-nowrap uppercase opacity-70 print:hidden">
               <RiFileUserLine className="inline-block p-2 text-4xl" aria-hidden="true" />
               Resume
