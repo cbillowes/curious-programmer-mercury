@@ -175,7 +175,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), article styles
 │   ├── sitemap.ts                   # Dynamic sitemap
 │   ├── blog/
-│   │   ├── page.tsx                 # Full article list
+│   │   ├── page.tsx                 # Full article list, filterable to featured articles
 │   │   └── [slug]/page.tsx          # Single article OR year-filtered list
 │   ├── scribbles/
 │   │   ├── page.tsx                 # All scribbles list
@@ -203,6 +203,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── preview.tsx                  # Article card/preview
+│   ├── article-list.tsx             # Numbered article list with All/Featured filter chips (blog page)
 │   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget

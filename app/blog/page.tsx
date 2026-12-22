@@ -2,9 +2,8 @@ import { notFound } from "next/navigation";
 
 import { getArticles } from "@/lib/articles";
 import { getPageMetadata } from "@/lib/utils";
-import { FeaturedBadge } from "@/components/articles";
+import { ArticleList } from "@/components/article-list";
 import { Container } from "@/components/container";
-import { Link } from "@/components/link";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";
 
@@ -28,21 +27,11 @@ export default async function BlogPage() {
       <Container>
         <PageHeading>Blog</PageHeading>
         <div className="mx-auto max-w-sm md:max-w-3xl">
-          {data
-            .sort((a, b) => b.number - a.number)
-            .map(({ slug, title, number, featured }) => (
-              <div
-                key={slug}
-                className="flex items-center justify-between border-b border-dashed px-4 hover:bg-pink-600 hover:text-white"
-              >
-                <Link href={slug} className="block w-full py-4">
-                  #{number}. {title}
-                </Link>
-                <div className="flex items-center gap-2">
-                  <FeaturedBadge featured={featured} />
-                </div>
-              </div>
-            ))}
+          <ArticleList
+            items={data
+              .sort((a, b) => b.number - a.number)
+              .map(({ slug, title, number, featured }) => ({ slug, title, number, featured }))}
+          />
         </div>
       </Container>
     </Page>
