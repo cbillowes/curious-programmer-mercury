@@ -1,5 +1,5 @@
 ---
-title: Using a Clojure map as a function
+title: How to use a Clojure map as a function
 date: 2026-12-22
 cover: clojure.png
 tags:
