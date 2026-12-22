@@ -86,6 +86,18 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeRaw]}
       components={{
+        // Diagrams and footnotes are not code: keep them out of the code block's <pre>.
+        pre: ({ node, children, ...props }) => {
+          const code = node?.children[0];
+          const className = code?.type === "element" ? code.properties.className : undefined;
+          if (
+            Array.isArray(className) &&
+            (className.includes("language-mermaid") || className.includes("language-footnote"))
+          ) {
+            return <>{children}</>;
+          }
+          return <pre {...props}>{children}</pre>;
+        },
         h2: ({ children }) => {
           const id = getHeadingId(children);
           return (

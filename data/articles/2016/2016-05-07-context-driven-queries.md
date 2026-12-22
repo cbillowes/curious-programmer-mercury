@@ -1,5 +1,6 @@
 ---
-title: Context-driven queries
+title: Context-Driven Communication
+slug: context-driven-queries
 date: 2016-05-07 15:28:21 +0200
 cover: people-at-a-cafeteria.jpg
 credit: picsum
@@ -61,9 +62,31 @@ where you are coming from which gives a better understanding to the nature of
 your query. What you provide depends on who you talk to and where
 that person is from:
 
-![Flow chart](/svgs/context-where-you-are-from.svg "Flow chart for deciding how to communicate where you are from")
+```mermaid
+flowchart TD
+    Start([start]) --> Company{same company?}
 
-_Source of image: Clarice Bouwer_
+    Company -->|Yes| Division{same division?}
+    Company -->|No| CompanyName[provide company name]
+
+    Division -->|Yes| Team{same team?}
+    Division -->|No| CompanyDivision[provide company division]
+
+    Team -->|Yes| Stop([stop])
+    Team -->|No| TeamContext[provide team context]
+
+    CompanyName --> CompanyDivision
+    CompanyDivision --> TeamContext
+    TeamContext --> Stop
+
+    classDef terminal fill:#c53569,stroke:#c53569,color:#ffffff,font-weight:600;
+
+    class Start,Stop terminal;
+```
+
+```footnote
+Flow chart for deciding how to communicate where you are from. Source: Curious Programmer.
+```
 
 **Note:** If you are a consultant from a different company, keep it simple by
 omitting your company's name unless it is related to your query.

@@ -7,6 +7,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { materialDark, materialLight } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import { Badge } from "@/components/badge";
+import { Footnote } from "@/components/footnote";
 import { Mermaid } from "@/components/mermaid";
 
 export function CodeBlock({
@@ -29,6 +30,10 @@ export function CodeBlock({
 
   if (language === "mermaid") {
     return <Mermaid content={children} />;
+  }
+
+  if (language === "footnote") {
+    return <Footnote>{children}</Footnote>;
   }
 
   return (

@@ -136,6 +136,8 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | `` `pronounce:word` ``                  | Renders inline code style           |
 | `` `img:...` ``                         | Renders ArticleImage component      |
 | Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title |
+| Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame  |
+| Fenced ` ```footnote `                  | Small centred caption under a block |
 
 Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 
@@ -155,7 +157,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 
 ## Project Layout
 
-```text
+````text
 /
 ├── AGENTS.md                        # Agent instructions (this file)
 ├── README.md                        # Auth provider links + dev command
@@ -210,7 +212,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget
-│   ├── mermaid.tsx                  # Mermaid diagram renderer
+│   ├── mermaid.tsx                  # Mermaid diagram renderer: site-palette theme, redrawn on light/dark change
+│   ├── footnote.tsx                 # Footnote: caption under a diagram, image or code block (```footnote)
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
 │   ├── button.tsx                   # Primary button
 │   ├── badge.tsx                    # Small label/tag badge
@@ -262,7 +265,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
     ├── share/                       # Auto-generated OG share images (.jpg) from hero/
     ├── articles/                    # Per-article images referenced in markdown
     └── logos/                       # Company/employer logos used in resume
-```
+````
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

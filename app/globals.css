@@ -389,14 +389,6 @@ body {
 
 /* Mermaid overrides */
 
-#article .mermaid {
-  @apply border-2 border-gray-700;
-}
-
-#article .mermaid {
-  @apply bg-green-200;
-}
-
-#article .mermaid div {
-  @apply bg-transparent!;
+#article .diagram svg {
+  @apply h-auto max-w-full;
 }
