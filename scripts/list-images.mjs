@@ -10,30 +10,18 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { createBuilder } from "@content-collections/core";
-import ReactMarkdown from "react-markdown";
-import rehypeRaw from "rehype-raw";
-import remarkGfm from "remark-gfm";
 
-const root = process.cwd();
+import {
+  buildContent,
+  collections,
+  getSource,
+  loadCollection,
+  renderContent,
+  resolveUrl,
+  root,
+} from "./content.mjs";
+
 const outputFile = path.join(root, "data", "checks", "images.txt");
-// Only used to resolve page-relative paths; same-origin URLs are written as paths.
-const origin = "https://curiousprogrammer.dev";
-
-const collections = [
-  { file: "allArticles.js", directory: "data/articles" },
-  { file: "allScribbles.js", directory: "data/scribbles" },
-  { file: "allCourses.js", directory: "data/courses" },
-];
-
-/** Resolves a URL as the browser would on the given page; same-origin URLs become paths. */
-function resolveUrl(src, pageSlug) {
-  const url = new URL(src, `${origin}${pageSlug}`);
-  return url.origin === origin ? `${url.pathname}${url.search}` : url.href;
-}
 
 /**
  * Renders the content with the same parser setup as components/markdown.tsx and
@@ -61,32 +49,18 @@ function getContentImages(content) {
       return null;
     },
   };
-  renderToStaticMarkup(
-    createElement(
-      ReactMarkdown,
-      { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw], components },
-      content,
-    ),
-  );
+  renderContent(content, components);
   return images;
 }
 
-async function loadCollection(file) {
-  const url = pathToFileURL(path.join(root, ".content-collections", "generated", file));
-  const { default: documents } = await import(url.href);
-  return documents;
-}
-
-console.log("Building content collections…");
-const builder = await createBuilder(path.join(root, "content-collections.ts"));
-await builder.build();
+await buildContent();
 
 const imagesBySource = new Map();
 for (const { file, directory } of collections) {
   const documents = await loadCollection(file);
   console.log(`Finding images in ${documents.length} files in ${directory}…`);
   for (const doc of documents) {
-    const source = `${directory}/${doc._meta.filePath}`;
+    const source = getSource(directory, doc);
     const urls = [doc.cover, ...getContentImages(doc.content)]
       .filter(Boolean)
       .map((src) => resolveUrl(src.trim(), doc.slug));

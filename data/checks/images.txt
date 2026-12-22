@@ -758,6 +758,9 @@ https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-1.2.1&ixid=ey
 # data/courses/nextjs-blog/index.md
 /hero/next-course.webp
 
+# data/resume/2004-cti.md
+https://fastly.4sqi.net/img/general/600x600/19998773_GyBuKJHNbTe6012z5_UYmHmnAJQ1maTQyPwEMh5f08A.jpg
+
 # data/scribbles/2022-01-13-react-hooks-inside-mdx-story.md
 /hero/storybook.png
 

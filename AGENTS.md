@@ -71,6 +71,8 @@ You should also ensure that the website is functional, responsive and accessible
 | `pnpm images:optimize` | Batch optimize images in `public/` to 80% quality                    |
 | `pnpm images:list`     | List images used by content in `data/checks/images.txt`              |
 | `pnpm images:check`    | Refresh the list, report problems to `data/checks/broken.images.txt` |
+| `pnpm links:list`      | List links used by content in `data/checks/links.txt`                |
+| `pnpm links:check`     | Refresh the list, report problems to `data/checks/broken.links.txt`  |
 
 ---
 
@@ -248,7 +250,9 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── tags.ts                      # Tag taxonomy: categories → subcategories → tags
 │   ├── checks/                      # Generated content check reports
 │   │   ├── images.txt               # List of images used by content, grouped by source file
-│   │   └── broken.images.txt        # Report of broken, suspicious and warned images
+│   │   ├── broken.images.txt        # Report of broken, suspicious and warned images
+│   │   ├── links.txt                # List of links used by content, grouped by source file
+│   │   └── broken.links.txt         # Report of broken, unverified and warned links
 │   ├── articles/YYYY/               # Articles organized by year (2015–2026)
 │   ├── scribbles/                   # Short-form posts (flat directory)
 │   ├── courses/                     # 4 courses with index.md + numbered pages
@@ -260,6 +264,11 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── optimize-images.mjs          # Batch image optimization via sharp
 │   ├── process-gifs.mjs             # GIF processing (nodemon trigger)
 │   ├── share-images.mjs             # Converts hero/ images to share/ JPEGs for OG tags
+│   ├── content.mjs                  # Shared by the check scripts: build, load and render content
+│   ├── list-images.mjs              # Lists images used by content (`pnpm images:list`)
+│   ├── check-images.mjs             # Checks the listed images load and are real images
+│   ├── list-links.mjs               # Lists links used by content (`pnpm links:list`)
+│   └── check-links.mjs              # Checks the listed links: site routes, anchors and remote URLs
 │
 └── public/                          # Static assets
     ├── hero/                        # Article/page hero images (.webp, .jpg, .png)
