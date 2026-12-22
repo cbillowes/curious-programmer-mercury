@@ -59,20 +59,20 @@ You should also ensure that the website is functional, responsive and accessible
 
 ## Scripts
 
-| Script                 | Purpose                                                              |
-| ---------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`             | Start dev server + nodemon image watcher (concurrently)              |
-| `pnpm build`           | Production build                                                     |
-| `pnpm start`           | Start production server                                              |
-| `pnpm lint`            | Run ESLint                                                           |
-| `pnpm format`          | Format all files with Prettier                                       |
-| `pnpm format:check`    | Check formatting without writing                                     |
-| `pnpm search:index`    | Push content to Algolia (requires `.env.production`)                 |
-| `pnpm images:optimize` | Batch optimize images in `public/` to 80% quality                    |
-| `pnpm images:list`     | List images used by content in `data/checks/images.txt`              |
-| `pnpm images:check`    | Refresh the list, report problems to `data/checks/broken.images.txt` |
-| `pnpm links:list`      | List links used by content in `data/checks/links.txt`                |
-| `pnpm links:check`     | Refresh the list, report problems to `data/checks/broken.links.txt`  |
+| Script                 | Purpose                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`             | Start dev server + nodemon image watcher (concurrently)                  |
+| `pnpm build`           | Production build                                                         |
+| `pnpm start`           | Start production server                                                  |
+| `pnpm lint`            | Run ESLint                                                               |
+| `pnpm format`          | Format all files with Prettier                                           |
+| `pnpm format:check`    | Check formatting without writing                                         |
+| `pnpm search:index`    | Push content to Algolia (requires `.env.production`)                     |
+| `pnpm images:optimize` | Compress every image in `public/` at 80% quality and remake share images |
+| `pnpm images:list`     | List images used by content in `data/checks/images.txt`                  |
+| `pnpm images:check`    | Refresh the list, report problems to `data/checks/broken.images.txt`     |
+| `pnpm links:list`      | List links used by content in `data/checks/links.txt`                    |
+| `pnpm links:check`     | Refresh the list, report problems to `data/checks/broken.links.txt`      |
 
 ---
 
@@ -153,7 +153,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 4. **`lib/` is for data access** — pure getter functions wrapping content-collections.
 5. **`components/` is flat** — all ~40 components live directly in the directory without subdirectories.
 6. **Hero images** in `public/hero/` have auto-generated share images in `public/share/` (same name, `.jpg`) used for OG meta tags.
-7. **Replacing an image** — drop the new file into `public/` with the same name (any format) while `pnpm dev` runs: the watcher overwrites its other formats, share image and GIF still from it, and clears the Next.js image cache. An image counts as new when git sees it as added or changed and the scripts haven't seen that content (recorded in `node_modules/.cache/images/seen.json`).
+7. **Replacing an image** — drop the new file into `public/` with the same name (any format) while `pnpm dev` runs: the watcher scales it down to 2560px wide and compresses it at 80% quality (PNGs to a 256-colour palette), overwrites its other formats, share image and GIF still from it, and clears the Next.js image cache. GIFs themselves are never re-encoded. The image scripts take turns through a lock. An image counts as new when git sees it as added or changed and the scripts haven't seen that content (recorded in `node_modules/.cache/images/seen.json`).
 8. **`/about` is its own page** (`app/about/page.tsx`); the home page links to it and focuses on featured articles.
 
 ---

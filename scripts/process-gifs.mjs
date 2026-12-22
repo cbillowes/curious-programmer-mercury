@@ -2,7 +2,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
-import { imageChanges } from "./image-changes.mjs";
+import { imageChanges, lockImages } from "./image-changes.mjs";
 
 /*
  * Makes a still of every GIF from its first frame (photo.gif → photo-still.png),
@@ -11,6 +11,7 @@ import { imageChanges } from "./image-changes.mjs";
  */
 
 const fromPath = process.argv[2];
+await lockImages();
 const changes = imageChanges("stills");
 
 function processGif(gifPath) {

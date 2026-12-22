@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import sharp from "sharp";
 
-import { clearNextImageCache, imageChanges, mostOriginal } from "./image-changes.mjs";
+import { clearNextImageCache, imageChanges, lockImages, mostOriginal } from "./image-changes.mjs";
 
 /*
  * Makes a 400×400 .jpg of every hero image for social sharing. When a new hero
@@ -13,6 +13,7 @@ const fromPath = process.argv[2];
 const toPath = process.argv[3];
 const SUPPORTED = new Set([".webp", ".gif", ".png", ".jpg", ".jpeg"]);
 
+await lockImages();
 const changes = imageChanges("share");
 let replaced = false;
 
@@ -28,7 +29,7 @@ async function processHero(name, files) {
   try {
     const buffer = await sharp(source)
       .resize(400, 400, { fit: "cover", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .jpeg({ quality: 80 })
+      .jpeg({ quality: 80, mozjpeg: true })
       .toBuffer();
     fs.writeFileSync(output, buffer);
     replaced ||= exists;

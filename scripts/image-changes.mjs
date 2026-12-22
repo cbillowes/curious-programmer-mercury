@@ -73,11 +73,7 @@ function load() {
  */
 export function imageChanges(name) {
   const changed = changedFiles();
-  const record = load();
-  const seen = (record[name] ??= {});
-  for (const key of Object.keys(seen)) {
-    if (!fs.existsSync(path.join(ROOT, key))) delete seen[key];
-  }
+  const seen = load()[name] ?? {};
 
   return {
     /** Whether the file is an image dropped in since this script last ran. */
@@ -89,13 +85,70 @@ export function imageChanges(name) {
 
     /** Records the files' current content, so they no longer count as new. */
     markSeen(files) {
+      const updates = {};
       for (const file of files) {
-        if (fs.existsSync(file)) seen[toKey(file)] = hash(file);
+        if (fs.existsSync(file)) updates[toKey(file)] = hash(file);
       }
+      Object.assign(seen, updates);
+
+      // Merged into the record as it is now, as the watcher may run alongside a
+      // manual run, and written whole so neither reads it half-written.
+      const record = load();
+      record[name] = { ...record[name], ...updates };
+      for (const key of Object.keys(record[name])) {
+        if (!fs.existsSync(path.join(ROOT, key))) delete record[name][key];
+      }
+      const temporary = `${RECORD}.${process.pid}`;
       fs.mkdirSync(path.dirname(RECORD), { recursive: true });
-      fs.writeFileSync(RECORD, JSON.stringify(record, null, 2));
+      fs.writeFileSync(temporary, JSON.stringify(record, null, 2));
+      fs.renameSync(temporary, RECORD);
     },
   };
+}
+
+const LOCK = path.join(path.dirname(RECORD), "lock");
+
+function isRunning(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return err.code === "EPERM";
+  }
+}
+
+/**
+ * Waits for any other image script to finish, then holds the images until this
+ * one exits. The watcher would otherwise take a half-made set of copies, from a
+ * manual run alongside it, for a new image.
+ */
+export async function lockImages() {
+  fs.mkdirSync(path.dirname(LOCK), { recursive: true });
+  let waiting = false;
+  for (;;) {
+    try {
+      fs.writeFileSync(LOCK, String(process.pid), { flag: "wx" });
+      process.on("exit", () => fs.rmSync(LOCK, { force: true }));
+      for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(1));
+      return;
+    } catch (err) {
+      if (err.code !== "EEXIST") throw err;
+    }
+    let holder;
+    try {
+      holder = Number(fs.readFileSync(LOCK, "utf8")) || null;
+    } catch {
+      continue; // Let go of just now.
+    }
+    // The holder was killed before it could let go. (No pid yet: it is still writing it.)
+    if (holder && !isRunning(holder)) {
+      fs.rmSync(LOCK, { force: true });
+      continue;
+    }
+    if (!waiting) console.log(`⏳ Waiting for another image script (pid ${holder}) to finish...`);
+    waiting = true;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
 }
 
 /** Removes Next.js's optimized copies, which would otherwise show a replaced image for hours. */
