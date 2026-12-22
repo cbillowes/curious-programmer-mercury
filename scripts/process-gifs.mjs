@@ -1,53 +1,48 @@
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
-const gifPath = process.argv[2];
+import { imageChanges } from "./image-changes.mjs";
+
+/*
+ * Makes a still of every GIF from its first frame (photo.gif → photo-still.png),
+ * for the GIF player to show before it plays. When a new GIF is dropped in, it
+ * replaces the still made from the old one. Needs the ffmpeg binary.
+ */
+
+const fromPath = process.argv[2];
+const changes = imageChanges("stills");
 
 function processGif(gifPath) {
-  if (!gifPath || !gifPath.endsWith(".gif")) {
-    process.exit(0);
+  const stillPath = `${gifPath.slice(0, -path.extname(gifPath).length)}-still.png`;
+  const exists = fs.existsSync(stillPath);
+  if (exists && !changes.isNew(gifPath)) return;
+
+  try {
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", gifPath, "-vframes", "1", stillPath]);
+    console.log(`✅ ${exists ? "Replaced" : "Created"}: ${stillPath}`);
+    changes.markSeen([gifPath]);
+  } catch (err) {
+    console.error(`❌ Failed to make a still of ${gifPath}: ${err.message}`);
   }
-
-  if (!fs.existsSync(gifPath.replace(".gif", "-still.png"))) {
-    console.error(`Ignore - already created: ${gifPath}`);
-    process.exit(1);
-  }
-
-  const dir = path.dirname(gifPath);
-  const basename = path.basename(gifPath, ".gif");
-  const stillPath = path.join(dir, `${basename}-still.png`);
-
-  if (fs.existsSync(stillPath)) {
-    console.log(`⏭️  Still exists: ${stillPath}`);
-    process.exit(0);
-  }
-
-  console.log(`🎬 Processing: ${gifPath}`);
-  execSync(`ffmpeg -i "${gifPath}" -vframes 1 "${stillPath}"`);
-  console.log(`✅ Created: ${stillPath}`);
 }
 
-function traverseDirectory(dir) {
-  const files = fs.readdirSync(dir);
-  files.forEach((file) => {
+function collectGifs(dir) {
+  const results = [];
+  for (const file of fs.readdirSync(dir)) {
     const fullPath = path.join(dir, file);
-    const stats = fs.statSync(fullPath);
-    if (stats.isDirectory()) {
-      traverseDirectory(fullPath);
-    } else if (fullPath.endsWith(".gif")) {
-      processGif(fullPath);
+    if (fs.statSync(fullPath).isDirectory()) {
+      results.push(...collectGifs(fullPath));
+    } else if (path.extname(file).toLowerCase() === ".gif") {
+      results.push(fullPath);
     }
-  });
+  }
+  return results;
 }
 
-console.log("Starting GIF processing script...");
+console.log("🧪 Making stills of GIFs...");
 
-const stats = fs.statSync(gifPath);
-if (stats.isDirectory()) {
-  traverseDirectory(gifPath);
-} else {
-  processGif(gifPath);
-}
+const gifs = fs.statSync(fromPath).isDirectory() ? collectGifs(fromPath) : [fromPath];
+gifs.forEach(processGif);
 
-console.log("GIF processing script completed.");
+console.log("✅ GIF stills script completed.");

@@ -3,5 +3,5 @@
   "watch": ["public/**/*"],
   "ignore": ["public/share/**"],
   "delay": 500,
-  "exec": "node scripts/process-gifs.mjs public/articles/ && node scripts/share-images.mjs public/hero public/share && node scripts/optimize-images.mjs public/ 80"
+  "exec": "node scripts/process-gifs.mjs public/articles/ && node scripts/optimize-images.mjs public/ 80 && node scripts/share-images.mjs public/hero public/share && node scripts/optimize-images.mjs public/share 80"
 }

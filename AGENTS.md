@@ -153,7 +153,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 4. **`lib/` is for data access** — pure getter functions wrapping content-collections.
 5. **`components/` is flat** — all ~40 components live directly in the directory without subdirectories.
 6. **Hero images** in `public/hero/` have auto-generated share images in `public/share/` (same name, `.jpg`) used for OG meta tags.
-7. **`/about` is its own page** (`app/about/page.tsx`); the home page links to it and focuses on featured articles.
+7. **Replacing an image** — drop the new file into `public/` with the same name (any format) while `pnpm dev` runs: the watcher overwrites its other formats, share image and GIF still from it, and clears the Next.js image cache. An image counts as new when git sees it as added or changed and the scripts haven't seen that content (recorded in `node_modules/.cache/images/seen.json`).
+8. **`/about` is its own page** (`app/about/page.tsx`); the home page links to it and focuses on featured articles.
 
 ---
 
@@ -170,7 +171,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── content-collections.ts           # Defines all 4 content collections (articles, scribbles, courses, resume)
 ├── tsconfig.json                    # TS config; path aliases: @/* → root, content-collections → .content-collections/generated
 ├── netlify.toml                     # Netlify Dev: port 3000 → 8888 proxy
-├── nodemon.json                     # Watches public/**/* and runs GIF/share-image scripts on change
+├── nodemon.json                     # Watches public/**/*: makes GIF stills, .webp/.jpg copies and share images
 ├── .env.example                     # Documents required env vars
 │
 ├── app/                             # Next.js App Router
@@ -261,9 +262,10 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │
 ├── scripts/                         # Node.js utility scripts (ES modules)
 │   ├── search.mjs                   # Pushes content to Algolia index
-│   ├── optimize-images.mjs          # Batch image optimization via sharp
-│   ├── process-gifs.mjs             # GIF processing (nodemon trigger)
-│   ├── share-images.mjs             # Converts hero/ images to share/ JPEGs for OG tags
+│   ├── image-changes.mjs            # Shared by the image scripts: spots dropped-in images, clears Next image cache
+│   ├── optimize-images.mjs          # Makes .webp/.jpg copies via sharp; a new image replaces its copies
+│   ├── process-gifs.mjs             # Makes a -still.png of each GIF via ffmpeg (nodemon trigger)
+│   ├── share-images.mjs             # Makes share/ JPEGs from hero/ images for OG tags; replaced with the hero
 │   ├── content.mjs                  # Shared by the check scripts: build, load and render content
 │   ├── list-images.mjs              # Lists images used by content (`pnpm images:list`)
 │   ├── check-images.mjs             # Checks the listed images load and are real images
