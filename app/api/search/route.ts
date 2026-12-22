@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getArticles } from "@/lib/articles";
-import { getCoursePages, getCourses } from "@/lib/courses";
+import { getCourses } from "@/lib/courses";
 import { getScribbles } from "@/lib/scribbles";
 
 const stopWords = new Set([

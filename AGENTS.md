@@ -43,7 +43,7 @@ You should also ensure that the website is functional, responsive and accessible
 | Markdown Rendering  | `react-markdown`            | —       | With `remark-gfm` + `rehype-raw`; custom overrides in `components/markdown.tsx`                     |
 | Syntax Highlighting | `react-syntax-highlighter`  | —       | Used in `components/code-block.tsx`                                                                 |
 | Diagrams            | Mermaid                     | 11.17.2 | Via `components/mermaid.tsx`                                                                        |
-| Search              | Algolia                     | —       | `algoliasearch` 5.55.2 + `react-instantsearch` 7.39.0; indexed via `scripts/search.js`              |
+| Search              | Algolia                     | —       | `algoliasearch` 5.55.2 + `react-instantsearch` 7.39.0; indexed via `scripts/search.mjs`             |
 | Analytics           | Google Analytics            | —       | Via `@next/third-parties` 16.5.1                                                                    |
 | Comments            | Utterances                  | —       | Dynamically injected in `components/comments.tsx`; repo `cbillowes/curious-programmer-mercury`      |
 | SEO                 | Next.js metadata API        | —       | Native `metadata`/`generateMetadata` + `app/sitemap.ts`                                             |
@@ -244,11 +244,11 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── resume/                      # ~35 resume entry files
 │   └── drafts/                      # Unpublished drafts (not wired into any collection)
 │
-├── scripts/                         # Node.js utility scripts
-│   ├── search.js                    # Pushes content to Algolia index
-│   ├── optimize-images.js           # Batch image optimization via sharp
-│   ├── process-gifs.js              # GIF processing (nodemon trigger)
-│   └── share-images.js              # Converts hero/ images to share/ JPEGs for OG tags
+├── scripts/                         # Node.js utility scripts (ES modules)
+│   ├── search.mjs                   # Pushes content to Algolia index
+│   ├── optimize-images.mjs          # Batch image optimization via sharp
+│   ├── process-gifs.mjs             # GIF processing (nodemon trigger)
+│   └── share-images.mjs             # Converts hero/ images to share/ JPEGs for OG tags
 │
 └── public/                          # Static assets
     ├── hero/                        # Article/page hero images (.webp, .jpg, .png)

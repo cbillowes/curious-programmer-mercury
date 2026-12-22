@@ -1,13 +1,11 @@
-const search = require("algoliasearch");
+import { algoliasearch } from "algoliasearch";
+import dotenv from "dotenv";
 
-require("dotenv").config({
+dotenv.config({
   path: ".env.production",
 });
 
-const client = search.algoliasearch(
-  process.env.NEXT_PUBLIC_ALGOLIA_APP_ID,
-  process.env.ALGOLIA_API_KEY,
-);
+const client = algoliasearch(process.env.NEXT_PUBLIC_ALGOLIA_APP_ID, process.env.ALGOLIA_API_KEY);
 
 fetch(`${process.env.NEXT_PUBLIC_WEBSITE_URL}/api/search`)
   .then((res) => res.json())

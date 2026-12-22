@@ -1,6 +1,6 @@
-const sharp = require("sharp");
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
+import sharp from "sharp";
 
 const fromPath = process.argv[2];
 const toPath = process.argv[3];

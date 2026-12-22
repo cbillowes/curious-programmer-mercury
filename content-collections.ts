@@ -193,7 +193,7 @@ const resume = defineCollection({
     }),
     content: z.string(),
   }),
-  transform: async (doc, meta) => {
+  transform: async (doc) => {
     return {
       ...doc,
       slug: `/resume/${doc.slug}`,

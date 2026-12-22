@@ -1,6 +1,6 @@
-const { execSync } = require("child_process");
-const path = require("path");
-const fs = require("fs");
+import { execSync } from "child_process";
+import fs from "fs";
+import path from "path";
 
 const gifPath = process.argv[2];
 

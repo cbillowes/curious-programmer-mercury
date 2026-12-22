@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "search:index": "node ./scripts/search.js",
+    "search:index": "node ./scripts/search.mjs",
     "images:optimize": "node ./scripts/optimize-images.mjs public/ 80",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
