@@ -678,6 +678,7 @@ https://askubuntu.com/questions/177348/how-do-i-disable-the-screensaver-lock
 https://addons.mozilla.org/en-US/firefox/addon/tab-rotator/?src=recommended
 
 # data/articles/2018/2018-07-22-chrome-devtools.md
+https://chatgpt.com/
 https://twitter.com/ChromeDevTools?ref_src=twsrc%5Etfw
 https://twitter.com/OfferZen?ref_src=twsrc%5Etfw
 https://t.co/idrQKMZVew
@@ -698,6 +699,7 @@ https://www.gatsbyjs.org/
 https://jekyllrb.com/
 
 # data/articles/2018/2018-07-27-ubuntu-linux.md
+https://chatgpt.com/
 https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/
 https://www.geeksforgeeks.org/piping-in-unix-or-linux/
 https://security.stackexchange.com/questions/20706/what-is-the-difference-between-authorized-keys-and-known-hosts-file-for-ssh
@@ -718,69 +720,36 @@ https://twitter.com/cbillowes/status/1018109554121412609?ref_src=twsrc%5Etfw
 
 # data/articles/2018/2018-08-15-clojure-buzzwords.md
 https://chatgpt.com/
-https://circleci.com/gh/technomancy/leiningen
-https://opensource.org/licenses/EPL-1.0
 https://leiningen.org/
 https://github.com/technomancy/leiningen/blob/stable/doc/TUTORIAL.md
 https://m.oursky.com/why-i-chose-clojure-over-javascript-24f045daab7e
 https://clojurescript.org/
 https://developers.google.com/closure/
 https://docs.datomic.com/cloud/index.html
-https://clojars.org/reagent
-https://circleci.com/gh/reagent-project/reagent
-https://opensource.org/licenses/MIT
 https://github.com/reagent-project/reagent
-https://clojars.org/re-frame
-https://circleci.com/gh/Day8/re-frame/tree/master
 https://github.com/Day8/re-frame
-https://clojars.org/lein-figwheel
-https://circleci.com/gh/bhauman/lein-figwheel
 https://github.com/bhauman/lein-figwheel
-http://clojars.org/garden
 https://github.com/noprompt/garden
-https://clojars.org/compojure
-https://travis-ci.org/weavejester/compojure
 https://github.com/weavejester/compojure
 https://github.com/ring-clojure/ring
-https://clojars.org/secretary
 https://github.com/gf3/secretary
-https://clojars.org/kibu/pushy/
-https://travis-ci.org/kibu-australia/pushy
 https://github.com/kibu-australia/pushy
 https://github.com/juxt/bidi
 https://github.com/DomKM/silk
 https://github.com/darkleaf/router
 https://github.com/aroemers/sibiro
-https://clojars.org/bouncer/
-https://travis-ci.org/leonardoborges/bouncer
 https://github.com/leonardoborges/bouncer
-https://clojars.org/inflections/
-https://travis-ci.org/r0man/inflections-clj
 https://github.com/r0man/inflections-clj
-https://clojars.org/clojure-humanize/
-https://travis-ci.org/trhura/clojure-humanize
 https://github.com/trhura/clojure-humanize
-https://clojars.org/com.cemerick/url/
-http://travis-ci.org/#!/cemerick/url/builds
 https://github.com/cemerick/url
-https://clojars.org/com.taoensso/sente/
 https://github.com/ptaoussanis/sente
-https://clojars.org/slingshot
-https://travis-ci.org/scgilardi/slingshot
 https://github.com/scgilardi/slingshot
-https://clojars.org/com.taoensso/timbre/
 https://github.com/ptaoussanis/timbre
-https://clojars.org/thheller/shadow-cljs
 https://github.com/thheller/shadow-cljs
 https://shadow-cljs.github.io/docs/UsersGuide.html
-https://clojars.org/devcards
 https://github.com/bhauman/devcards
-https://clojars.org/ring
-https://travis-ci.org/ring-clojure/ring
-https://clojars.org/re-frisk
 https://github.com/flexsurfer/re-frisk
 http://reagent-project.github.io/docs/master/reagent.ratom.html
-https://www.gnu.org/licenses/gpl-3.0
 https://docs.cider.mx/cider/index.html
 https://www.braveclojure.com/foreword/
 https://twitter.com/nonrecursive
@@ -1167,6 +1136,7 @@ https://github.com/conventional-changelog/standard-version
 https://www.algolia.com/
 
 # data/articles/2021/2021-08-27-chrome-devtools-rendering-options.md
+https://chatgpt.com/
 /blog/simulating-mobile-devices-in-chrome/
 https://css-tricks.com/a-complete-guide-to-css-media-queries/
 https://css-tricks.com/introduction-reduced-motion-media-query/
