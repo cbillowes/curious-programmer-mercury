@@ -270,7 +270,14 @@ body {
 }
 
 #article blockquote {
-  @apply mb-8 border-l-8 border-pink-600 pl-4;
+  @apply relative mb-8 border-l-8 border-pink-600 pl-14;
+}
+
+/* Decorative opening quote mark, hanging in the gutter beside the text. */
+#article blockquote::before {
+  content: "\201C";
+  content: "\201C" / "";
+  @apply pointer-events-none absolute top-0 left-3 font-serif text-7xl leading-none text-pink-600 select-none dark:text-pink-500;
 }
 
 #article hr {
