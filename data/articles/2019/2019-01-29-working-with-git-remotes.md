@@ -50,7 +50,7 @@ Verbose output. Fetch and push URLs for each remote.
 git remote -v
 ```
 
-![Git remotes](remotes.png)
+![Git remotes](./remotes.png)
 
 URLs for the remote. `--all` and `--push` switches available.
 
@@ -62,7 +62,7 @@ example:
 `git remote get-url --all origin`
 `git remote get-url --push origin`
 
-![Git get-url](get-url.png)
+![Git get-url](./get-url.png)
 
 Get information about remote.
 

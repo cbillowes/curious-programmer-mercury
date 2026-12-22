@@ -23,7 +23,7 @@ What Alex is trying to do is find the total sum of elements within a specific ra
 
 This is a popular programming puzzle used to test the array handling skills of software developers among other practical use cases I share below.
 
-![Prefix Sum Array Input and Output Example](example.webp)
+![Prefix Sum Array Input and Output Example](./example.webp)
 
 ## Brute Loops of Despair
 

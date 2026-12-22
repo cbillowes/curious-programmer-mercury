@@ -38,4 +38,4 @@ There are two ways I know of:
 1. Locate your domain (in my case it's Storybook on localhost:6007)
 1. Right-click on the domain name and click on Search in all files
 
-![Google Chrome DevTools](https://res.cloudinary.com/practicaldev/image/fetch/s--XDcon--I--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_880/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/qx0b9qkbyxyoe1gs7rsr.png "Google Chrome DevTools")
+![Google Chrome DevTools](./search-sources.png "Google Chrome DevTools")

@@ -99,7 +99,11 @@ rm -rf awesome-terminal-fonts
 
 ## Customize `oh-my-zsh`
 
-![My configuration](powerlevel9k.png)
+![My configuration](./powerlevel9k.png)
+
+```footnote
+My configuration for the `powerlevel9k` theme in `oh-my-zsh`.
+```
 
 ```bash
 ZSH_THEME="powerlevel9k/powerlevel9k"
@@ -134,7 +138,11 @@ POWERLEVEL9K_CONTEXT_DEFAULT_BACKGROUND='clear'
 
 This [plugin](https://github.com/zsh-users/zsh-syntax-highlighting) highlights commands while typing into an interactive terminal.
 
-![My plugin configuration](zsh-syntax-highlighting-plugin.png)
+![My plugin configuration](./zsh-syntax-highlighting-plugin.png)
+
+```footnote
+My configuration for the `zsh-syntax-highlighting` plugin in `oh-my-zsh`.
+```
 
 ```bash
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git

@@ -36,7 +36,7 @@ And he’s right—because if you don’t measure the impact of changes in your 
 
 LSS is a data-driven methodology for solving chronic, complex problems. By focusing on reducing waste and variation, it helps teams deliver tangible value to customers and businesses. I’m proud to be White Belt certified and eager to keep learning. A big thanks goes to [Dr Marcelo Machado Fernandes](https://www.linkedin.com/in/marcelo-machado-fernandes-2a053322) and his excellent work at MF Treinamentos.
 
-![Certificate for White Belt: scoring 96.7%](certificate.png)
+![Certificate for White Belt: scoring 96.7%](./certificate.png)
 
 > “Pull a thread here and you’ll find it’s attached to the rest of the world.” - Nadeem Aslam
 

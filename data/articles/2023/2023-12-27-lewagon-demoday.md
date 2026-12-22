@@ -23,7 +23,7 @@ Our presentation elucidates the consequential estimated revenue loss suffered by
 
 ## Functionality of the application
 
-![Functionality of the application](task.png)
+![Functionality of the application](./task.png)
 
 Feel free to accompany the process by examining the [source code][Source Code] in :snake: Python.
 To initiate the verification process, one would follow these steps in an online application form:
@@ -34,7 +34,7 @@ To initiate the verification process, one would follow these steps in an online 
 
 ### Face detection and verification
 
-![Face detection and verification](action.png)
+![Face detection and verification](./action.png)
 
 We integrated three AI models for facial detection and verification from the DeepFace package:
 
@@ -46,7 +46,7 @@ The accuracy data is derived from the [Labeled Faces in the Wild][LWF_1] (LFW) d
 
 In the accompanying image, facial detection successfully identified my face in both the selfie and the passport, serving as my legal document.
 
-![Selfie](streamlit-selfie.png)
+![Selfie](./streamlit-selfie.png)
 
 During our exploration, we encountered challenges in facial verification, discovering that not all models consistently provided accurate results.
 To address this, we opted for a composite approach, leveraging a combination of models.
@@ -77,7 +77,7 @@ In simpler terms, it helps us understand how close or far apart the features are
 
 ### Optical Character Recognition (OCR)
 
-![Optical Character Recognition (OCR)](ocr.png)
+![Optical Character Recognition (OCR)](./ocr.png)
 
 As an additional layer of security, we contemplated utilizing Optical Character Recognition (OCR) to extract text from the legal document and cross-reference it with the information entered by the user into the system.
 Although we intended to use a more robust smart OCR solution, time constraints led us to adopt a straightforward approach using regular expressions.
@@ -86,7 +86,7 @@ We employed pytesseract to extract raw text from the legal document and the regu
 The system then marked these fields as either found (✅) or not found (❌) based on the comparison results.
 It did not constitute to a pass or fail of the verification process as initially planned.
 
-![Raw text](streamlit-ocr.png)
+![Raw text](./streamlit-ocr.png)
 
 #### Tesseract
 

@@ -276,7 +276,7 @@ https://picsum.photos/1600/800/?image=1082
 
 # data/articles/2018/2018-08-28-behind-the-scenes-my-blog.md
 /hero/default-01.jpg
-https://flaviocopes.com/netlify/banner.png
+/articles/netlify.png
 
 # data/articles/2018/2018-09-06-datomic-cheat-sheet-series-getting-started.md
 /hero/clojure.png
@@ -311,8 +311,8 @@ https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.pn
 
 # data/articles/2018/2018-10-20-setting-up-my-environment-in-fedora-shell.md
 /hero/default-01.jpg
-/blog/powerlevel9k.png
-/blog/zsh-syntax-highlighting-plugin.png
+/articles/powerlevel9k.png
+/articles/zsh-syntax-highlighting-plugin.png
 
 # data/articles/2018/2018-10-20-setting-up-my-environment-in-fedora.md
 /hero/default-01.jpg
@@ -345,8 +345,8 @@ https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.pn
 
 # data/articles/2019/2019-01-29-working-with-git-remotes.md
 /hero/git.png
-/blog/remotes.png
-/blog/get-url.png
+/articles/remotes.png
+/articles/get-url.png
 
 # data/articles/2019/2019-02-02-set-java-home.md
 /hero/default-01.jpg
@@ -449,11 +449,11 @@ https://picsum.photos/1600/800/?image=103
 
 # data/articles/2023/2023-12-27-lewagon-demoday.md
 /hero/lewagon-demo-day.webp
-/blog/task.png
-/blog/action.png
-/blog/streamlit-selfie.png
-/blog/ocr.png
-/blog/streamlit-ocr.png
+/articles/task.png
+/articles/action.png
+/articles/streamlit-selfie.png
+/articles/ocr.png
+/articles/streamlit-ocr.png
 /articles/verification.png
 
 # data/articles/2024/2024-08-05-sorted-square-array.md
@@ -485,7 +485,7 @@ https://picsum.photos/1600/800/?image=103
 
 # data/articles/2024/2024-11-10-prefix-sum-array.md
 /hero/octane-render-volumetric-highly-detailed.jpeg
-/blog/example.webp
+/articles/example.webp
 
 # data/articles/2024/2024-11-22-software-engineering-mistakes.md
 /hero/messy.webp
@@ -517,7 +517,7 @@ https://picsum.photos/1600/800/?image=103
 
 # data/articles/2025/2025-01-09-metrics-overview.md
 /hero/streamline-pipeline.webp
-/blog/certificate.png
+/articles/certificate.png
 
 # data/articles/2025/2025-01-10-metrics-training.md
 /hero/training.webp
@@ -577,7 +577,7 @@ https://picsum.photos/1600/800/?image=103
 
 # data/courses/full-stack/06-prettify.md
 /hero/firebase-react-gcp.png
-/articles/assets/rating.png
+/articles/rating.png
 
 # data/courses/full-stack/07-vars.md
 /hero/firebase-react-gcp.png
@@ -602,9 +602,9 @@ https://picsum.photos/1600/800/?image=103
 
 # data/courses/git/04-gui.md
 /hero/git.png
-https://code.visualstudio.com/assets/home/home-screenshot-mac.png
-https://wac-cdn.atlassian.com/dam/jcr:580c367b-c240-453d-aa18-c7ced44324f9/hero-mac-screenshot.png?cdnVersion=575
-https://www.gitkraken.com/wp-content/uploads/2022/08/1-visual-commit-graph-1600x900-1-1024x576.png.webp
+/articles/vscode.png
+/articles/sourcetree.png
+/articles/gitkraken.webp
 
 # data/courses/git/05-installation.md
 /hero/git.png
@@ -738,7 +738,7 @@ https://fastly.4sqi.net/img/general/600x600/19998773_GyBuKJHNbTe6012z5_UYmHmnAJQ
 
 # data/scribbles/2022-01-18-search-through-all-files-chrome.md
 /hero/default-01.jpg
-https://res.cloudinary.com/practicaldev/image/fetch/s--XDcon--I--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_880/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/qx0b9qkbyxyoe1gs7rsr.png
+/articles/search-sources.png
 
 # data/scribbles/2022-01-19-find-text-anywhere-in-git.md
 /hero/git.png

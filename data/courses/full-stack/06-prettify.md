@@ -382,7 +382,7 @@ const Rating = ({ title, value, max, onRated }) => {
 export default Rating;
 ```
 
-![Rating component](./assets/rating.png "Screenshot of the component")
+![Rating component](./rating.png "Screenshot of the component")
 
 Lastly, the comments listing component can be spruced up a little.
 
