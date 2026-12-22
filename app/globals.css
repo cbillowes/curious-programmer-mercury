@@ -280,8 +280,47 @@ body {
   @apply pointer-events-none absolute top-0 left-3 font-serif text-7xl leading-none text-pink-600 select-none dark:text-pink-500;
 }
 
+/*
+ * Section break: a hairline that fades in from both edges, parted in the
+ * middle by three dots in the link accent colour.
+ */
 #article hr {
-  @apply mb-8 border-t-2 border-dashed border-gray-300;
+  --hr-line: var(--color-gray-300);
+  --hr-dot: var(--color-pink-500);
+  --hr-dot-soft: var(--color-pink-300);
+  @apply relative mx-auto my-12 h-px w-full max-w-md overflow-visible border-0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--hr-line) 30%,
+    transparent 42%,
+    transparent 58%,
+    var(--hr-line) 70%,
+    transparent
+  );
+}
+
+#article hr:where(.dark, .dark *) {
+  --hr-line: var(--color-gray-600);
+  --hr-dot: var(--color-yellow-300);
+  --hr-dot-soft: var(--color-yellow-500);
+}
+
+#article hr::after {
+  content: "";
+  @apply absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full;
+  background: var(--hr-dot);
+  box-shadow:
+    -14px 0 0 -1px var(--hr-dot-soft),
+    14px 0 0 -1px var(--hr-dot-soft);
+}
+
+@media print {
+  #article hr {
+    --hr-line: var(--color-gray-300);
+    --hr-dot: var(--color-gray-500);
+    --hr-dot-soft: var(--color-gray-400);
+  }
 }
 
 #article img {
