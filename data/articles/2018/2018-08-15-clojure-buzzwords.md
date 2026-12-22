@@ -21,7 +21,7 @@ I've migrated to Ubuntu after twenty years of using Windows so it is safe to say
 
 ## Leiningen (Build automation)
 
-[![CircleCI](https://circleci.com/gh/technomancy/leiningen.svg?style=svg)](https://circleci.com/gh/technomancy/leiningen) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Leiningen](https://leiningen.org/), pronounced (LINE-ing-en ['laɪnɪŋən], is a tool created by Phil Hagelberg. He wanted to simplify the complexities involved in creating a project with Apache Maven.
+[Leiningen](https://leiningen.org/), pronounced (LINE-ing-en ['laɪnɪŋən]), is a tool created by Phil Hagelberg. He wanted to simplify the complexities involved in creating a project with Apache Maven.
 
 **lein** was born as a Clojure build automation and dependency management tool that can accept input from the terminal. You can create projects, fetch dependencies, run tests, create a REPL and do other cool [things](https://github.com/technomancy/leiningen/blob/stable/doc/TUTORIAL.md).
 
@@ -87,9 +87,9 @@ That can translate to the following point-in-time view as only a three-tuple wit
  :user/last-name "Adams"}
 ```
 
-## Reagent (React framework) [![](https://clojars.org/reagent/latest-version.svg)](https://clojars.org/reagent)
+## Reagent (React framework)
 
-[![CircleCI](https://circleci.com/gh/reagent-project/reagent.svg?style=svg)](https://circleci.com/gh/reagent-project/reagent) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [Reagent](https://github.com/reagent-project/reagent) is a minimalistic ClojureScript interface to React.js. HTML components are represented as Clojure data following a hiccup-like syntax and is compiled to React components. Pssst. No more JSX files.
+[Reagent](https://github.com/reagent-project/reagent) is a minimalistic ClojureScript interface to React.js. HTML components are represented as Clojure data following a hiccup-like syntax and is compiled to React components. Pssst. No more JSX files.
 
 ```clojure
 (defn home-panel []
@@ -104,17 +104,43 @@ That can translate to the following point-in-time view as only a three-tuple wit
 </div>
 ```
 
-## re-frame (React pattern) [![](https://clojars.org/re-frame/latest-version.svg)](https://clojars.org/re-frame)
+## re-frame (React pattern)
 
-[![Circle CI](https://circleci.com/gh/Day8/re-frame/tree/master.svg?style=shield&circle-token=:circle-ci-badge-token)](https://circleci.com/gh/Day8/re-frame/tree/master) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [re-frame](https://github.com/Day8/re-frame) is a Reagent Framework pattern for writing SPAs (Single Page Applications) in ClojureScript. It is built on the same principles of Redux.
+[re-frame](https://github.com/Day8/re-frame) is a Reagent Framework pattern for writing SPAs (Single Page Applications) in ClojureScript. It is built on the same principles of Redux.
 
 It's a loop of what they refer to as dominoes. One domino triggers the next until it is ready for the next iteration of the same cascade.
 
-!["The 6 Dominoes"](https://raw.githubusercontent.com/Day8/re-frame/master/images/Readme/6dominoes.png)
+```mermaid
+flowchart TD
+    D["1. dispatch"] -->|event| EH["2. event handler"]
+    EH -->|effects| FH["3. effect handler"]
+    FH --> EXT["email<br/>database<br/>cookies<br/>localstorage<br/>etc."]
+    FH -->|state| S(["app state"])
 
-## Figwheel (Hot reloader) [![](https://clojars.org/lein-figwheel/latest-version.svg)](https://clojars.org/lein-figwheel)
+    subgraph VF["v = f(s)"]
+        direction TB
+        Q["4. query"] -->|materialised view| V["5. view"]
+        V -->|hiccup| R["6. Reagent/React"]
+    end
 
-[![CircleCI](https://circleci.com/gh/bhauman/lein-figwheel.svg?style=svg)](https://circleci.com/gh/bhauman/lein-figwheel) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Figwheel](https://github.com/bhauman/lein-figwheel), a **lein** plugin, is a ClojureScript auto builder/server which pushes changed files to the browser.
+    S -->|state| Q
+
+    classDef step fill:#c5f793,stroke:#666,color:#222;
+    classDef state fill:#61d2d9,stroke:#36888d,color:#222;
+    classDef external fill:transparent,stroke:none;
+    class D,EH,FH,Q,V,R step;
+    class S state;
+    class EXT external;
+    style VF fill:transparent,stroke:none
+```
+
+```footnote
+The 6 dominoes of re-frame represent the sequence of steps in handling events and updating the application state.
+```
+
+## Figwheel (Hot reloader)
+
+[Figwheel](https://github.com/bhauman/lein-figwheel), a **lein** plugin, is a ClojureScript auto builder/server which pushes changed files to the browser.
 
 Cutting some fruit, it says on load, it detects changes in the code, reloads the screen and keeps all the glorious state in the application at that time.
 
@@ -122,9 +148,9 @@ Cutting some fruit, it says on load, it detects changes in the code, reloads the
 lein new figwheel hello-world -- --reagent  #for a reagent based project
 ```
 
-## Garden (ClojureScript to CSS) [![](https://clojars.org/garden/latest-version.svg)](http://clojars.org/garden)
+## Garden (ClojureScript to CSS)
 
-[![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Garden](https://github.com/noprompt/garden) generates CSS from ClojureScript data structures.
+[Garden](https://github.com/noprompt/garden) generates CSS from ClojureScript data structures.
 
 As I write this I am imagining a garden with ornamental green grasses, thick green plants and maybe a few flowers here and there. This beautiful garden seems symbolic of styling.
 
@@ -141,9 +167,9 @@ body {
 }
 ```
 
-## Compojure (Server-side routing) [![](https://clojars.org/compojure/latest-version.svg)](https://clojars.org/compojure)
+## Compojure (Server-side routing)
 
-[![Build Status](https://travis-ci.org/weavejester/compojure.svg?branch=master)](https://travis-ci.org/weavejester/compojure) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Compojure](https://github.com/weavejester/compojure) is a small **server-side** routing library for [Ring](https://github.com/ring-clojure/ring) that allows web applications to be composed of small, independent parts.
+[Compojure](https://github.com/weavejester/compojure) is a small **server-side** routing library for [Ring](https://github.com/ring-clojure/ring) that allows web applications to be composed of small, independent parts.
 
 ```bash
 lein new compojure hello-world
@@ -161,9 +187,9 @@ lein ring server-headless
   (route/not-found "<h1>Page not found</h1>"))
 ```
 
-## Secretary (Client-side routing) [![](https://clojars.org/secretary/latest-version.svg)](https://clojars.org/secretary)
+## Secretary (Client-side routing)
 
-[![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Secretary](https://github.com/gf3/secretary) is a **client-side** router for ClojureScript. It is built to create route matchers and dispatch actions.
+[Secretary](https://github.com/gf3/secretary) is a **client-side** router for ClojureScript. It is built to create route matchers and dispatch actions.
 
 ```clojure
 (ns app.routes
@@ -175,9 +201,9 @@ lein ring server-headless
 (secretary/dispatch! "/users/gf3")
 ```
 
-## Pushy (HTML5 pushState) [![](https://clojars.org/kibu/pushy/latest-version.svg)](https://clojars.org/kibu/pushy/)
+## Pushy (HTML5 pushState)
 
-[![Build Status](https://travis-ci.org/kibu-australia/pushy.svg?branch=master)](https://travis-ci.org/kibu-australia/pushy) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Pushy](https://github.com/kibu-australia/pushy) is used for HTML5 pushState and can be integrated with routing libraries such as
+[Pushy](https://github.com/kibu-australia/pushy) is used for HTML5 pushState and can be integrated with routing libraries such as
 [Secretary](https://github.com/gf3/secretary),
 [Bidi](https://github.com/juxt/bidi),
 [Silk](https://github.com/DomKM/silk),
@@ -203,9 +229,9 @@ Here's an example implementation of an integration with Secretary:
 (pushy/start! history)
 ```
 
-## Bouncer (Validation) [![](https://clojars.org/bouncer/latest-version.svg)](https://clojars.org/bouncer/)
+## Bouncer (Validation)
 
-[![Build Status](https://travis-ci.org/leonardoborges/bouncer.svg?branch=master)](https://travis-ci.org/leonardoborges/bouncer) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [Bouncer](https://github.com/leonardoborges/bouncer) is a validation DSL.
+[Bouncer](https://github.com/leonardoborges/bouncer) is a validation DSL.
 
 ```clojure
 (ns some.ns
@@ -222,9 +248,9 @@ Here's an example implementation of an integration with Secretary:
 ;;  {:name "Leo", :bouncer.core/errors {:age ("age must be present")}}]
 ```
 
-## Inflections (Word manipulation) [![](https://clojars.org/inflections/latest-version.svg)](https://clojars.org/inflections/)
+## Inflections (Word manipulation)
 
-[![Build Status](https://travis-ci.org/r0man/inflections-clj.svg?branch=master)](https://travis-ci.org/r0man/inflections-clj) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Inflections](https://github.com/r0man/inflections-clj) is a rails-like inflection library.
+[Inflections](https://github.com/r0man/inflections-clj) is a rails-like inflection library.
 
 **Inflection:** _A change in the form of a word (typically the ending) to express a grammatical function or attribute such as tense, mood, person, number, case, and gender._
 
@@ -256,9 +282,9 @@ Here's an example implementation of an integration with Secretary:
 ;=> "Clojure"
 ```
 
-## Humanize (Word manipulation) [![](https://clojars.org/clojure-humanize/latest-version.svg)](https://clojars.org/clojure-humanize/)
+## Humanize (Word manipulation)
 
-[![Build Status](https://travis-ci.org/trhura/clojure-humanize.svg?branch=master)](https://travis-ci.org/trhura/clojure-humanize) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Humanize](https://github.com/trhura/clojure-humanize) produces human readable strings and dates.
+[Humanize](https://github.com/trhura/clojure-humanize) produces human readable strings and dates.
 
 ```clojure
 user> (numberword 3567)
@@ -294,9 +320,9 @@ user> (clojure.contrib.humanize/duration 325100 {:number-format str})
 => "5 minutes, 25 seconds"
 ```
 
-## URL (URL Library) [![](https://clojars.org/com.cemerick/url/latest-version.svg)](https://clojars.org/com.cemerick/url/)
+## URL (URL Library)
 
-[![Travis CI status](https://secure.travis-ci.org/cemerick/url.png)](http://travis-ci.org/#!/cemerick/url/builds) [![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [URL](https://github.com/cemerick/url) is a library that makes working with URLs easier.
+[URL](https://github.com/cemerick/url) is a library that makes working with URLs easier.
 
 ```clojure
 => (url "https://api.twitter.com/")
@@ -313,14 +339,13 @@ user> (clojure.contrib.humanize/duration 325100 {:number-format str})
 "https://api.twitter.com/1/users/lookup.json"
 ```
 
-## Sente (WebSockets) [![](https://clojars.org/com.taoensso/sente/latest-version.svg)](https://clojars.org/com.taoensso/sente/)
+## Sente (WebSockets)
 
-[![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Sente](https://github.com/ptaoussanis/sente) is a real time web communications library the does bidirectional async comms over WebSockets (AJAX as fallback) working with auto keep-alives, buffering, protocol selection and reconnects.
+[Sente](https://github.com/ptaoussanis/sente) is a real time web communications library the does bidirectional async comms over WebSockets (AJAX as fallback) working with auto keep-alives, buffering, protocol selection and reconnects.
 
-## Slingshot (try/throw) [![](https://clojars.org/slingshot/latest-version.svg)](https://clojars.org/slingshot)
+## Slingshot (try/throw)
 
-[![Build Status](https://travis-ci.org/scgilardi/slingshot.svg?branch=master)](https://travis-ci.org/scgilardi/slingshot)
-[![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Slingshot](https://github.com/scgilardi/slingshot) provides `try+` and `throw+` which is compatible with Java's native exception handling and a power-up to Clojure's native `try` and `throw` behavior.
+[Slingshot](https://github.com/scgilardi/slingshot) provides `try+` and `throw+` which is compatible with Java's native exception handling and a power-up to Clojure's native `try` and `throw` behavior.
 
 - `throw+` can throw any Java object, not just classes derived from `java.lang.Throwable`.
 - `catch` will catch Java objects thrown by `throw+`, map passed `ex-info` thrown by `throw`, `throw+` or any `Throwable` thrown by Clojure or Java's `throw`.
@@ -344,9 +369,9 @@ user> (clojure.contrib.humanize/duration 325100 {:number-format str})
       (throw+))))
 ```
 
-## Timbre (Logging) [![](https://clojars.org/com.taoensso/timbre/latest-version.svg)](https://clojars.org/com.taoensso/timbre/)
+## Timbre (Logging)
 
-[![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Timbre](https://github.com/ptaoussanis/timbre) is a logging library for Clojure(Script). It offers full support for v4+ with no XML or properties files. Create a single config map and you're good to go.
+[Timbre](https://github.com/ptaoussanis/timbre) is a logging library for Clojure(Script). It offers full support for v4+ with no XML or properties files. Create a single config map and you're good to go.
 
 Add the dependency to your project and then setup your namespace imports.
 
@@ -387,31 +412,31 @@ Basic `println` and `js/console` (v4+) output at a `:debug` level is given by de
 
 ## Other
 
-**Shadow CLJS** [![](https://clojars.org/thheller/shadow-cljs/latest-version.svg)](https://clojars.org/thheller/shadow-cljs)
+**Shadow CLJS**
 
-[![License](https://img.shields.io/badge/License-EPL%201.0-red.svg)](https://opensource.org/licenses/EPL-1.0) [Shadow CLJS](https://github.com/thheller/shadow-cljs) is a ClojureScript development tool.
+[Shadow CLJS](https://github.com/thheller/shadow-cljs) is a ClojureScript development tool.
 
 I haven't used this library. By the looks of it, it compiles ClojureScript code with little configuration. It does this in a specific build order like what you would do in Grunt and Gulp. It has reliable npm integration and some other cool stuff that can be investigated in the [guide](https://shadow-cljs.github.io/docs/UsersGuide.html).
 
-**DevCards** [![](https://clojars.org/devcards/latest-version.svg)](https://clojars.org/devcards)
+**DevCards**
 
 [DevCards](https://github.com/bhauman/devcards) is a ClojureScript library. You can experiment and inspect your ClojureCode from the REPL-like feature in the browser. This REPL is powered by data in the source files. Code examples can be executed and changes can be inspected directly in the DOM.
 
-**Ring** [![](https://clojars.org/ring/latest-version.svg)](https://clojars.org/ring)
+**Ring**
 
-[![Build Status](https://travis-ci.org/ring-clojure/ring.svg?branch=master)](https://travis-ci.org/ring-clojure/ring) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [Ring](https://github.com/ring-clojure/ring) is a low-level interface and library for building web applications in the Clojure programming language.
+[Ring](https://github.com/ring-clojure/ring) is a low-level interface and library for building web applications in the Clojure programming language.
 
 This abstracted HTTP API allows web applications to be constructed of modular components. These components can be shared among applications, web servers and web frameworks.
 
-**re-frisk** [![](https://clojars.org/re-frisk/latest-version.svg)](https://clojars.org/re-frisk)
+**re-frisk**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [re-frisk](https://github.com/flexsurfer/re-frisk) creates a little button on the screen that lets you visualize re-frame pattern data; you can see the reagent [ratom](http://reagent-project.github.io/docs/master/reagent.ratom.html) as a tree structure; watch re-frame events and export the state in the debugger.
+[re-frisk](https://github.com/flexsurfer/re-frisk) creates a little button on the screen that lets you visualize re-frame pattern data; you can see the reagent [ratom](http://reagent-project.github.io/docs/master/reagent.ratom.html) as a tree structure; watch re-frame events and export the state in the debugger.
 
-!["re-frisk panel from flexsurfer/re-frisk on GitHub"](https://raw.githubusercontent.com/flexsurfer/re-frisk/master/img/re-frisk.png)
+![](./re-frisk-watch.png)
 
 **CIDER**
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [CIDER](https://docs.cider.mx/cider/index.html) is a Clojure(Script) Interactive Development Environment that Rocks! CIDER extends Emacs with support for interactive programming in Clojure.
+[CIDER](https://docs.cider.mx/cider/index.html) is a Clojure(Script) Interactive Development Environment that Rocks! CIDER extends Emacs with support for interactive programming in Clojure.
 
 ## Resources
 

@@ -272,41 +272,7 @@ https://picsum.photos/1600/800/?image=1082
 
 # data/articles/2018/2018-08-15-clojure-buzzwords.md
 /hero/clojure.png
-https://circleci.com/gh/technomancy/leiningen.svg?style=svg
-https://img.shields.io/badge/License-EPL%201.0-red.svg
-https://clojars.org/reagent/latest-version.svg
-https://circleci.com/gh/reagent-project/reagent.svg?style=svg
-https://img.shields.io/badge/License-MIT-yellow.svg
-https://clojars.org/re-frame/latest-version.svg
-https://circleci.com/gh/Day8/re-frame/tree/master.svg?style=shield&circle-token=:circle-ci-badge-token
-https://raw.githubusercontent.com/Day8/re-frame/master/images/Readme/6dominoes.png
-https://clojars.org/lein-figwheel/latest-version.svg
-https://circleci.com/gh/bhauman/lein-figwheel.svg?style=svg
-https://clojars.org/garden/latest-version.svg
-https://clojars.org/compojure/latest-version.svg
-https://travis-ci.org/weavejester/compojure.svg?branch=master
-https://clojars.org/secretary/latest-version.svg
-https://clojars.org/kibu/pushy/latest-version.svg
-https://travis-ci.org/kibu-australia/pushy.svg?branch=master
-https://clojars.org/bouncer/latest-version.svg
-https://travis-ci.org/leonardoborges/bouncer.svg?branch=master
-https://clojars.org/inflections/latest-version.svg
-https://travis-ci.org/r0man/inflections-clj.svg?branch=master
-https://clojars.org/clojure-humanize/latest-version.svg
-https://travis-ci.org/trhura/clojure-humanize.svg?branch=master
-https://clojars.org/com.cemerick/url/latest-version.svg
-https://secure.travis-ci.org/cemerick/url.png
-https://clojars.org/com.taoensso/sente/latest-version.svg
-https://clojars.org/slingshot/latest-version.svg
-https://travis-ci.org/scgilardi/slingshot.svg?branch=master
-https://clojars.org/com.taoensso/timbre/latest-version.svg
-https://clojars.org/thheller/shadow-cljs/latest-version.svg
-https://clojars.org/devcards/latest-version.svg
-https://clojars.org/ring/latest-version.svg
-https://travis-ci.org/ring-clojure/ring.svg?branch=master
-https://clojars.org/re-frisk/latest-version.svg
-https://raw.githubusercontent.com/flexsurfer/re-frisk/master/img/re-frisk.png
-https://img.shields.io/badge/License-GPL%20v3-blue.svg
+/articles/re-frisk-watch.png
 
 # data/articles/2018/2018-08-28-behind-the-scenes-my-blog.md
 /hero/default-01.jpg
