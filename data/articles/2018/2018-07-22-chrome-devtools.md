@@ -1,6 +1,9 @@
 ---
 title: "A Trilogy About the Chrome DevTools in Many Parts"
 date: "2018-07-22"
+cover: chrome-devtools.png
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Chrome
   - Chrome DevTools
