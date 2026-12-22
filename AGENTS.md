@@ -180,8 +180,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── error.tsx                    # Route error boundary: ErrorMessage inside the site header and footer
 │   ├── not-found.tsx                # 404: NotFoundMessage + compact list of featured reads
 │   ├── global-error.tsx             # Root layout error boundary: own document, styles, fonts and theme
-│   ├── page.tsx                     # Home page: short intro, lead + grid of featured articles, topics
-│   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), article styles
+│   ├── page.tsx                     # Home page: animated intro, lead + grid of featured articles, topics
+│   ├── globals.css                  # Tailwind import, colour palette (incl. `primary`), animations (`animate-rise`, `reveal`…), article styles
 │   ├── sitemap.ts                   # Dynamic sitemap
 │   ├── blog/
 │   │   ├── page.tsx                 # Full article list, filterable to featured articles
@@ -220,6 +220,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── footnote.tsx                 # Footnote: caption under a diagram, image or code block (```footnote)
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
 │   ├── tweet.tsx                    # Tweet card drawn from Twitter embed code; nothing loaded from Twitter
+│   ├── curious-field.tsx            # Home hero backdrop: code glyphs that lean towards the pointer, with a pause button
 │   ├── button.tsx                   # Primary button
 │   ├── badge.tsx                    # Small label/tag badge
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)
@@ -240,6 +241,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
 │   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()
 │   ├── config.ts                    # Env var constants (Algolia, website URL)
+│   ├── glyph-field.ts               # Canvas drawing and animation loop behind components/curious-field.tsx
 │   ├── fonts.ts                     # Open Sans + Fira Code font definitions, shared by the root layout and global error
 │   ├── theme-mode.ts                # Light/dark/auto mode helpers + pre-paint script for <head>
 │   └── utils.ts                     # cn(), toDateString(), extractExcerpt(), toHeroImageUrl(), slugify(), getPageMetadata()

@@ -129,6 +129,50 @@
   --color-primary-900: #233876;
 
   --color-accent: #c53569;
+
+  /* Overshoots a little before it settles. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* One-off entrances for the home page headline. */
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out 1.1s backwards;
+  --animate-measure: measure 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.9s backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.75rem;
+    }
+  }
+
+  @keyframes heartbeat {
+    0% {
+      opacity: 0;
+      scale: 0;
+    }
+    20%,
+    60% {
+      opacity: 1;
+      scale: 1.6;
+    }
+    40%,
+    100% {
+      scale: 1;
+    }
+  }
+
+  @keyframes measure {
+    from {
+      opacity: 0;
+      clip-path: inset(-6px 100% 100% -6px);
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(-6px);
+    }
+  }
 }
 
 :root {
@@ -153,6 +197,35 @@
 html,
 body {
   @apply bg-background-light-mode font-sans text-foreground-light-mode dark:bg-background-dark-mode dark:text-foreground-dark-mode;
+}
+
+/*
+ * Rises into view as it is scrolled to. Browsers without scroll-driven
+ * animations simply show the element, so nothing depends on JavaScript.
+ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      animation: reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 16rem);
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-heartbeat,
+  .animate-measure {
+    animation: none;
+  }
 }
 
 /* NProgress styles */

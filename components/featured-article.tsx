@@ -25,7 +25,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
   } = article;
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg lg:grid lg:grid-cols-2 dark:border-gray-800 dark:bg-gray-800">
+    <article className="group reveal overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg transition-shadow duration-300 hover:shadow-2xl lg:grid lg:grid-cols-2 dark:border-gray-800 dark:bg-gray-800">
       <div className="relative aspect-video overflow-hidden lg:aspect-auto lg:min-h-96">
         <Ribbon>#{number}</Ribbon>
         <Image
@@ -34,7 +34,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
           fill
           priority
           sizes="(min-width: 1024px) 384px, (min-width: 768px) 768px, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105 motion-reduce:transform-none"
         />
         <Credit credit={credit} creditSource={creditSource} creditLink={creditLink} />
       </div>
@@ -55,7 +55,11 @@ export function FeaturedArticle({ article }: { article: Article }) {
           title={`Read ${title}`}
           className="mt-2 inline-flex w-fit items-center gap-2 rounded-lg bg-pink-600 px-5 py-3 font-medium text-white transition-colors hover:bg-pink-700 focus:ring-4 focus:ring-pink-300 focus:outline-none dark:focus:ring-pink-900"
         >
-          Read the article <FaArrowRight aria-hidden="true" />
+          Read the article{" "}
+          <FaArrowRight
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
         </Link>
       </div>
     </article>

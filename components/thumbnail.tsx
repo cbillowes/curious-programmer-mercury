@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 
+import { cn } from "@/lib/utils";
 import { FeaturedBadge } from "@/components/articles";
 import { Credit } from "@/components/credit";
 import { ImageContainer } from "@/components/image-container";
@@ -10,6 +11,7 @@ export function Thumbnail({
   width,
   height,
   className,
+  containerClassName,
   credit,
   creditSource,
   creditLink,
@@ -22,6 +24,7 @@ export function Thumbnail({
   width: number;
   height: number;
   className?: string;
+  containerClassName?: string;
   credit?: string;
   creditSource?: string;
   creditLink?: string;
@@ -35,7 +38,7 @@ export function Thumbnail({
       width={width ?? 200}
       height={height ?? 150}
       className={className}
-      containerClassName="w-full!"
+      containerClassName={cn("w-full!", containerClassName)}
       src={src}
       alt={alt}
       sizes={sizes}

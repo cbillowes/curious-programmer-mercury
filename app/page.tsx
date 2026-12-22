@@ -2,12 +2,13 @@ import { ReactNode } from "react";
 import NextLink from "next/link";
 import { BiCodeCurly } from "react-icons/bi";
 import { FaMagic } from "react-icons/fa";
-import { FaArrowRight, FaPeopleGroup } from "react-icons/fa6";
+import { FaArrowRight, FaHeart, FaPeopleGroup } from "react-icons/fa6";
 import { TbTools } from "react-icons/tb";
 
 import { getArticles } from "@/lib/articles";
 import { cn, getPageMetadata, slugify } from "@/lib/utils";
 import { Articles } from "@/components/articles";
+import { CuriousField } from "@/components/curious-field";
 import { FeaturedArticle } from "@/components/featured-article";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
@@ -40,6 +41,55 @@ const topics = [
   },
 ];
 
+/** "empathy", with a heart that beats twice once the headline has settled. */
+function Empathy() {
+  return (
+    <span className="relative inline-block">
+      <span className="bg-linear-to-r from-green-400 to-blue-600 bg-clip-text text-transparent">
+        empathy
+      </span>
+      <FaHeart
+        aria-hidden="true"
+        className="absolute -top-0.5 -right-2 size-[0.24em] animate-heartbeat text-pink-600 md:-right-3 dark:text-pink-500"
+      />
+    </span>
+  );
+}
+
+/** "precision", measured up by a selection box that draws itself around the word. */
+function Precision() {
+  return (
+    <span className="relative inline-block">
+      <span className="bg-linear-to-r from-violet-400 to-pink-600 bg-clip-text text-transparent">
+        precision
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute -inset-x-1 top-[0.18em] bottom-0 animate-measure border border-pink-500/70 print:hidden"
+      >
+        {["-top-1 -left-1", "-top-1 -right-1", "-bottom-1 -left-1", "-right-1 -bottom-1"].map(
+          (corner) => (
+            <span
+              key={corner}
+              className={cn("absolute size-1.5 border border-pink-500 bg-white", corner)}
+            />
+          ),
+        )}
+      </span>
+    </span>
+  );
+}
+
+/** The arrow of a section's link, which steps forward when its link is hovered. */
+function ActionArrow() {
+  return (
+    <FaArrowRight
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    />
+  );
+}
+
 function SectionHeading({
   id,
   title,
@@ -52,7 +102,7 @@ function SectionHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="mb-8 flex reveal flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <h2
           id={id}
@@ -79,10 +129,13 @@ function Topic({
   iconClassName: string;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-800">
+    <div className="group reveal rounded-xl border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:hover:translate-y-0 dark:border-gray-800 dark:bg-gray-800">
       <div className="mb-4 flex items-center gap-3">
         <div
-          className={cn("flex size-10 items-center justify-center rounded-lg", iconClassName)}
+          className={cn(
+            "flex size-10 items-center justify-center rounded-lg transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:-rotate-12 motion-reduce:transform-none",
+            iconClassName,
+          )}
           aria-hidden="true"
         >
           {icon}
@@ -123,42 +176,49 @@ export default function HomePage() {
 
   return (
     <Page>
-      <section aria-labelledby="intro-heading" className="relative z-30 px-4 pt-10 pb-12">
+      <section
+        aria-labelledby="intro-heading"
+        className="relative isolate z-30 px-4 pt-14 pb-20 md:pt-20 md:pb-28"
+      >
+        <CuriousField />
         <div className={CONTENT_WIDTH}>
           <Link
             href={latestArticle.slug}
-            className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gray-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-gray-700 backdrop-blur hover:border-accent dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300"
+            data-field-avoid
+            className="group mb-8 inline-flex max-w-[calc(100vw-2rem)] animate-rise items-center gap-2 rounded-full border border-gray-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-gray-700 backdrop-blur transition-colors hover:border-accent dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300"
           >
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pink-600 px-2 py-0.5 text-white">
-              <FaMagic aria-hidden="true" /> New
+              <FaMagic
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12"
+              />{" "}
+              New
             </span>
             <span className="truncate">{latestArticle.title}</span>
           </Link>
           <h1
             id="intro-heading"
-            className="text-4xl font-extrabold tracking-tighter text-gray-900 md:text-5xl lg:leading-tight dark:text-white"
+            data-field-avoid
+            className="w-fit text-[clamp(1.5rem,7.7vw,2rem)] leading-tight font-extrabold tracking-tighter text-gray-900 md:text-6xl md:leading-tight dark:text-white"
           >
-            Leading teams
-            <br />
-            with{" "}
-            <span className="bg-linear-to-r from-green-400 to-blue-600 bg-clip-text text-transparent">
-              empathy
-            </span>{" "}
-            &amp; crafting
-            <br />
-            software with{" "}
-            <span className="bg-linear-to-r from-violet-400 to-pink-600 bg-clip-text text-transparent">
-              precision
+            <span className="block animate-rise [animation-delay:80ms]">Leading teams </span>
+            <span className="block animate-rise [animation-delay:180ms]">
+              with <Empathy /> &amp; crafting{" "}
             </span>
-            .
+            <span className="block animate-rise [animation-delay:280ms]">
+              software with <Precision />.
+            </span>
           </h1>
-          <div className="mt-6 flex items-center gap-4">
+          <div
+            data-field-avoid
+            className="mt-8 flex w-fit animate-rise items-center gap-4 [animation-delay:420ms]"
+          >
             <ImageContainer
               width={56}
               height={56}
               src="/headshot.webp"
               alt=""
-              className="rounded-full border-2 border-white shadow"
+              className="rounded-full border-2 border-white shadow transition-transform duration-500 ease-spring hover:scale-110 hover:-rotate-6"
               containerClassName="shrink-0"
               priority={true}
             />
@@ -187,9 +247,9 @@ export default function HomePage() {
               action={
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
+                  className="group inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
                 >
-                  All articles <FaArrowRight aria-hidden="true" />
+                  All articles <ActionArrow />
                 </Link>
               }
             />
@@ -199,6 +259,7 @@ export default function HomePage() {
               showAuthor={false}
               showTags={true}
               columns={2}
+              animated={true}
             />
           </div>
         </section>
@@ -216,9 +277,9 @@ export default function HomePage() {
             action={
               <Link
                 href="/tags"
-                className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
+                className="group inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
               >
-                All topics <FaArrowRight aria-hidden="true" />
+                All topics <ActionArrow />
               </Link>
             }
           />

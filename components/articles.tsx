@@ -20,6 +20,7 @@ export function Articles({
   showAuthor = true,
   showTags = false,
   columns = 3,
+  animated = false,
   empty,
 }: {
   data: Article[] | Scribble[] | Course[];
@@ -30,6 +31,8 @@ export function Articles({
   showTags?: boolean;
   /** The most cards in a row: 2 keeps the grid at the text width. */
   columns?: 2 | 3;
+  /** Cards rise into view on scroll, and lift when hovered. */
+  animated?: boolean;
   empty?: React.ReactNode;
 }) {
   if (data.length === 0) {
@@ -69,7 +72,11 @@ export function Articles({
           return (
             <article
               key={slug}
-              className="relative mx-auto w-full rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-800 dark:bg-gray-800"
+              className={cn(
+                "relative mx-auto w-full rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-800 dark:bg-gray-800",
+                animated &&
+                  "group reveal transition duration-300 hover:z-10 hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:hover:translate-y-0",
+              )}
             >
               <Ribbon>#{number}</Ribbon>
               {showType && (
@@ -89,7 +96,12 @@ export function Articles({
                   creditLink={creditLink}
                   creditSource={creditSource}
                   featured={featured}
-                  className="rounded-t-lg"
+                  className={cn(
+                    "rounded-t-lg",
+                    animated &&
+                      "transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none",
+                  )}
+                  containerClassName="overflow-hidden rounded-t-lg"
                 />
               )}
               <div className="p-4">
@@ -132,7 +144,11 @@ export function Articles({
                     className="inline-flex items-center gap-2 font-medium text-accent hover:text-accent/75 hover:no-underline"
                   >
                     Read more
-                    <FaArrowRight />
+                    <FaArrowRight
+                      className={cn(
+                        animated && "transition-transform duration-300 group-hover:translate-x-1",
+                      )}
+                    />
                   </Link>
                 </div>
               </div>
