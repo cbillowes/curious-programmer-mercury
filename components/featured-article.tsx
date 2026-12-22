@@ -33,7 +33,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
           alt={title}
           fill
           priority
-          sizes="(min-width: 1024px) 512px, (min-width: 768px) 768px, 100vw"
+          sizes="(min-width: 1024px) 384px, (min-width: 768px) 768px, 100vw"
           className="object-cover"
         />
         <Credit credit={credit} creditSource={creditSource} creditLink={creditLink} />
@@ -42,7 +42,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
         <span className="inline-flex w-fit items-center gap-2 rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold tracking-wide text-yellow-800 uppercase dark:bg-yellow-900 dark:text-yellow-200">
           <FaStar aria-hidden="true" /> Editor&rsquo;s pick
         </span>
-        <h3 className="text-2xl font-extrabold tracking-tighter text-gray-900 md:text-3xl dark:text-white">
+        <h3 className="text-2xl font-extrabold tracking-tighter text-gray-900 md:text-3xl lg:text-2xl dark:text-white">
           <Link href={slug}>{title}</Link>
         </h3>
         <div className="text-sm">

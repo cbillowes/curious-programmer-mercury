@@ -16,6 +16,9 @@ import { Page } from "@/components/page";
 /** How many featured articles to show in the grid below the lead article. */
 const FEATURED_GRID_SIZE = 6;
 
+/** Matches the header, so the page lines up with the menu and theme icons. */
+const CONTENT_WIDTH = "mx-auto max-w-sm md:max-w-3xl";
+
 const topics = [
   {
     heading: "Soft skills",
@@ -76,7 +79,7 @@ function Topic({
   iconClassName: string;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-800">
+    <div className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-800">
       <div className="mb-4 flex items-center gap-3">
         <div
           className={cn("flex size-10 items-center justify-center rounded-lg", iconClassName)}
@@ -120,93 +123,92 @@ export default function HomePage() {
 
   return (
     <Page>
-      <section
-        aria-labelledby="intro-heading"
-        className="relative z-30 mx-auto max-w-sm px-4 pt-10 pb-12 md:max-w-3xl lg:max-w-5xl"
-      >
-        <Link
-          href={latestArticle.slug}
-          className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gray-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-gray-700 backdrop-blur hover:border-accent dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300"
-        >
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pink-600 px-2 py-0.5 text-white">
-            <FaMagic aria-hidden="true" /> New
-          </span>
-          <span className="truncate">{latestArticle.title}</span>
-        </Link>
-        <h1
-          id="intro-heading"
-          className="max-w-4xl text-4xl font-extrabold tracking-tighter text-gray-900 md:text-5xl lg:leading-tight dark:text-white"
-        >
-          Leading teams
-          <br />
-          with{" "}
-          <span className="bg-linear-to-r from-green-400 to-blue-600 bg-clip-text text-transparent">
-            empathy
-          </span>{" "}
-          &amp; crafting
-          <br />
-          software with{" "}
-          <span className="bg-linear-to-r from-violet-400 to-pink-600 bg-clip-text text-transparent">
-            precision
-          </span>
-          .
-        </h1>
-        <div className="mt-6 flex items-center gap-4">
-          <ImageContainer
-            width={56}
-            height={56}
-            src="/headshot.webp"
-            alt=""
-            className="rounded-full border-2 border-white shadow"
-            containerClassName="shrink-0"
-            priority={true}
-          />
-          <p className="max-w-2xl text-gray-600 md:text-lg dark:text-gray-300">
-            {/* A plain Next.js link: our Link wraps itself in a <div>, which is invalid in a <p>. */}
-            Hi, I&rsquo;m Clarice. I learn things, then I share what I learn about software
-            engineering and the people who build it.{" "}
-            <NextLink
-              href="/about"
-              className="font-medium text-accent underline-offset-4 hover:underline"
-            >
-              More about me
-            </NextLink>
-          </p>
+      <section aria-labelledby="intro-heading" className="relative z-30 px-4 pt-10 pb-12">
+        <div className={CONTENT_WIDTH}>
+          <Link
+            href={latestArticle.slug}
+            className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gray-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-gray-700 backdrop-blur hover:border-accent dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300"
+          >
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pink-600 px-2 py-0.5 text-white">
+              <FaMagic aria-hidden="true" /> New
+            </span>
+            <span className="truncate">{latestArticle.title}</span>
+          </Link>
+          <h1
+            id="intro-heading"
+            className="text-4xl font-extrabold tracking-tighter text-gray-900 md:text-5xl lg:leading-tight dark:text-white"
+          >
+            Leading teams
+            <br />
+            with{" "}
+            <span className="bg-linear-to-r from-green-400 to-blue-600 bg-clip-text text-transparent">
+              empathy
+            </span>{" "}
+            &amp; crafting
+            <br />
+            software with{" "}
+            <span className="bg-linear-to-r from-violet-400 to-pink-600 bg-clip-text text-transparent">
+              precision
+            </span>
+            .
+          </h1>
+          <div className="mt-6 flex items-center gap-4">
+            <ImageContainer
+              width={56}
+              height={56}
+              src="/headshot.webp"
+              alt=""
+              className="rounded-full border-2 border-white shadow"
+              containerClassName="shrink-0"
+              priority={true}
+            />
+            <p className="max-w-2xl text-gray-600 md:text-lg dark:text-gray-300">
+              {/* A plain Next.js link: our Link wraps itself in a <div>, which is invalid in a <p>. */}
+              Hi, I&rsquo;m Clarice. I learn things, then I share what I learn about software
+              engineering and the people who build it.{" "}
+              <NextLink
+                href="/about"
+                className="font-medium text-accent underline-offset-4 hover:underline"
+              >
+                More about me
+              </NextLink>
+            </p>
+          </div>
         </div>
       </section>
 
       {leadArticle && (
-        <section
-          aria-labelledby="featured-heading"
-          className="mx-auto max-w-sm px-4 pb-16 md:max-w-3xl lg:max-w-5xl"
-        >
-          <SectionHeading
-            id="featured-heading"
-            title="Featured articles"
-            description="Hand-picked reads worth your time."
-            action={
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
-              >
-                All articles <FaArrowRight aria-hidden="true" />
-              </Link>
-            }
-          />
-          <FeaturedArticle article={leadArticle} />
-          <Articles
-            data={featuredArticles.slice(0, FEATURED_GRID_SIZE)}
-            showAuthor={false}
-            showTags={true}
-          />
+        <section aria-labelledby="featured-heading" className="px-4 pb-16">
+          <div className={CONTENT_WIDTH}>
+            <SectionHeading
+              id="featured-heading"
+              title="Featured articles"
+              description="Hand-picked reads worth your time."
+              action={
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-accent hover:text-accent/75"
+                >
+                  All articles <FaArrowRight aria-hidden="true" />
+                </Link>
+              }
+            />
+            <FeaturedArticle article={leadArticle} />
+            <Articles
+              data={featuredArticles.slice(0, FEATURED_GRID_SIZE)}
+              showAuthor={false}
+              showTags={true}
+              columns={2}
+            />
+          </div>
         </section>
       )}
 
       <section
         aria-labelledby="topics-heading"
-        className="-mb-5 border-t border-gray-200 bg-white py-16 dark:border-gray-800 dark:bg-gray-950"
+        className="-mb-5 border-t border-gray-200 bg-white px-4 py-16 dark:border-gray-800 dark:bg-gray-950"
       >
-        <div className="mx-auto max-w-sm px-4 md:max-w-3xl lg:max-w-5xl">
+        <div className={CONTENT_WIDTH}>
           <SectionHeading
             id="topics-heading"
             title="Explore by topic"
@@ -220,7 +222,7 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {topics.map((topic) => (
               <Topic key={topic.heading} {...topic} />
             ))}

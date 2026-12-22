@@ -4,6 +4,7 @@ import { Article, Course, Scribble } from "@/.content-collections/generated";
 import { FaArrowRight, FaStar } from "react-icons/fa6";
 
 import { getCoursePageBySlug } from "@/lib/courses";
+import { cn } from "@/lib/utils";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Metadata } from "@/components/metadata";
@@ -18,6 +19,7 @@ export function Articles({
   showType,
   showAuthor = true,
   showTags = false,
+  columns = 3,
   empty,
 }: {
   data: Article[] | Scribble[] | Course[];
@@ -26,6 +28,8 @@ export function Articles({
   showAuthor?: boolean;
   /** Shows the article's tags below the summary. */
   showTags?: boolean;
+  /** The most cards in a row: 2 keeps the grid at the text width. */
+  columns?: 2 | 3;
   empty?: React.ReactNode;
 }) {
   if (data.length === 0) {
@@ -33,7 +37,12 @@ export function Articles({
   }
 
   return (
-    <div className="mx-auto mt-6 grid max-w-sm grid-cols-1 gap-4 md:max-w-3xl md:grid-cols-2 lg:max-w-5xl xl:grid-cols-3">
+    <div
+      className={cn(
+        "mx-auto mt-6 grid max-w-sm grid-cols-1 gap-4 md:max-w-3xl md:grid-cols-2",
+        columns === 3 && "lg:max-w-5xl xl:grid-cols-3",
+      )}
+    >
       {data
         .filter((c) => c)
         .map((c) => {
