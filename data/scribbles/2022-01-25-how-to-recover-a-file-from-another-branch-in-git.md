@@ -7,9 +7,7 @@ credit: Vasil Enchev
 creditLink: https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
 tags:
   - Technical
-  - Tip
   - Git
-  - Terminal
 abstract: >
   Need to recover a file from another branch in Git without switching branches?
   Here's a simple command to help you do just that.

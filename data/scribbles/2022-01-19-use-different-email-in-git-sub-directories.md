@@ -8,8 +8,6 @@ creditLink: https://dribbble.com/shots/4037272-Git-monster-illustration/attachme
 tags:
   - Technical
   - Git
-  - Terminal
-  - Tip
 abstract: >
   I want to override my personal email address I use for Git with my work
   email address in my work directory without manually changing it each time.

@@ -4,8 +4,8 @@ devTo: https://dev.to/cbillowes/how-to-write-stdout-both-to-the-terminal-and-a-f
 date: 2022-05-04
 tags:
   - Technical
-  - Tip
   - Terminal
+  - Logging
 abstract: >
   Sometimes you may want to see the output of a command in the terminal
   while also saving that output to a file for later reference.

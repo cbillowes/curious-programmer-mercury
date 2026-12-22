@@ -7,8 +7,6 @@ creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/File:Webpack.svg
 tags:
   - Technical
-  - npm
-  - Node.js
   - Webpack
   - JavaScript
 abstract: >

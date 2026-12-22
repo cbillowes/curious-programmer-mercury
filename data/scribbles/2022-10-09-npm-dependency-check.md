@@ -6,10 +6,7 @@ creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 tags:
   - Technical
-  - Tools
-  - Node.js
-  - JavaScript
-  - Terminal
+  - npm
 abstract: >
   If you have outdated, incorrect or unused dependencies in your Node project,
   here's a quick utility to help you fix them.

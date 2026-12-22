@@ -7,9 +7,8 @@ creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/File:Webpack.svg
 tags:
   - Technical
-  - Tip
-  - JavaScript
   - Webpack
+  - JavaScript
 abstract: >
   When using Webpack with Split Chunks and MiniCssExtractPlugin,
   you may want to name the emitted CSS files with a content hash to bust the cache.

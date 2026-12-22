@@ -5,7 +5,7 @@ date: 2022-07-22
 tags:
   - Technical
   - Chrome
-  - Tip
+  - Chrome DevTools
 abstract: >
   Need to quickly edit the content of a web page for prototyping or testing?
   Here's a quick tip on how to do just that directly from your browser.

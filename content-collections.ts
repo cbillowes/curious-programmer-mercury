@@ -217,7 +217,7 @@ const scribbles = defineCollection({
     credit: z.string().optional(),
     creditLink: z.url().optional(),
     creditSource: z.string().optional(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string()).max(5).optional(),
     featured: z.boolean().optional(),
     content: z.string(),
   }),

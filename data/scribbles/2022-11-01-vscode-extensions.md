@@ -6,8 +6,9 @@ date: 2022-11-01
 creditLink: https://commons.wikimedia.org/wiki/File:Visual_Studio_Code_1.35_icon.svg
 tags:
   - Technical
-  - Productivity
   - VS Code
+  - Extensions
+  - Productivity
 abstract: >
   A list of Visual Studio Code extensions that I use on a daily basis to improve productivity and
   make life easier as a developer and blogger.

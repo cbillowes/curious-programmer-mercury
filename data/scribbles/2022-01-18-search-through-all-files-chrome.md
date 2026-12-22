@@ -4,9 +4,8 @@ devTo: https://dev.to/cbillowes/how-to-search-through-all-files-in-your-web-appl
 date: 2022-01-18
 tags:
   - Technical
-  - Tip
   - Chrome
-  - DevTools
+  - Chrome DevTools
 abstract: >
   Need to find some text in your web application in your browser?
   Here's a simple guide for Google Chrome using the powerful search in DevTools.

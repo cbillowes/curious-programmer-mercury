@@ -7,7 +7,6 @@ creditLink: https://storybook.js.org/
 devTo: https://dev.to/cbillowes/use-react-hooks-inside-an-mdx-story-in-storybook-33pl
 tags:
   - Technical
-  - Tip
   - Storybook
   - React
   - JavaScript

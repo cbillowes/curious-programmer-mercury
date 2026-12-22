@@ -93,7 +93,7 @@ const tags = [
     tags: [
       "Web Development",
       "JavaScript",
-      "Node",
+      "Node.js",
       "React",
       "Next.js",
       "Gatsby",
@@ -121,7 +121,6 @@ const tags = [
       "Tools that improve productivity, debugging, feedback loops, and everyday developer workflows.",
     tags: [
       "Tools",
-      "DevTools",
       "Chrome DevTools",
       "VS Code",
       "IntelliJ",

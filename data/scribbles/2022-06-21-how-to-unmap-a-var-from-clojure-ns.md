@@ -7,7 +7,6 @@ credit: Tom & Rich Hickey
 creditLink: https://en.wikipedia.org/wiki/Clojure
 tags:
   - Technical
-  - Tip
   - Clojure
 abstract: >
   When working in a Clojure REPL, you may need to unmap a var from a namespace.

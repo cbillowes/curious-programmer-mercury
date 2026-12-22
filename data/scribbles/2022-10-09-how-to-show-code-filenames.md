@@ -6,8 +6,6 @@ date: 2022-10-09
 creditLink: https://www.gatsbyjs.org/
 tags:
   - Technical
-  - Tip
-  - JavaScript
   - Gatsby
 abstract: >
   Want to show filenames above code snippets in your Gatsby Markdown files?

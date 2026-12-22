@@ -6,10 +6,7 @@ creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 tags:
   - Technical
-  - Tools
-  - Node.js
-  - JavaScript
-  - Terminal
+  - npm
 abstract: >
   Automatically update all npm packages in your project with a single command using npm-check-updates.
 ---

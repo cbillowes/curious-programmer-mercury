@@ -7,9 +7,7 @@ creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 tags:
   - Technical
-  - Tip
   - npm
-  - JavaScript
 abstract: >
   Want to keep your package.json dependencies sorted alphabetically without installing an extra package?
   Here's a quick npm command to help you do just that.

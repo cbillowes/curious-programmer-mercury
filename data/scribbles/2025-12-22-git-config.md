@@ -8,7 +8,6 @@ creditSource: dribbble.com
 tags:
   - Technical
   - Git
-  - Terminal
 abstract: >
   This is a copy of my Git configuration file.
 ---

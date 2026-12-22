@@ -7,9 +7,7 @@ credit: Vasil Enchev
 creditLink: https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
 tags:
   - Technical
-  - Tip
   - Git
-  - Terminal
 abstract: >
   Need to see what changes you have stashed in Git without applying them?
   Here's a simple command to help you do just that.

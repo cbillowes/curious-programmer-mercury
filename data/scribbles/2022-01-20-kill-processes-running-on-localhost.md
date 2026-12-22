@@ -4,7 +4,6 @@ devTo: https://dev.to/cbillowes/how-to-kill-processes-running-on-localhost-macos
 date: 2022-01-20
 tags:
   - Technical
-  - Tip
   - Terminal
   - MacOS
 abstract: >

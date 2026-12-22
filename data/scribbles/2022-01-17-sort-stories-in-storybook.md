@@ -7,7 +7,6 @@ creditSource: storybook.js.org
 creditLink: https://storybook.js.org/
 tags:
   - Technical
-  - Tip
   - Storybook
   - JavaScript
 abstract: >

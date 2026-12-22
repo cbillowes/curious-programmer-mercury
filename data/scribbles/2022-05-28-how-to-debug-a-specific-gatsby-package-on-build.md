@@ -7,9 +7,8 @@ credit: gatsbyjs
 creditLink: https://www.gatsbyjs.org/
 tags:
   - Technical
-  - Tip
-  - Terminal
   - Gatsby
+  - Logging
 abstract: >
   Need to get verbose logs for a specific Gatsby package during a build?
   Here's a quick snippet on how to do just that.

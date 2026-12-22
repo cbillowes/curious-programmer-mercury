@@ -7,9 +7,8 @@ creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/File:Webpack.svg
 tags:
   - Technical
-  - Node.js
-  - JavaScript
   - Webpack
+  - JavaScript
 abstract: >
   When using Webpack with code splitting, you may see the error 'Loading chunk \d+ failed' in the browser console.
   Here's a quick explanation of why this can happen.

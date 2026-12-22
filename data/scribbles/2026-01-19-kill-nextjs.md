@@ -4,8 +4,8 @@ date: 2026-04-18
 cover: next.png
 tags:
   - Technical
-  - Terminal
   - Next.js
+  - Terminal
 abstract: >
   Do you have an orphaned Next.js dev server holding port 3000 captive? Here's a clean, safe command to kill it and avoid port conflicts.
 ---

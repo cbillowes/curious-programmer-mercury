@@ -7,10 +7,8 @@ creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.sv
 devTo: https://dev.to/cbillowes/how-to-reference-a-local-webpack-npm-package-20g4
 tags:
   - Technical
-  - Tip
-  - Webpack
-  - JavaScript
   - npm
+  - Webpack
 abstract: >
   Not all npm packages have to come from a remote npm registry.
   Here's a quick snippet on how to reference one locally.

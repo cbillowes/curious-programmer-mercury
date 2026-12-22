@@ -6,9 +6,8 @@ credit: gatsbyjs
 creditLink: https://www.gatsbyjs.org/
 tags:
   - Technical
-  - Hack
-  - Terminal
   - Gatsby
+  - Image Optimization
 abstract: >
   If your Gatsby image processing is stalling during development,
   here's a quick hack to help fix it by setting the CPU count.

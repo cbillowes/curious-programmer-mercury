@@ -8,7 +8,7 @@ creditLink: https://en.wikipedia.org/wiki/Clojure
 tags:
   - Technical
   - Clojure
-  - Terminal
+  - Testing
 abstract: >
   You may want to target and run a specific test or set of tests when testing
   your code so that you don't keep executing the entire suite each time you
