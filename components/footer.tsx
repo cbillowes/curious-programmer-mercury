@@ -25,7 +25,7 @@ export function Footer() {
         </Link>
         <p className="my-6 text-gray-500 dark:text-gray-400">
           Curious Programmer
-          <br /> A curious place for a curious mind. Made with ❤️ with Next.js.
+          <br /> A curious place for a curious mind. Made with ❤️ in Mauritius.
         </p>
         <div className="mb-2 flex justify-center gap-2">
           <GitHubButton
@@ -68,14 +68,6 @@ export function Footer() {
               className="mr-4 hover:underline md:mr-6"
             >
               Source code
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://react-icons.github.io/react-icons/"
-              className="mr-4 hover:underline md:mr-6"
-            >
-              React icons
             </a>
           </li>
         </ul>
