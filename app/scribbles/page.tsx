@@ -28,7 +28,7 @@ export default async function ScribblesPage() {
       <Page>
         <Container>
           <PageHeading>Scribbles</PageHeading>
-          <div className="mx-auto max-w-sm px-5 md:max-w-3xl lg:max-w-5xl">
+          <div className="mx-auto max-w-sm md:max-w-3xl">
             {data
               .sort((a, b) => b.number - a.number)
               .map(({ slug, title, number, featured }) => (

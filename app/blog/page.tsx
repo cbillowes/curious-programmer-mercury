@@ -27,7 +27,7 @@ export default async function BlogPage() {
     <Page>
       <Container>
         <PageHeading>Blog</PageHeading>
-        <div className="mx-auto max-w-sm px-5 md:max-w-3xl lg:max-w-5xl">
+        <div className="mx-auto max-w-sm md:max-w-3xl">
           {data
             .sort((a, b) => b.number - a.number)
             .map(({ slug, title, number, featured }) => (
