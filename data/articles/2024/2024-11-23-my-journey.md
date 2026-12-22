@@ -4,11 +4,10 @@ cover: clojure-land.webp
 featured: true
 date: 2024-11-23
 tags:
-  - Continuous Learning
-  - Networking
-  - Comfort Zone
-  - Personal Development
+  - Career
   - Clojure
+  - Continuous Learning
+  - Comfort Zone
 creditSource: ChatGPT
 creditLink: https://chat.openai.com/
 abstract: I went from a .NET comfort zone to Clojure’s minimalist world, embracing challenges and growth. It was humbling yet rewarding—proof that change leads to incredible opportunities.

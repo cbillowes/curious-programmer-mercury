@@ -6,7 +6,9 @@ credit: picsum
 creditLink: https://picsum.photos/1600/800/?image=983
 creditSource: picsum.photos
 tags:
-  - Productivity
+  - Mindset
+  - Culture
+  - Process
 ---
 
 > Just because it's always been done that way, doesn't mean it can't be changed.

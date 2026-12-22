@@ -4,6 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=36"
 date: 2016-06-17 12:02:38 +0200
 tags:
   - Technical
+  - Web Development
 ---
 
 In 2005 Google sampled _(link since removed)_

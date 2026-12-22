@@ -4,11 +4,10 @@ cover: errors.webp
 featured: true
 date: 2024-12-12
 tags:
-  - Communication
-  - Continuous Learning
+  - Technical
   - Problem Solving
   - Mindset
-  - Technical
+  - Communication
 creditSource: GPT-4o
 creditLink: https://chatgpt.com/
 abstract: It is important to know how errors get prioritized and responded to, as well as what steps would be taken to address them effectively while minimizing disruptions.

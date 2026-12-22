@@ -8,7 +8,7 @@ creditSource: picsum.photos
 tags:
   - Relationships
   - Communication
-  - Productivity
+  - Collaboration
 ---
 
 > Do you form relationships with testers? Teaming up with testers from the

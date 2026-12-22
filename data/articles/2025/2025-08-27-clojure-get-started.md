@@ -3,7 +3,9 @@ title: "Getting started with Clojure using the Clojure CLI tools on MacOS"
 cover: clojure-main.webp
 date: 2025-08-27 00:00:00
 tags:
+  - Technical
   - Clojure
+  - Clojure CLI
   - MacOS
 creditSource: ChatGPT-4o
 creditLink: https://chatgpt.com/

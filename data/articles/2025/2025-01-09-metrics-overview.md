@@ -3,11 +3,10 @@ title: "Optimizing Software Delivery: The Power of Metrics and Lean Six Sigma"
 cover: streamline-pipeline.webp
 date: 2025-01-09 00:00:00
 tags:
-  - Mindset
-  - Problem Solving
-  - Technical
-  - Lean Six Sigma
   - Process
+  - Lean Six Sigma
+  - Continuous Improvement
+  - Problem Solving
 creditSource: GPT-4o
 creditLink: https://chatgpt.com/
 ---

@@ -7,7 +7,7 @@ creditLink: https://picsum.photos/1600/800/?image=978
 creditSource: picsum.photos
 tags:
   - Personal Brand
-  - Relationships
+  - Networking
   - Comfort Zone
 ---
 

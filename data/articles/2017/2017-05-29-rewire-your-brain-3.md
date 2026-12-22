@@ -5,7 +5,7 @@ cover: https://picsum.photos/1600/800/?image=891
 date: 2017-05-29 11:16:43 +0200
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > Oliver Goldsmith says that the mind is ever ingenious in making its own distress.

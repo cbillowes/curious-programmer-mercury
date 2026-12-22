@@ -3,10 +3,9 @@ title: The power of belonging can turn chaos into collaboration
 cover: belonging.webp
 date: 2024-10-18
 tags:
-  - Mindset
   - Collaboration
   - Communication
-  - Productivity
+  - Culture
 creditSource: freepik.com
 creditLink: https://www.freepik.com/pikaso/ai-image-generator
 abstract: When people feel connected, they work better together, trust each other, and have a clearer sense of direction.

@@ -3,6 +3,7 @@ title: "Working with Clojure dependencies"
 cover: clojure-deps.webp
 date: 2025-08-28 00:00:00
 tags:
+  - Technical
   - Clojure
   - deps.edn
 creditSource: ChatGPT-4o

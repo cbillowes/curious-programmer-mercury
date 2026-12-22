@@ -5,6 +5,7 @@ cover: chrome-devtools-emulation.png
 credit: screenshot
 tags:
   - Technical
+  - Chrome
   - Chrome DevTools
 ---
 

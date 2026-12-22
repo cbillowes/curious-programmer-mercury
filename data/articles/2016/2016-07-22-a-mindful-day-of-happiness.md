@@ -4,7 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=646"
 date: 2016-07-22 21:54:15 +0200
 tags:
   - Mindset
-  - Time Management
+  - Mental Health
 ---
 
 > Everything I did today was done with intent and slower than usual. I was

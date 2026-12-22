@@ -8,6 +8,7 @@ creditSource: unsplash
 tags:
   - Technical
   - Continuous Delivery
+  - Process
 ---
 
 > Successful features are in small bite-sized chunks that are released iteratively and regularly

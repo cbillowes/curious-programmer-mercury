@@ -3,7 +3,8 @@ title: "Streamline operations communication"
 cover: "https://picsum.photos/1600/800/?image=119"
 date: 2016-06-30 22:36:38 +0200
 tags:
-  - Productivity
+  - Communication
+  - Process
 ---
 
 > Get the support you need to make the product and operating the product

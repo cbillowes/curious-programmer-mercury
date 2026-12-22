@@ -3,6 +3,7 @@ title: "Migrated to Jekyll"
 cover: "https://picsum.photos/1600/800/?image=532"
 date: 2015-08-03
 tags:
+  - Technical
   - WordPress
   - Jekyll
   - Static Site Generator

@@ -18,7 +18,7 @@ const articles = defineCollection({
     date: z.string(),
     abstract: z.string().optional(),
     summary: z.string().optional(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string()).max(5).optional(),
     featured: z.boolean().optional(),
     content: z.string(),
   }),

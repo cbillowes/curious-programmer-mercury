@@ -4,11 +4,9 @@ cover: good-enough.webp
 featured: true
 date: 2024-10-11
 tags:
+  - Mindset
   - Comfort Zone
   - Personal Development
-  - Mindset
-  - Productivity
-  - Communication
 creditSource: DALL-E
 creditLink: https://chatgpt.com/
 abstract: Overcoming imposter syndrome as a software engineer and team lead. Learn how to reframe self-doubt, lead with confidence, and grow beyond your fears.

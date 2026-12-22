@@ -5,7 +5,7 @@ date: 2017-06-27 18:05:39 +0200
 cover: https://picsum.photos/1600/800/?image=800
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > Germany Kent says that it's a funny thing about life, once you begin to take

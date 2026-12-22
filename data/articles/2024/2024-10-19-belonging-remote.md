@@ -3,10 +3,9 @@ title: Belonging in remote teams - Overcoming obstacles and building connections
 cover: belonging-challenges.webp
 date: 2024-10-19
 tags:
-  - Mindset
   - Collaboration
   - Communication
-  - Productivity
+  - Culture
 creditSource: freepik.com
 creditLink: https://www.freepik.com/pikaso/ai-image-generator
 abstract: It’s all about fostering openness, using the right tools, creating team rituals, and—most importantly—giving a real damn about the work and the people doing it.

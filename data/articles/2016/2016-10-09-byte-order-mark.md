@@ -4,6 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=8"
 date: 2016-10-09 14:28:00 +0200
 tags:
   - Technical
+  - Web Development
 ---
 
 > The byte order mark or BOM is an invisible Unicode magic number that can be

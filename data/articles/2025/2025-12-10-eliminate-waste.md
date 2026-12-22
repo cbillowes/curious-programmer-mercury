@@ -4,12 +4,11 @@ cover: eliminate-waste.webp
 date: 2025-12-10 00:00:00
 featured: true
 tags:
-  - Mindset
-  - Productivity
-  - Process
-  - Continuous Learning
-  - Systems Thinking
   - Lean
+  - Process
+  - Productivity
+  - Continuous Improvement
+  - Systems Thinking
 creditSource: Freepik AI
 creditLink: https://www.freepik.com/
 abstract: >

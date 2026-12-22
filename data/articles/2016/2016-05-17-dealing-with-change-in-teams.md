@@ -6,7 +6,7 @@ category: "tech"
 tags:
   - Mindset
   - Relationships
-  - Productivity
+  - Culture
 ---
 
 > It's sad when people leave because bonds are formed but we can't stay in the

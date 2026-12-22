@@ -8,7 +8,6 @@ creditSource: dribbble.com
 tags:
   - Technical
   - Git
-  - Terminal
   - Cheat Sheet
 ---
 

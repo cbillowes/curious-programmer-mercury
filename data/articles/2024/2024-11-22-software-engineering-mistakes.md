@@ -8,7 +8,6 @@ tags:
   - Collaboration
   - Communication
   - Productivity
-  - Leadership
 creditSource: Freepik
 creditLink: https://www.freepik.com/pikaso/ai-image-generator
 abstract: To thrive, focus on clear decision-making, sustainable workloads, consistent practices, and empowering team members.

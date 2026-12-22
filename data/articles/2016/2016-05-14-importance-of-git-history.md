@@ -7,6 +7,7 @@ creditLink: https://dribbble.com/shots/4037272-Git-monster-illustration/attachme
 creditSource: dribbble.com
 tags:
   - Technical
+  - Git
 ---
 
 > Version control is like time travel for source code. If commits are monolithic

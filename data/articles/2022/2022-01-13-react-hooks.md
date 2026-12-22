@@ -9,7 +9,6 @@ tags:
   - Storybook
   - React
   - JavaScript
-  - dev.to
 ---
 
 > Originally posted on [dev.to][dev.to]

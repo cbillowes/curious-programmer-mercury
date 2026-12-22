@@ -4,6 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=633"
 date: 2016-06-03 21:23:59 +0200
 tags:
   - Comfort Zone
+  - Communication
 ---
 
 > Fears sabotage our success and impede improvements we can make.

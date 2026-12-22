@@ -5,6 +5,7 @@ cover: https://picsum.photos/1600/800/?image=770
 date: 2016-05-30 20:37:06 +0200
 tags:
   - Mindset
+  - Personal Development
 ---
 
 > "We only grow when we are doing things that makes us uncomfortable." by

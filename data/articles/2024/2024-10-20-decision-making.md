@@ -4,10 +4,9 @@ cover: decision-making.webp
 featured: true
 date: 2024-10-20
 tags:
-  - Mindset
   - Collaboration
   - Communication
-  - Productivity
+  - Problem Solving
 creditSource: freepik.com
 creditLink: https://www.freepik.com/pikaso/ai-image-generator
 abstract: When decision making is clear and intent-based, it builds trust, empowers the team, and keeps things moving forward with purpose. Plus, it spares us all from that dreaded decision boomerang.

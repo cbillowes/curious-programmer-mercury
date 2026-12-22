@@ -3,7 +3,8 @@ title: "Behind the Scenes: My Blog"
 date: 2018-08-28 05:20:00 +0200
 tags:
   - Technical
-  - Personal Brand
+  - Jekyll
+  - Static Site Generator
 ---
 
 I developed **corporate** programmer using a Ruby-based static-site generator called [Jekyll](https://jekyllrb.com/). It transforms Markdown, [Liquid](https://github.com/Shopify/liquid/wiki), HTML and CSS to a static website so that no is database required.

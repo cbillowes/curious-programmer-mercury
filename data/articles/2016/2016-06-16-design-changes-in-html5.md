@@ -4,6 +4,7 @@ date: 2016-06-16 10:00:00 +0200
 cover: "https://picsum.photos/1600/800/?image=20"
 tags:
   - Technical
+  - Web Development
 ---
 
 Elements, attributes, and attribute values are semantic according to the

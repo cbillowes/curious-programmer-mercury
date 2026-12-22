@@ -3,12 +3,10 @@ title: "My journey to self mastery"
 cover: self-mastery.webp
 date: 2026-05-11 00:00:00
 tags:
-  - Mindset
-  - Productivity
   - Personal Development
-  - Personal Growth
-  - Performance
+  - Mindset
   - Mental Health
+  - Productivity
 creditSource: Magnific
 creditLink: https://www.magnific.com/
 abstract: >

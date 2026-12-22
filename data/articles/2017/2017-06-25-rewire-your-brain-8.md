@@ -5,7 +5,7 @@ date: 2017-06-28 19:05:39 +0200
 cover: https://picsum.photos/1600/800/?image=903
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > Page 172 of the book Rewire: Changing Your Brain to Break Bad Habits,

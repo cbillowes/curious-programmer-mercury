@@ -5,7 +5,7 @@ cover: gatsby.png
 tags:
   - Technical
   - Gatsby
-  - dev.to
+  - Logging
 ---
 
 > Originally posted on [dev.to][dev.to]

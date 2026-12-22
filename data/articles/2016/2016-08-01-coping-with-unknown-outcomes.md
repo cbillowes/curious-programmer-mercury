@@ -4,6 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=639"
 date: 2016-08-01 20:54:23 +0200
 tags:
   - Mindset
+  - Mental Health
 ---
 
 > "I am an old man and I have known a great many troubles, but most of them

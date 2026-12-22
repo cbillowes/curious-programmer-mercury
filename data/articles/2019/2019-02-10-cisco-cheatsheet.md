@@ -7,8 +7,8 @@ creditLink: https://wallpapercave.com/w/wp4434765
 creditSource: WallpaperCave
 tags:
   - Technical
-  - Terminal
   - Cisco
+  - Security
   - Cheat Sheet
 ---
 

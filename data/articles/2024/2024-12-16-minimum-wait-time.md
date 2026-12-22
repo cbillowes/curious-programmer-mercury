@@ -6,7 +6,6 @@ tags:
   - Technical
   - Algorithms
   - Problem Solving
-  - Continuous Learning
 creditSource: GPT-4o
 creditLink: https://chatgpt.com/
 ---

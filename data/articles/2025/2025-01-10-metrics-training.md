@@ -3,11 +3,10 @@ title: "The Power of Metrics and Lean Six Sigma in the Training Phase"
 cover: training.webp
 date: 2025-01-18 00:00:00
 tags:
-  - Mindset
-  - Problem Solving
-  - Technical
-  - Lean Six Sigma
   - Process
+  - Lean Six Sigma
+  - Continuous Improvement
+  - Problem Solving
 creditSource: GPT-4o
 creditLink: https://chatgpt.com/
 ---

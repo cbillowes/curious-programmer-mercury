@@ -5,7 +5,7 @@ date: 2017-06-26 19:05:39 +0200
 cover: https://picsum.photos/1600/800/?image=821
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > Lara Boyd challenges us by asking how do we learn? And why does some of

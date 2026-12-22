@@ -7,7 +7,6 @@ creditLink: https://en.wikipedia.org/wiki/Algorithm#/media/File:Diagram_for_the_
 tags:
   - Technical
   - Algorithms
-  - Arrays
   - Coding Challenges
   - Interviews
 ---

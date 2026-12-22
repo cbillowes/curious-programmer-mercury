@@ -4,6 +4,7 @@ date: 2019-02-03 05:00:00 +0200
 tags:
   - Technical
   - Linux
+  - Terminal
 ---
 
 Mosh - the mobile shell. This remote terminal let's you roam

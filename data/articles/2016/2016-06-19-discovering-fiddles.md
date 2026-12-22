@@ -4,7 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=527"
 date: 2016-06-19 19:13:00 +0200
 tags:
   - Technical
-  - Productivity
+  - Web Development
 ---
 
 If you are new to fiddles, it's an online code playground that let's you

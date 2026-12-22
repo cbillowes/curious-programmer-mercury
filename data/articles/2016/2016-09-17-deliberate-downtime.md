@@ -3,8 +3,8 @@ title: "Deliberate downtime"
 cover: "https://picsum.photos/1600/800/?image=777"
 date: 2016-09-17 12:03:33 +0200
 tags:
-  - Mindset
   - Productivity
+  - Mental Health
 ---
 
 > "Do you really squeeze more productivity out of yourself by powering through

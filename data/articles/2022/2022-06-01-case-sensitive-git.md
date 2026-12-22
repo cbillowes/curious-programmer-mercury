@@ -6,8 +6,6 @@ credit: Vasil Enchev
 creditLink: https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
 tags:
   - Technical
-  - React
-  - JavaScript
   - Git
 ---
 

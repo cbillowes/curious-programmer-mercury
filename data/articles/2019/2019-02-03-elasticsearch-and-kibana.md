@@ -4,9 +4,8 @@ date: 2019-02-05 06:00:00 +0200
 cover: kibana.jpg
 tags:
   - Technical
-  - Terminal
-  - Kibana
   - Elasticsearch
+  - Kibana
 ---
 
 An NRT (near-realtime) search platform. It's about a one second delay

@@ -3,11 +3,10 @@ title: Building stronger remote teams with emotional intelligence
 cover: emotional-intelligence.webp
 date: 2024-10-09
 tags:
-  - Management
   - Leadership
-  - Mindset
+  - Management
   - Communication
-  - Personal Development
+  - Collaboration
 creditSource: ChatGPT
 creditLink: https://chatgpt.com/
 abstract: Emotional intelligence fosters trust, communication, and collaboration in remote tech teams, helping overcome challenges like time zones, isolation, and cultural differences.

@@ -4,9 +4,8 @@ cover: "https://picsum.photos/1600/800/?image=1011"
 date: 2016-05-26 22:21:22 +0200
 category: "tech"
 tags:
-  - Comfort Zone
-  - Productivity
   - Mindset
+  - Comfort Zone
 ---
 
 > Do you remember how excited you were when you wrote your first program? It's easy to

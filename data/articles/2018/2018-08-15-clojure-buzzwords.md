@@ -4,8 +4,8 @@ cover: "clojure.jpg"
 date: 2018-08-15 20:15:00 +0200
 tags:
   - Technical
-  - Comfort Zone
   - Clojure
+  - Continuous Learning
 ---
 
 When I first started with Clojure, my mind was foggy and filled with a swarm of buzzwords. There were tools, plugins, libraries, patterns and frameworks with names that were all new to me. This is a blog post of all the buzzwords that I am learning.

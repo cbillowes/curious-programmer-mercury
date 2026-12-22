@@ -4,6 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=526"
 date: 2016-06-18 13:26:44 +0200
 tags:
   - Technical
+  - Web Development
 ---
 
 The HTML5 specification has introduced more elements to aid us with

@@ -5,7 +5,7 @@ cover: https://picsum.photos/1600/800/?image=881
 date: 2017-05-25 20:03:54 +0200
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > Dr. Hilary Stokes says that we have trillions of brain cells, resulting in

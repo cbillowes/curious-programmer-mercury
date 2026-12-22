@@ -9,6 +9,7 @@ creditSource: gatsbyjs.org
 tags:
   - Technical
   - Gatsby
+  - npm
 ---
 
 I created my first npm package - EVER! :tada: It's a Gatsby [source][1] and [transformer remark][2] plugin

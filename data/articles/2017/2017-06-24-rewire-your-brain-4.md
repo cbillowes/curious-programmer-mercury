@@ -5,7 +5,7 @@ cover: https://picsum.photos/1600/800/?image=889
 date: 2017-06-24 20:35:14 +0200
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > Virginia Satir says that you have learned what you have learned very well.

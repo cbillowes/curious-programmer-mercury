@@ -5,7 +5,7 @@ cover: "https://picsum.photos/1600/800/?image=883"
 date: 2017-05-22 20:03:54 +0200
 tags:
   - Mindset
-  - Productivity
+  - Mental Health
 ---
 
 > John Medina said, "what you do and learn in life physically changes what your
