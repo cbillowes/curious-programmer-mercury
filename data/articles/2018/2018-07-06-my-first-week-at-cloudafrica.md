@@ -1,7 +1,9 @@
 ---
 title: "My First Week at CloudAfrica"
-cover: "https://picsum.photos/1600/800/?image=1056"
+cover: workplace.png
 date: 2018-07-06 23:32:00 +0200
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Career
   - Comfort Zone
@@ -26,7 +28,7 @@ After a while I needed a change in technology. I started dabbling in Linux and w
 
 <div style="text-align:center;margin:30px;">
     <a href="https://www.cloudafrica.net/" target="_blank" nofollow>
-        <img src="/images/cloud-africa.svg" style="width:400px" />
+        <img src="/logos/cloudafrica.webp" style="width:400px" />
     </a>
 </div>
 
