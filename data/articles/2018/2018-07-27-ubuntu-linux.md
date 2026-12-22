@@ -1,7 +1,8 @@
 ---
 title: "Learning Linux"
-cover: "bionic-beaver.png"
-credit: Ubuntu 18.04 LTS
+cover: "linux.webp"
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 date: "2018-07-27 07:00"
 tags:
   - Linux
@@ -39,7 +40,11 @@ sudo apt update
 sudo apt install tree
 ```
 
-!["Displays an indented directory tree, in color"](tree.png)
+![](./tree.png)
+
+```footnote
+Displays an indented directory tree, in color.
+```
 
 ---
 
@@ -88,7 +93,11 @@ Linux oxygen 4.15.0-29-generic #31-Ubuntu SMP Tue Jul 17 15:39:52 UTC 2018 x86_6
 
 **htop** - its like **top** but hotter. It shows you processes. Interact with them by scrolling through them or selecting them. You can sort, tag, untag, trace, kill. [Options](https://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/)! It comes with options!
 
-!["Interactive process viewer"](htop.png)
+![](./htop.png)
+
+```footnote
+Interactive process viewer.
+```
 
 ---
 
