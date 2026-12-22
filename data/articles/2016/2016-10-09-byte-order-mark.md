@@ -1,6 +1,6 @@
 ---
 title: Byte Order Mark
-cover: bom.jpg
+cover: bom.png
 date: 2016-10-09 14:28:00 +0200
 tags:
   - Unicode
