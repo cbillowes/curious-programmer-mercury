@@ -215,9 +215,7 @@ body {
 }
 
 #article .paragraph,
-#article p,
-#article td,
-#article th {
+#article p {
   @apply mb-8 text-lg leading-9 font-light;
 }
 
@@ -229,22 +227,28 @@ body {
   @apply mb-0.5 text-lg leading-9 font-light;
 }
 
-#article table {
-  @apply mb-6 w-full border-l border-pink-600;
-}
-
 #article th {
-  @apply bg-pink-600 text-left font-bold text-white;
+  @apply border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-400;
 }
 
-#article th,
 #article td {
-  @apply border-r border-b border-pink-600 px-1 py-2 transition-colors duration-300 ease-in-out;
+  @apply border-b border-gray-100 px-4 py-3 align-top text-base leading-7 font-light dark:border-gray-800;
 }
 
-#article th:hover,
-#article td:hover {
-  @apply bg-pink-600 text-white;
+#article td:first-child {
+  @apply font-normal;
+}
+
+#article tbody tr {
+  @apply transition-colors duration-200;
+}
+
+#article tbody tr:hover {
+  @apply bg-gray-50 dark:bg-gray-800/40;
+}
+
+#article tbody tr:last-child td {
+  @apply border-b-0;
 }
 
 #article a {

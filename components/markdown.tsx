@@ -13,6 +13,7 @@ import { CodeBlock, CodeInline } from "@/components/code-block";
 import { GifPlayer } from "@/components/gif-player";
 import { getHeadingId, HeadingLink } from "@/components/heading-link";
 import { Link } from "@/components/link";
+import { Table } from "@/components/table";
 
 function YouTubeEmbed({ url }: { url: string }) {
   // Extract video ID from various YouTube URL formats
@@ -119,11 +120,7 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
             <img className="mx-auto my-4 max-w-full rounded-lg" alt={alt ?? ""} src={imageUrl} />
           );
         },
-        table: ({ children }) => (
-          <div className="my-4 max-w-sm overflow-x-auto md:max-w-3xl lg:max-w-5xl">
-            <table className="w-full border-collapse md:table">{children}</table>
-          </div>
-        ),
+        table: ({ children }) => <Table>{children}</Table>,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         code: ({ inline, className, children }: any) => {
           if (typeof children === "string") {

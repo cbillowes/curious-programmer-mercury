@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
 import { PageHeading } from "@/components/page-heading";
+import { Table } from "@/components/table";
 
 export async function generateMetadata() {
   return getPageMetadata({
@@ -39,7 +40,7 @@ export default function PrivacyPage() {
           <p>By using this website, you agree to this policy.</p>
           <h2>Services</h2>
           <p>The website relies on these third-party services:</p>
-          <table>
+          <Table>
             <thead>
               <tr>
                 <th>Service</th>
@@ -68,7 +69,7 @@ export default function PrivacyPage() {
                 <td>Embedded videos</td>
               </tr>
             </tbody>
-          </table>
+          </Table>
           <h2>Information I collect</h2>
           <h3>Information you offer</h3>
           <p>
