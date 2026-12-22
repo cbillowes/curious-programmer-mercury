@@ -1,21 +1,12 @@
-import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import sharp from "sharp";
 
 const fromPath = process.argv[2];
 const quality = parseInt(process.argv[3]) || 80;
-const MAX_WIDTH = 2500;
+// Hero images are made at 2560×1300; anything wider is scaled down to this.
+const MAX_WIDTH = 2560;
 const SUPPORTED = new Set([".webp", ".gif", ".png", ".jpg", ".jpeg"]);
-
-function isTrackedByGit(filename) {
-  try {
-    execSync(`git ls-files --error-unmatch "${filename}"`, { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 async function processImage(filename) {
   const ext = path.extname(filename).toLowerCase();
@@ -24,10 +15,6 @@ async function processImage(filename) {
 
   const webpOut = path.join(dir, `${basename}.webp`);
   const jpgOut = path.join(dir, `${basename}.jpg`);
-
-  if (isTrackedByGit(filename)) {
-    return;
-  }
 
   const needsWebp = webpOut !== filename && !fs.existsSync(webpOut);
   const needsJpg = jpgOut !== filename && !fs.existsSync(jpgOut);
