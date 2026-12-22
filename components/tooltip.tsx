@@ -80,6 +80,9 @@ export function Tooltip({
         style={{ transform: `translateX(calc(-50% + ${position.shift}px))` }}
         className={cn(
           "absolute left-1/2 z-10 inline-block w-max max-w-[calc(100vw-16px)] rounded-lg px-3 py-2 text-sm font-medium shadow-sm",
+          // Reset type styles the tooltip would otherwise inherit from its
+          // trigger, such as a heading's tight tracking.
+          "text-left leading-normal tracking-normal whitespace-normal normal-case not-italic",
           "bg-gray-900 text-white transition-opacity duration-300 dark:bg-gray-700",
           isTop ? "bottom-full mb-2" : "top-full mt-2",
           !open && "invisible opacity-0",
