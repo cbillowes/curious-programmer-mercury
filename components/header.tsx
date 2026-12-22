@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, Ref, useLayoutEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { getGroup, sidebarItems } from "@/data/sidebar";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import { useThemeMode } from "@/hooks/use-theme-mode";
@@ -12,25 +13,36 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/components/link";
 import { Search } from "@/components/search";
 
+// Top-level links also stay active on their subpages, e.g. /resume/<slug>.
+// Links in a dropdown only match exactly, so /blog/2024 does not also light up "All".
+function isActive(active: string, to: string, includeSubpages: boolean) {
+  if (active === to) return true;
+  return includeSubpages && to !== "/" && active.startsWith(`${to}/`);
+}
+
 function MenuItemLink({
   active,
   to,
   icon,
   name,
   className,
+  includeSubpages = false,
 }: {
   active: string;
   to: string;
   name: string;
   icon?: ReactNode;
   className?: string;
+  includeSubpages?: boolean;
 }) {
+  const current = isActive(active, to, includeSubpages);
   return (
     <Link
       href={to}
+      aria-current={current ? "page" : undefined}
       className={cn(
         "group space-2 mx-2 flex w-[255px] items-center gap-2 rounded-lg px-4 py-2 text-base text-gray-900 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-900",
-        active === to &&
+        current &&
           "bg-primary-600 text-primary-200 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500",
         className,
       )}
@@ -137,7 +149,8 @@ const widths = {
 export type HeaderWidth = keyof typeof widths;
 
 export function Header({ width = "wide" }: { width?: HeaderWidth }) {
-  const active = typeof window !== "undefined" ? window.location.pathname : "";
+  // Known on the server too, so the current page is highlighted in the prerendered HTML.
+  const active = usePathname();
   const sidebar = typeof window !== "undefined" && localStorage.getItem("sidebar");
   const [isSidebarOpen, setIsSidebarOpen] = useState(sidebar === "open");
   const { mode, toggleMode } = useThemeMode();
@@ -219,7 +232,7 @@ export function Header({ width = "wide" }: { width?: HeaderWidth }) {
               return (
                 <li key={rest.name} className="relative">
                   {items.length === 0 && (
-                    <MenuItemLink {...rest} active={active} to={rest.to ?? ""} />
+                    <MenuItemLink {...rest} active={active} to={rest.to ?? ""} includeSubpages />
                   )}
                   {items.length > 0 && <MenuItemDropdown {...rest} active={active} items={items} />}
                 </li>
