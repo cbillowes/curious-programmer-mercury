@@ -94,7 +94,7 @@ https://picsum.photos/1600/800/?image=633
 https://picsum.photos/1600/800/?image=628
 
 # data/articles/2016/2016-06-09-simulating-mobile-devices-in-chrome.md
-/hero/emulation.jpg
+/hero/emulation.png
 /articles/device-toggle.png
 /articles/viewport-controls.jpg
 /articles/emulated-devices.jpg
@@ -167,9 +167,9 @@ https://picsum.photos/1600/800/?image=528
 /hero/default-01.jpg
 
 # data/articles/2016/2016-10-09-byte-order-mark.md
-https://picsum.photos/1600/800/?image=8
-/static/gifs/endianness.gif
-/static/gifs/bom.gif
+/hero/bom.png
+/articles/endianness.gif
+/articles/bom.gif
 
 # data/articles/2016/2016-11-13-the-imposter-within.md
 https://picsum.photos/1600/800/?image=680
@@ -238,8 +238,8 @@ https://picsum.photos/1600/800/?image=1074
 https://picsum.photos/1600/800/?image=1071
 
 # data/articles/2018/2018-07-06-my-first-week-at-cloudafrica.md
-https://picsum.photos/1600/800/?image=1056
-/images/cloud-africa.svg
+/hero/workplace.png
+/logos/cloudafrica.webp
 
 # data/articles/2018/2018-07-07-my-nomadic-lifestyle.md
 https://picsum.photos/1600/800/?image=1047
@@ -249,7 +249,7 @@ https://picsum.photos/1600/800/?image=1047
 https://wiki.pine64.org/images/7/77/ROCK64_sideimg.jpg
 
 # data/articles/2018/2018-07-22-chrome-devtools.md
-/hero/default-01.jpg
+/hero/chrome-devtools.png
 /articles/chrome-devtools-whats-new.gif
 /articles/chrome-devtools-whats-new-still.png
 /articles/chrome-devtools-color-picker.gif
@@ -258,20 +258,20 @@ https://wiki.pine64.org/images/7/77/ROCK64_sideimg.jpg
 /articles/chrome-devtools-snippets-still.png
 /articles/chrome-devtools-screenshot.gif
 /articles/chrome-devtools-screenshot-still.png
-/blog/search-post.png
-/blog/shortcuts.png
-/blog/meme.png
+/articles/search-post.png
+/articles/shortcuts.png
+/articles/meme.png
 
 # data/articles/2018/2018-07-27-iterative-design.md
 https://picsum.photos/1600/800/?image=1082
 
 # data/articles/2018/2018-07-27-ubuntu-linux.md
-/hero/bionic-beaver.png
-/blog/tree.png
-/blog/htop.png
+/hero/linux.webp
+/articles/tree.png
+/articles/htop.png
 
 # data/articles/2018/2018-08-15-clojure-buzzwords.md
-/hero/clojure.jpg
+/hero/clojure.png
 https://circleci.com/gh/technomancy/leiningen.svg?style=svg
 https://img.shields.io/badge/License-EPL%201.0-red.svg
 https://clojars.org/reagent/latest-version.svg
@@ -313,26 +313,26 @@ https://img.shields.io/badge/License-GPL%20v3-blue.svg
 https://flaviocopes.com/netlify/banner.png
 
 # data/articles/2018/2018-09-06-datomic-cheat-sheet-series-getting-started.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/articles/2018/2018-09-15-datomic-cheat-sheet-series-queries-part-1.md
-/hero/clojure.jpg
+/hero/clojure.png
 https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.png
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-2.md
-/hero/clojure.jpg
+/hero/clojure.png
 https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.png
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-3.md
-/hero/clojure.jpg
+/hero/clojure.png
 https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.png
 
 # data/articles/2018/2018-09-20-datomic-cheat-sheet-series-queries-part-4.md
-/hero/clojure.jpg
+/hero/clojure.png
 https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.png
 
 # data/articles/2018/2018-10-18-datomic-cheat-sheet-series-queries-part-5.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/articles/2018/2018-10-20-setting-up-my-environment-in-fedora-apps.md
 /hero/default-01.jpg
@@ -407,7 +407,7 @@ https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.pn
 /hero/curious.jpg
 
 # data/articles/2019/2019-04-17-create-clojure-api.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/articles/2019/2019-08-29-silver-searcher.md
 /hero/default-01.jpg
@@ -451,7 +451,7 @@ https://raw.githubusercontent.com/Datomic/mbrainz-sample/master/relationships.pn
 /hero/dev-rant.png
 
 # data/articles/2021/2021-11-17-clojurescript-app-from-scratch.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/articles/2021/2021-11-20-clojurescript-tailwindcss.md
 /hero/clojure-tailwindcss.jpg
@@ -808,16 +808,16 @@ https://res.cloudinary.com/practicaldev/image/fetch/s--XDcon--I--/c_limit%2Cf_au
 /hero/webpack.png
 
 # data/scribbles/2022-06-21-how-to-unmap-a-var-from-clojure-ns.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/scribbles/2022-07-22-edit-content-from-browser.md
 /hero/default-01.jpg
 
 # data/scribbles/2022-08-08-run-single-clojure-test.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/scribbles/2022-08-22-clojure.walk-postwalk.md
-/hero/clojure.jpg
+/hero/clojure.png
 
 # data/scribbles/2022-09-06-loading-chunk-failed.md
 /hero/webpack.png
