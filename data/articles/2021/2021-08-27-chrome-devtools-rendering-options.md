@@ -2,7 +2,8 @@
 title: Emulating rendering options in Chrome DevTools
 date: 2021-08-27 18:00:00 +0400
 cover: chrome-devtools-emulation.png
-credit: screenshot
+credit: ChatGPT
+creditLink: https://chatgpt.com/
 tags:
   - Chrome
   - Chrome DevTools
@@ -17,7 +18,10 @@ icon and click on **Rendering**. A new bottom split tab should open which should
 like :point_down:
 
 ![Rendering tab](./chrome-devtools-emulation-screenshot.png)
-_An example of the contents in the Rendering tab which is displayed after you click on More tools > Rendering_
+
+```footnote
+An example of the contents in the Rendering tab which is displayed after you click on More tools > Rendering
+```
 
 ## Print vs Screen media
 
