@@ -5,7 +5,6 @@ index: true
 date: 2022-10-20
 modified: 2022-11-01
 tags:
-  - Technical
   - Jamstack
   - Netlify
   - Astra DB

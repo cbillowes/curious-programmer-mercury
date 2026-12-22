@@ -47,7 +47,6 @@ const tags = [
     description:
       "Core concepts and thinking skills that underpin good software engineering, regardless of language or framework.",
     tags: [
-      "Technical",
       "Problem Solving",
       "Algorithms",
       "Systems Thinking",

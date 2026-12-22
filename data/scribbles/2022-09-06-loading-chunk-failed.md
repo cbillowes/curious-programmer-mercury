@@ -6,7 +6,6 @@ cover: webpack.png
 creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/File:Webpack.svg
 tags:
-  - Technical
   - Webpack
   - JavaScript
 abstract: >

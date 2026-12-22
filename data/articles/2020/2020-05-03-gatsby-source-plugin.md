@@ -7,7 +7,6 @@ credit: gatsbyjs
 creditLink: https://www.gatsbyjs.org/
 creditSource: gatsbyjs.org
 tags:
-  - Technical
   - Gatsby
   - npm
 ---

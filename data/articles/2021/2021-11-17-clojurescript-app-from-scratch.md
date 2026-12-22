@@ -6,7 +6,6 @@ credit: Tom & Rich Hickey
 creditLink: https://en.wikipedia.org/wiki/Clojure
 creditSource: wikipedia
 tags:
-  - Technical
   - ClojureScript
   - Clojure CLI
   - Reagent

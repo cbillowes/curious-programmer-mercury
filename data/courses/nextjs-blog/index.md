@@ -4,7 +4,6 @@ slug: nextjs-blog
 index: true
 date: 2025-11-30
 tags:
-  - Technical
   - Next.js
   - Content Collections
   - Stack Auth

@@ -4,7 +4,6 @@ cover: clojure-jump.webp
 featured: true
 date: 2024-11-24
 tags:
-  - Technical
   - Clojure
 creditSource: FreePik
 creditLink: https://www.freepik.com/pikaso/ai-image-generator

@@ -5,7 +5,6 @@ creditSource: Photopea
 date: 2025-12-08
 creditLink: https://www.photopea.com/
 tags:
-  - Technical
   - Image Editing
   - Photopea
 abstract: >

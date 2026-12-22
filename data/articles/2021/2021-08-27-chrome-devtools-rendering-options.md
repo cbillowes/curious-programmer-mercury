@@ -4,7 +4,6 @@ date: 2021-08-27 18:00:00 +0400
 cover: chrome-devtools-emulation.png
 credit: screenshot
 tags:
-  - Technical
   - Chrome
   - Chrome DevTools
 ---

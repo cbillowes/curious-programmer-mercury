@@ -2,7 +2,6 @@
 title: "Setting up Solr on Nginx with Let's Encrypt"
 date: 2018-12-16 08:30:00 +0200
 tags:
-  - Technical
   - Solr
   - Nginx
   - Let's Encrypt

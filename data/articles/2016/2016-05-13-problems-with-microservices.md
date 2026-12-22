@@ -4,7 +4,7 @@ cover: "https://picsum.photos/1600/800/?image=1078"
 date: 2016-05-13 23:10:19 +0200
 category: "tech"
 tags:
-  - Technical
+  - Systems Thinking
 ---
 
 > After an interesting debate, I decided to explore some of the problems that

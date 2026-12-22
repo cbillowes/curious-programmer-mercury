@@ -4,7 +4,6 @@ slug: migrage-my-search-from-solr-to-elasticsearch
 date: 2019-02-05 06:00:00 +0200
 cover: elastic.jpg
 tags:
-  - Technical
   - Elasticsearch
   - Solr
 ---

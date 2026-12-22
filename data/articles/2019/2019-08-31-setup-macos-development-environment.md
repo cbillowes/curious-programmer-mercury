@@ -6,7 +6,6 @@ credit: Jessy Smith
 creditLink: https://unsplash.com/photos/zFOm6KzA-7g
 creditSource: unsplash
 tags:
-  - Technical
   - MacOS
 ---
 

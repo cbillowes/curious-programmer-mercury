@@ -3,7 +3,6 @@ title: How can I deploy a ClojureScript web app to Google Firebase with GitHub A
 date: 2021-11-22 05:00 +0400
 cover: clojure-firebase.jpg
 tags:
-  - Technical
   - ClojureScript
   - Google Firebase
 ---

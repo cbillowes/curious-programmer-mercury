@@ -6,7 +6,6 @@ cover: git.png
 credit: Vasil Enchev
 creditLink: https://dribbble.com/shots/4037272-Git-monster-illustration/attachments/925202
 tags:
-  - Technical
   - Git
 abstract: >
   Need to see what changes you have stashed in Git without applying them?

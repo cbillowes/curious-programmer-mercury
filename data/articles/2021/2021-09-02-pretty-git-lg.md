@@ -6,7 +6,6 @@ credit: Slipp D. Thompson
 creditSource: StackOverflow
 creditLink: https://stackoverflow.com/questions/1057564/pretty-git-branch-graphs
 tags:
-  - Technical
   - Git
 ---
 

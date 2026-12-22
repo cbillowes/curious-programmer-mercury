@@ -6,7 +6,6 @@ cover: clojure.jpg
 credit: Tom & Rich Hickey
 creditLink: https://en.wikipedia.org/wiki/Clojure
 tags:
-  - Technical
   - Clojure
   - Testing
 abstract: >

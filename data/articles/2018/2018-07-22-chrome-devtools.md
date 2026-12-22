@@ -2,7 +2,6 @@
 title: "A Trilogy About the Chrome DevTools in Many Parts"
 date: "2018-07-22"
 tags:
-  - Technical
   - Chrome
   - Chrome DevTools
 ---

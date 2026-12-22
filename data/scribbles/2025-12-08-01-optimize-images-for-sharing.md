@@ -5,7 +5,6 @@ creditSource: Wikipedia
 date: 2025-12-08
 creditLink: https://www.freepik.com/pikaso/ai-image-generator
 tags:
-  - Technical
   - Image Optimization
   - Node.js
   - Next.js

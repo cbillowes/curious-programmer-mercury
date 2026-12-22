@@ -5,7 +5,6 @@ index: true
 date: 2022-11-02
 modified: 2022-11-14
 tags:
-  - Technical
   - React
   - MongoDB
   - Google Firebase Auth

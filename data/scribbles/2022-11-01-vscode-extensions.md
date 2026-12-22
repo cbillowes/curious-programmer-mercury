@@ -5,7 +5,6 @@ creditSource: Wikipedia
 date: 2022-11-01
 creditLink: https://commons.wikimedia.org/wiki/File:Visual_Studio_Code_1.35_icon.svg
 tags:
-  - Technical
   - VS Code
   - Extensions
   - Productivity

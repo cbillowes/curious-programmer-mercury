@@ -2,7 +2,6 @@
 title: "A Service Has Gone Rogue. How Do I Manage It?"
 date: 2019-01-08 06:46:00 +0200
 tags:
-  - Technical
   - Linux
   - Fedora
   - Cheat Sheet

@@ -2,7 +2,6 @@
 title: "Checking Disk Usage in Linux"
 date: 2019-01-13 07:30:00 +0200
 tags:
-  - Technical
   - Linux
   - Terminal
   - Cheat Sheet

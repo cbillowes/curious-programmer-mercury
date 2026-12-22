@@ -3,7 +3,6 @@ title: What is the data-testid attribute?
 cover: data-testid.webp
 date: 2024-09-30
 tags:
-  - Technical
   - Testing
   - Web Development
 creditSource: ChatGPT

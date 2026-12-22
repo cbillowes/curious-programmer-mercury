@@ -2,7 +2,6 @@
 title: "Set $JAVA_HOME in Linux"
 date: 2019-02-02 05:00:00 +0200
 tags:
-  - Technical
   - Linux
   - Java
   - Terminal

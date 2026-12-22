@@ -4,7 +4,6 @@ cover: errors.webp
 featured: true
 date: 2024-12-12
 tags:
-  - Technical
   - Problem Solving
   - Mindset
   - Communication

@@ -6,7 +6,6 @@ cover: storybook.png
 creditSource: storybook.js.org
 creditLink: https://storybook.js.org/
 tags:
-  - Technical
   - Storybook
   - JavaScript
 abstract: >

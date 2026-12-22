@@ -3,7 +3,6 @@ title: "Minimum Waiting Time: A Greedy Algorithm Explained with Candy"
 cover: candy.webp
 date: 2024-12-16
 tags:
-  - Technical
   - Algorithms
   - Problem Solving
 creditSource: GPT-4o

@@ -6,7 +6,6 @@ cover: npm.png
 creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 tags:
-  - Technical
   - npm
 abstract: >
   Want to keep your package.json dependencies sorted alphabetically without installing an extra package?

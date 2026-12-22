@@ -6,7 +6,6 @@ credit: Dmitry Chernyshov
 creditLink: https://unsplash.com/photos/mP7aPSUm7aE
 creditSource: unsplash
 tags:
-  - Technical
   - MacOS
 ---
 

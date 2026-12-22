@@ -3,7 +3,6 @@ title: Simulating mobile devices in Chrome
 date: 2016-06-09 00:17:28 +0200
 cover: device-emulation-preview.jpg
 tags:
-  - Technical
   - Chrome
   - Chrome DevTools
 ---

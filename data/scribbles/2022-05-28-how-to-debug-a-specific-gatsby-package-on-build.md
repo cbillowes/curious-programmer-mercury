@@ -6,7 +6,6 @@ cover: gatsby.png
 credit: gatsbyjs
 creditLink: https://www.gatsbyjs.org/
 tags:
-  - Technical
   - Gatsby
   - Logging
 abstract: >

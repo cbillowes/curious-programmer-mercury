@@ -3,7 +3,6 @@ title: How to debug a specific Gatsby package on build
 date: 2022-05-29 19:35 +0400
 cover: gatsby.png
 tags:
-  - Technical
   - Gatsby
   - Logging
 ---

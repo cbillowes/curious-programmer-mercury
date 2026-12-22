@@ -3,7 +3,6 @@ title: Prefix Sum Array - An Epic Tale of Accumulation
 cover: octane-render-volumetric-highly-detailed.jpeg
 date: 2024-11-10
 tags:
-  - Technical
   - Algorithms
 creditSource: freepik.com
 creditLink: https://www.freepik.com/pikaso/ai-image-generator

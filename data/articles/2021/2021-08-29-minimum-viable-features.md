@@ -6,7 +6,6 @@ credit: DESIGNECOLOGIST
 creditLink: https://unsplash.com/photos/Pmh0UoG1vlE
 creditSource: unsplash
 tags:
-  - Technical
   - Continuous Delivery
   - Process
 ---

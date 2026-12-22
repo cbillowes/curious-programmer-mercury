@@ -5,7 +5,6 @@ date: 2022-10-09
 creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 tags:
-  - Technical
   - npm
 abstract: >
   If you have outdated, incorrect or unused dependencies in your Node project,

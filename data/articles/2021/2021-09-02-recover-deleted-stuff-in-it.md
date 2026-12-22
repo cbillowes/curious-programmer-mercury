@@ -6,7 +6,6 @@ credit: devrant.io
 creditLink: https://github.com/cozyplanes/wallpaper#devrant-unofficial-wallpaper
 creditSource: cozyplanes
 tags:
-  - Technical
   - Git
 ---
 

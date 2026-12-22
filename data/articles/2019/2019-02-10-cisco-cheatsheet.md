@@ -6,7 +6,6 @@ credit: WallpaperCaves
 creditLink: https://wallpapercave.com/w/wp4434765
 creditSource: WallpaperCave
 tags:
-  - Technical
   - Cisco
   - Security
   - Cheat Sheet

@@ -4,7 +4,6 @@ slug: unicode-displaying-incorrectly
 title: Unicode displaying incorrectly
 date: 2016-10-03 10:27:54 +0200
 tags:
-  - Technical
   - Web Development
 ---
 
