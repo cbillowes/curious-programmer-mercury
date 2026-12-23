@@ -228,6 +228,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget
+│   ├── page-contents.tsx            # "On this page": list of headings beside the text, or a button that opens it on smaller screens
 │   ├── selection-toolbar.tsx        # Copy, share or comment on text selected in a content page (content.tsx)
 │   ├── mermaid.tsx                  # Mermaid diagram renderer: site-palette theme, redrawn on light/dark change
 │   ├── footnote.tsx                 # Footnote: caption under a diagram, image or code block (```footnote)
@@ -256,6 +257,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
+│   ├── headings.ts                  # Rehype plugins for heading ids and outline; shared by the site and scripts/content.mjs
 │   ├── quote.ts                     # getQuoteUrl(), getQuoteShareLinks(): links to selected text (components/selection-toolbar.tsx)
 │   ├── profile.ts                   # Name, headline, contacts and summary shared by the resume page and PDF
 │   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()

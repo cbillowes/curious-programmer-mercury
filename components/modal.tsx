@@ -10,6 +10,7 @@ import {
   useRef,
 } from "react";
 import { createPortal } from "react-dom";
+import { FaXmark } from "react-icons/fa6";
 
 import { cn } from "@/lib/utils";
 
@@ -127,7 +128,16 @@ export function Modal({
   );
 }
 
-export function ModalHeader({ className, children }: { className?: string; children: ReactNode }) {
+export function ModalHeader({
+  className,
+  onClose,
+  children,
+}: {
+  className?: string;
+  /** Adds a close button. */
+  onClose?: () => void;
+  children: ReactNode;
+}) {
   const titleId = useContext(TitleIdContext);
   return (
     <div
@@ -139,6 +149,16 @@ export function ModalHeader({ className, children }: { className?: string; child
       <h3 id={titleId} className="text-xl font-medium text-gray-900 dark:text-white">
         {children}
       </h3>
+      {onClose && (
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={onClose}
+          className="-m-1 cursor-pointer rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:outline-none dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
+        >
+          <FaXmark aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

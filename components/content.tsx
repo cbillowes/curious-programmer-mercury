@@ -14,11 +14,11 @@ import { Link } from "@/components/link";
 import { Markdown } from "@/components/markdown";
 import { Metadata } from "@/components/metadata";
 import { Modal, ModalBody, ModalHeader } from "@/components/modal";
+import { PageContents } from "@/components/page-contents";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SelectionToolbar } from "@/components/selection-toolbar";
 import { ShareWidget } from "@/components/share";
 import { StickyHeader } from "@/components/sticky-header";
-import { Summary } from "@/components/summary";
 import { Tags } from "@/components/tags";
 import { Tooltip } from "@/components/tooltip";
 
@@ -219,21 +219,8 @@ function TableOfContents({ course }: { course: Course }) {
 }
 
 export function ArticleContent({ article }: { article: Article }) {
-  const {
-    type,
-    slug,
-    number,
-    title,
-    tags,
-    featured,
-    timeToRead,
-    date,
-    abstract,
-    summary,
-    content,
-    next,
-    previous,
-  } = article;
+  const { type, slug, number, title, tags, featured, timeToRead, date, content, next, previous } =
+    article;
   return (
     <article className="mx-auto w-full">
       <ScrollProgress />
@@ -250,15 +237,17 @@ export function ArticleContent({ article }: { article: Article }) {
         <Author />
       </header>
       <PageStickyHeader number={number} title={title} type={type} to="/blog" />
-      <SelectionToolbar title={title} slug={slug}>
-        <section id="article" className="mx-auto mb-8 max-w-3xl">
-          <Markdown content={content} />
-        </section>
-      </SelectionToolbar>
+      <div className="relative">
+        <PageContents content={content} />
+        <SelectionToolbar title={title} slug={slug}>
+          <section id="article" className="mx-auto mb-8 max-w-3xl">
+            <Markdown content={content} />
+          </section>
+        </SelectionToolbar>
+      </div>
       <ShareWidget title={title} url={slug} />
       <Navigation previous={previous} next={next} />
       <Comments />
-      <Summary summary={summary ?? abstract} text={content} />
     </article>
   );
 }
@@ -364,21 +353,8 @@ export function CourseContent({ course }: { course: Course }) {
 }
 
 export function CoursePageContent({ coursePage, course }: { coursePage: Course; course: Course }) {
-  const {
-    type,
-    slug,
-    number,
-    title,
-    tags,
-    timeToRead,
-    date,
-    modified,
-    summary,
-    abstract,
-    content,
-    next,
-    previous,
-  } = coursePage;
+  const { type, slug, number, title, tags, timeToRead, date, modified, content, next, previous } =
+    coursePage;
   return (
     <article className="mx-auto w-full">
       <ScrollProgress />
@@ -416,15 +392,17 @@ export function CoursePageContent({ coursePage, course }: { coursePage: Course; 
         </div>
         <Author />
       </header>
-      <SelectionToolbar title={title ?? ""} slug={slug ?? ""}>
-        <section id="article" className="mx-auto mb-8 max-w-3xl">
-          {content && <Markdown content={content} />}
-        </section>
-      </SelectionToolbar>
+      <div className="relative">
+        <PageContents content={content} />
+        <SelectionToolbar title={title ?? ""} slug={slug ?? ""}>
+          <section id="article" className="mx-auto mb-8 max-w-3xl">
+            {content && <Markdown content={content} />}
+          </section>
+        </SelectionToolbar>
+      </div>
       {title && slug && <ShareWidget title={title} url={slug} />}
       <Navigation previous={previous} next={next} />
       <Comments />
-      <Summary summary={summary ?? abstract} text={content} />
     </article>
   );
 }

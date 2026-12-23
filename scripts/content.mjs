@@ -12,6 +12,8 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 
+import { rehypeHeadingIds } from "../lib/headings.ts";
+
 export const root = process.cwd();
 /** The site's origin: same-origin URLs are written as paths. */
 export const origin = "https://curiousprogrammer.dev";
@@ -56,15 +58,8 @@ export function renderContent(content, components) {
   return renderToStaticMarkup(
     createElement(
       ReactMarkdown,
-      { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw], components },
+      { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw, rehypeHeadingIds], components },
       emoji.emojify(content),
     ),
   );
-}
-
-/** The id a heading gets on the site; keep in step with components/heading-link.tsx. */
-export function getHeadingId(children) {
-  return typeof children === "string"
-    ? children.replace(/[^A-Za-z0-9-]+/gi, "-").toLowerCase()
-    : "";
 }

@@ -17,9 +17,8 @@
  */
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createElement } from "react";
 
-import { collections, getHeadingId, loadCollection, renderContent, root } from "./content.mjs";
+import { collections, loadCollection, renderContent, root } from "./content.mjs";
 
 const appDir = path.join(root, "app");
 const publicDir = path.join(root, "public");
@@ -64,14 +63,9 @@ function slugify(text) {
     .replace(/[^a-z0-9]+/gi, "-");
 }
 
-/** A heading with the id the site gives it. */
-function Heading({ node, children }) {
-  return createElement(node.tagName, { id: getHeadingId(children) }, children);
-}
-
 /** The ids in the rendered content, headings included, that a #fragment can point to. */
 function getContentIds(content) {
-  const html = renderContent(content, { h2: Heading, h3: Heading, h4: Heading });
+  const html = renderContent(content);
   return new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
 }
 

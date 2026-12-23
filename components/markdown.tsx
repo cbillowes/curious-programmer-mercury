@@ -5,13 +5,14 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 
+import { rehypeHeadingIds } from "@/lib/headings";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/alert";
 import { ArticleImage } from "@/components/article-image";
 import { Badge } from "@/components/badge";
 import { CodeBlock, CodeInline } from "@/components/code-block";
 import { GifPlayer } from "@/components/gif-player";
-import { getHeadingId, HeadingLink } from "@/components/heading-link";
+import { HeadingLink } from "@/components/heading-link";
 import { Link } from "@/components/link";
 import { Table } from "@/components/table";
 import { isTweetScript, parseTweet, Tweet } from "@/components/tweet";
@@ -85,7 +86,7 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeRaw]}
+      rehypePlugins={[rehypeRaw, rehypeHeadingIds]}
       components={{
         // Diagrams and footnotes are not code: keep them out of the code block's <pre>.
         pre: ({ node, children, ...props }) => {
@@ -99,30 +100,21 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
           }
           return <pre {...props}>{children}</pre>;
         },
-        h2: ({ children }) => {
-          const id = getHeadingId(children);
-          return (
-            <HeadingLink id={id} className="mb-4">
-              <h2>{children}</h2>
-            </HeadingLink>
-          );
-        },
-        h3: ({ children }) => {
-          const id = getHeadingId(children);
-          return (
-            <HeadingLink id={id} className="mb-4">
-              <h3>{children}</h3>
-            </HeadingLink>
-          );
-        },
-        h4: ({ children }) => {
-          const id = getHeadingId(children);
-          return (
-            <HeadingLink id={id} className="mb-4">
-              <h4>{children}</h4>
-            </HeadingLink>
-          );
-        },
+        h2: ({ id = "", children }) => (
+          <HeadingLink id={id} className="mb-4">
+            <h2>{children}</h2>
+          </HeadingLink>
+        ),
+        h3: ({ id = "", children }) => (
+          <HeadingLink id={id} className="mb-4">
+            <h3>{children}</h3>
+          </HeadingLink>
+        ),
+        h4: ({ id = "", children }) => (
+          <HeadingLink id={id} className="mb-4">
+            <h4>{children}</h4>
+          </HeadingLink>
+        ),
         p: ({ children }) => <div className="paragraph mb-4 leading-7">{children}</div>,
         a: ({ href, children }) => <Link href={href ?? ""}>{children}</Link>,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -4,12 +4,6 @@ import { FaLink } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/components/tooltip";
 
-export function getHeadingId(children: string | ReactNode) {
-  return typeof children === "string"
-    ? children.replace(/[^A-Za-z0-9-]+/gi, "-").toLowerCase()
-    : "";
-}
-
 export function HeadingLink({
   id,
   className,
