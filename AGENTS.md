@@ -200,8 +200,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── resume/page.tsx              # Resume: intro with PDF download, summary, filterable timeline
 │   ├── resume/clarice-bouwer-resume.pdf/route.tsx  # The resume PDF, rendered once at build time
 │   ├── resume/[slug]/page.tsx       # Individual resume entry (static params, metadata)
-│   ├── community/page.tsx
-│   ├── privacy/page.tsx
+│   ├── community/page.tsx           # Community guidelines, built from components/policy.tsx
+│   ├── privacy/page.tsx             # Privacy policy: highlights, section links, sections built from components/policy.tsx
 │   └── api/
 │       └── search/route.ts          # GET — returns all content as JSON for Algolia indexing
 │
@@ -218,6 +218,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── content-list.tsx             # Blog + scribbles list by year: text/tag/featured filters, cover beside the active row
 │   ├── year-chart.tsx               # Bar per year that filters the content list
 │   ├── profile-intro.tsx            # Small portrait and title over the glyph field (about + resume pages)
+│   ├── policy.tsx                   # Building blocks of the privacy + community pages: intro over the glyph field, sections, cards, lists
 │   ├── scroll-row.tsx               # Buttons on one sideways-scrolling line, with arrows when they don't fit (resume + tags filters)
 │   ├── tag-explorer.tsx             # Tags sized by use: search, category filter, random pick; press one for its newest posts
 │   ├── story-length.tsx            # Radio buttons that switch between longer and shorter versions of a story (about page)
@@ -237,7 +238,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
-│   ├── table.tsx                    # Table in a rounded, sideways-scrolling frame (markdown + privacy page)
+│   ├── table.tsx                    # Table in a rounded, sideways-scrolling frame (markdown)
 │   ├── status.tsx                   # StatusMessage: shared 404/error layout at header width (pill, headline, actions, terminal)
 │   ├── error.tsx                    # ErrorMessage: StatusMessage with retry, home link, error reference and dev stack trace
 │   ├── not-found.tsx                # NotFoundMessage: StatusMessage showing the missing path, home and blog links

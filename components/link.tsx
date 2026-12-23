@@ -37,7 +37,7 @@ export function Link(props: Props) {
 
   if ((typeof href === "string" && href.startsWith("http")) || props.target === "_blank") {
     return (
-      <div className="inline-flex">
+      <span className="inline-flex">
         <Tooltip content={showTooltip && title}>
           <a
             {...rest}
@@ -54,12 +54,12 @@ export function Link(props: Props) {
             )}
           </a>
         </Tooltip>
-      </div>
+      </span>
     );
   }
 
   return (
-    <div className="inline-flex">
+    <span className="inline-flex">
       <Tooltip content={title}>
         <NextLink
           {...rest}
@@ -72,6 +72,6 @@ export function Link(props: Props) {
           {children}
         </NextLink>
       </Tooltip>
-    </div>
+    </span>
   );
 }

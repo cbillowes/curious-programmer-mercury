@@ -1,8 +1,46 @@
+import {
+  FaBullseye,
+  FaCheck,
+  FaCircleInfo,
+  FaComments,
+  FaGithub,
+  FaHeart,
+  FaXmark,
+} from "react-icons/fa6";
+
 import { getPageMetadata } from "@/lib/utils";
-import { Container } from "@/components/container";
-import { Link } from "@/components/link";
 import { Page } from "@/components/page";
-import { PageHeading } from "@/components/page-heading";
+import {
+  PolicyBody,
+  PolicyDetails,
+  PolicyIntro,
+  PolicyLink,
+  PolicyList,
+  PolicySection,
+  type PolicyItem,
+} from "@/components/policy";
+
+const facts: PolicyItem[] = [
+  {
+    icon: FaGithub,
+    title: "The platform",
+    content: (
+      <>
+        Comments run on the third-party{" "}
+        <PolicyLink href="https://utteranc.es">Utterances</PolicyLink> platform. Utterances does not
+        collect any personal information, does not log, write or retain any data, sets a cookie to
+        store the github api token. Utterances may employ third-party companies and individuals due
+        to the following reasons: Utterances uses GitHub issues to store issues and comments.
+      </>
+    ),
+  },
+  {
+    icon: FaComments,
+    title: "Moderation",
+    content:
+      "Your thoughts are important to me. I read, moderate and allow all comments that are not offensive.",
+  },
+];
 
 export async function generateMetadata() {
   return getPageMetadata({
@@ -18,45 +56,54 @@ export async function generateMetadata() {
 export default function CommunityPage() {
   return (
     <Page>
-      <Container>
-        <PageHeading>Community Guidelines</PageHeading>
-        <div id="article" className="mx-auto max-w-3xl px-4">
-          <p>Last updated: 21 November 2025</p>
-          <p>
-            Essentially, words can hurt. Be nice but clear! That is the essence of the way you need
-            to communicate.
-          </p>
-          <h2>Things to know</h2>
-          <ul>
-            <li>
-              Comments run on the third-party <Link href="https://utteranc.es">Utterances</Link>{" "}
-              platform. Utterances does not collect any personal information, does not log, write or
-              retain any data, sets a cookie to store the github api token. Utterances may employ
-              third-party companies and individuals due to the following reasons: Utterances uses
-              GitHub issues to store issues and comments.
-            </li>
-            <li>
-              Your thoughts are important to me. I read, moderate and allow all comments that are
-              not offensive.
-            </li>
-          </ul>
-          <h2>Tone and Attitude</h2>
-          <ul>
-            <li>Be inviting, passionate and share your thoughts.</li>
-            <li>Please do not personally attack or use hurtful words.</li>
-            <li>
-              Do not criticize a brand, company or product, and attacking people on the basis of
-              their race, religion, sex, gender, sexual orientation, disability or age.
-            </li>
-            <li>No racism, sexism, homophobia or other forms of hate-speech!</li>
-          </ul>
-          <h2>Clarity and Intent</h2>
-          <ul>
-            <li>Be clear and intentional to avoid ambiguity in your messages.</li>
-            <li>Do not &ldquo;shout&rdquo;, be sarcastic, condescending or mean.</li>
-          </ul>
-        </div>
-      </Container>
+      <PolicyIntro
+        title="Community Guidelines"
+        tagline="Essentially, words can hurt. Be nice but clear! That is the essence of the way you need to communicate."
+        updated="2025-11-21"
+      />
+      <PolicyBody>
+        <PolicySection id="know" icon={FaCircleInfo} title="Things to know">
+          <PolicyDetails items={facts} />
+        </PolicySection>
+        <PolicySection id="tone" icon={FaHeart} title="Tone and Attitude">
+          <PolicyList
+            items={[
+              { icon: FaCheck, content: "Be inviting, passionate and share your thoughts." },
+              {
+                icon: FaXmark,
+                tone: "bad",
+                content: "Please do not personally attack or use hurtful words.",
+              },
+              {
+                icon: FaXmark,
+                tone: "bad",
+                content:
+                  "Do not criticize a brand, company or product, and attacking people on the basis of their race, religion, sex, gender, sexual orientation, disability or age.",
+              },
+              {
+                icon: FaXmark,
+                tone: "bad",
+                content: "No racism, sexism, homophobia or other forms of hate-speech!",
+              },
+            ]}
+          />
+        </PolicySection>
+        <PolicySection id="clarity" icon={FaBullseye} title="Clarity and Intent">
+          <PolicyList
+            items={[
+              {
+                icon: FaCheck,
+                content: "Be clear and intentional to avoid ambiguity in your messages.",
+              },
+              {
+                icon: FaXmark,
+                tone: "bad",
+                content: "Do not “shout”, be sarcastic, condescending or mean.",
+              },
+            ]}
+          />
+        </PolicySection>
+      </PolicyBody>
     </Page>
   );
 }
