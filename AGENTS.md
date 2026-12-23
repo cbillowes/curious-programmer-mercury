@@ -195,7 +195,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   │   ├── [slug]/page.tsx          # Course index page
 │   │   └── [slug]/[number]/[pageSlug]/page.tsx  # Individual course page
 │   ├── about/page.tsx               # About: small portrait, story at three lengths, "Fact or fib?" game, random post
-│   ├── tags/page.tsx                # Tag taxonomy: category jump links, sections of subcategories with tag pills
+│   ├── tags/page.tsx                # Tags: intro over the glyph field + the tag explorer
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/page.tsx              # Resume: intro with PDF download, summary, filterable timeline
 │   ├── resume/clarice-bouwer-resume.pdf/route.tsx  # The resume PDF, rendered once at build time
@@ -218,7 +218,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── content-list.tsx             # Blog + scribbles list by year: text/tag/featured filters, cover beside the active row
 │   ├── year-chart.tsx               # Bar per year that filters the content list
 │   ├── profile-intro.tsx            # Small portrait and title over the glyph field (about + resume pages)
-│   ├── scroll-row.tsx               # Buttons on one sideways-scrolling line, with arrows when they don't fit (resume filters)
+│   ├── scroll-row.tsx               # Buttons on one sideways-scrolling line, with arrows when they don't fit (resume + tags filters)
+│   ├── tag-explorer.tsx             # Tags sized by use: search, category filter, random pick; press one for its newest posts
 │   ├── story-length.tsx            # Radio buttons that switch between longer and shorter versions of a story (about page)
 │   ├── fact-or-fib.tsx              # Guessing game about me; answers link to posts (about page)
 │   ├── surprise.tsx                 # "Surprise me": rolls through the listed posts and settles on one
@@ -255,6 +256,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
 │   ├── profile.ts                   # Name, headline, contacts and summary shared by the resume page and PDF
 │   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()
+│   ├── taxonomy.ts                  # getTaxonomy(): tag categories and groups with each tag's newest posts
 │   ├── config.ts                    # Env var constants (Algolia, website URL)
 │   ├── glyph-field.ts               # Canvas drawing and animation loop behind components/curious-field.tsx
 │   ├── fonts.ts                     # Open Sans + Fira Code font definitions, shared by the root layout and global error
