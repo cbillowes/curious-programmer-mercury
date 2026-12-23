@@ -5,6 +5,7 @@ date: 2018-07-07 14:00:00 +0200
 tags:
   - Comfort Zone
   - Productivity
+  - Mental Health
 ---
 
 My goal for the next two months is to maximize my learning time and try to keep my anxiety as low as possible by stripping out unnecessary concerns. I made some changes that ripped me outside of my comfort zone that initially made me anxious. This is what I did:

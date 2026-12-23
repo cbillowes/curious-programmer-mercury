@@ -1,5 +1,5 @@
 ---
-title: How to sort your package.json dependencies
+title: How to Sort Your package.json Dependencies
 devTo: https://dev.to/cbillowes/how-to-sort-your-packagejson-dependencies-1gi1
 date: 2022-04-18
 cover: npm.png

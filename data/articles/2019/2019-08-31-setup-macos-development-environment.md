@@ -1,12 +1,14 @@
 ---
-title: Setup macOS development environment
+title: Setup macOS Development Environment
 date: 2019-08-31 03:00:00 +0200
 cover: mac.jpg
 credit: Jessy Smith
 creditLink: https://unsplash.com/photos/zFOm6KzA-7g
 creditSource: unsplash
 tags:
-  - MacOS
+  - macOS
+  - Clojure
+  - Terminal
 ---
 
 > **Note:** I am running macOS Mojave on a 2.8 GHz Intel Core i7 with 16 GB 2133 MHz LPDDR3 RAM.

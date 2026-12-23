@@ -1,5 +1,5 @@
 ---
-title: Make sure Git knows about case-sensitive changes to your file names
+title: Make Sure Git Knows About Case-Sensitive Changes to Your File Names
 date: 2022-06-01
 cover: git.png
 credit: Vasil Enchev

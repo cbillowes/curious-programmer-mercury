@@ -1,5 +1,5 @@
 ---
-title: Delete data from collection
+title: Delete Data From Collection
 parent: /courses/jamstack
 date: 2022-10-23
 abstract: Create the feature that will delete a todo task from the collection.

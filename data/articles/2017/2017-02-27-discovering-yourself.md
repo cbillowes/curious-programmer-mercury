@@ -1,11 +1,11 @@
 ---
-title: "Discovering yourself"
+title: "Discovering Yourself"
 cover: "https://picsum.photos/1600/800/?image=103"
 date: 2017-02-27 23:16:49 +0200
 tags:
+  - Self-Awareness
+  - Personal Development
   - Mindset
-  - Communication
-  - Relationships
 ---
 
 > “Knowing yourself is the beginning of all wisdom.” ― Aristotle

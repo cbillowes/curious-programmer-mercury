@@ -1,5 +1,5 @@
 ---
-title: Manage expectations
+title: Manage Expectations
 date: 2016-05-02 19:20:00 +0200
 cover: dog-in-blanket.jpg
 credit: picsum

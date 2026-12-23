@@ -1,5 +1,5 @@
 ---
-title: Optimize images for sharing on social media
+title: Optimize Images for Sharing on Social Media
 cover: optimize-image.webp
 creditSource: Wikipedia
 date: 2025-12-08

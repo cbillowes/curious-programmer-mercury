@@ -1,8 +1,9 @@
 ---
-title: Welcome to my blog
+title: Welcome to My Blog
 date: 2016-04-01 05:00:00 +0200
 cover: cogs-with-globe.jpg
 tags:
+  - Blogging
   - Personal Brand
 ---
 

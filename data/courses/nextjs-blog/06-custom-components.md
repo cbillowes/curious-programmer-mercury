@@ -1,5 +1,5 @@
 ---
-title: Add rich custom components in your Markdown
+title: Add Rich Custom Components in Your Markdown
 parent: /courses/nextjs-blog
 date: 2025-11-30
 abstract: In this chapter, you will learn how to create rich custom components that you can embed directly from your Markdown files to make your pages more engaging.

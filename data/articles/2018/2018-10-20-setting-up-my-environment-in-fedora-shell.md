@@ -1,9 +1,10 @@
 ---
-title: "Setting up my environment in Fedora - Customizing my shell"
+title: "Setting Up My Environment in Fedora - Customizing My Shell"
 date: 2018-10-20 18:30:03 +0200
 tags:
   - Fedora
   - Linux
+  - Terminal
 ---
 
 I had to [re-install](/blog/setting-up-my-environment-in-fedora/) so I documented my process.

@@ -1,5 +1,5 @@
 ---
-title: Use your Neon database
+title: Use Your Neon Database
 parent: /courses/nextjs-blog
 date: 2025-12-01
 abstract: In this chapter, you will learn how to use your Neon database to get, set and remove likes on your blog.

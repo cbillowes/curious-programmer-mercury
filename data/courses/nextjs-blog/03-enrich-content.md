@@ -1,5 +1,5 @@
 ---
-title: Enrich your content
+title: Enrich Your Content
 parent: /courses/nextjs-blog
 date: 2025-11-30
 abstract: Enrich your Content Collections metadata with additional metadata fields.

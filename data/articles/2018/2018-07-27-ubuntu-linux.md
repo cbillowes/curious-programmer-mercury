@@ -6,6 +6,8 @@ creditLink: https://chatgpt.com/
 date: "2018-07-27 07:00"
 tags:
   - Linux
+  - Terminal
+  - Continuous Learning
 ---
 
 I have used Windows for over twenty years. Oh my goodness that's a long bloody time.

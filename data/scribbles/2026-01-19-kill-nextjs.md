@@ -1,5 +1,5 @@
 ---
-title: How to kill an orphaned Next.js dev server
+title: How to Kill an Orphaned Next.js Dev Server
 date: 2026-04-18
 cover: next.png
 credit: ChatGPT

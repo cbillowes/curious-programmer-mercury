@@ -1,5 +1,5 @@
 ---
-title: How to find text anywhere in your Git repository from the very beginning
+title: How to Find Text Anywhere in Your Git Repository From the Very Beginning
 devTo: https://dev.to/cbillowes/how-to-find-text-anywhere-in-your-git-repository-from-the-very-beginning-29d9
 date: 2022-01-19
 cover: git.png

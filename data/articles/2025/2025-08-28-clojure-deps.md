@@ -1,9 +1,10 @@
 ---
-title: "Working with Clojure dependencies"
+title: "Working With Clojure Dependencies"
 cover: clojure-deps.webp
 date: 2025-08-28 00:00:00
 tags:
   - Clojure
+  - Clojure CLI
   - deps.edn
 creditSource: ChatGPT-4o
 creditLink: https://chatgpt.com/

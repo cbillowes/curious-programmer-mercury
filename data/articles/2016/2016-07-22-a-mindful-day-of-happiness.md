@@ -1,5 +1,5 @@
 ---
-title: "A mindful day of happiness"
+title: "A Mindful Day of Happiness"
 cover: "https://picsum.photos/1600/800/?image=646"
 date: 2016-07-22 21:54:15 +0200
 tags:

@@ -1,5 +1,5 @@
 ---
-title: "Why is no one taking responsibility?"
+title: "Why Is No One Taking Responsibility?"
 cover: "https://picsum.photos/1600/800/?image=532"
 date: 2015-06-17
 tags:

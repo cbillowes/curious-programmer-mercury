@@ -1,11 +1,11 @@
 ---
-title: How can I develop self-awareness as a manager?
+title: How Can I Develop Self-Awareness as a Manager?
 cover: self-awareness.webp
 date: 2024-10-07
 tags:
-  - Leadership
   - Management
-  - Mindset
+  - Leadership
+  - Self-Awareness
   - Personal Development
 creditSource: ChatGPT
 creditLink: https://chatgpt.com/

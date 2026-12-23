@@ -1,5 +1,5 @@
 ---
-title: Get started with Netlify
+title: Get Started With Netlify
 parent: /courses/nextjs-blog
 date: 2025-12-01
 abstract: In this chapter, you will learn how to create a Netlify account, and deploy your Next.js blog.

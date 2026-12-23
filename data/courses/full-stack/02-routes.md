@@ -1,5 +1,5 @@
 ---
-title: Route to different pages in the application
+title: Route to Different Pages in the Application
 parent: /courses/full-stack
 date: 2022-11-02
 modified: 2022-11-13

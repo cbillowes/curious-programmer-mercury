@@ -1,5 +1,5 @@
 ---
-title: Engineering a practical code change management process with version control
+title: Engineering a Practical Code Change Management Process With Version Control
 cover: block-tree-with-green-ticks.webp
 date: 2025-12-20 00:00:00
 tags:

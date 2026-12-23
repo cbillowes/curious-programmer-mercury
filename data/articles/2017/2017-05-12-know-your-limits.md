@@ -1,10 +1,11 @@
 ---
-title: Know your limits
+title: Know Your Limits
 cover: "https://picsum.photos/1600/800/?image=177"
 date: 2017-05-12 21:02:04 +0200
 tags:
   - Mindset
   - Comfort Zone
+  - Mental Health
 ---
 
 > "Know your limits, know when to give, know when to demand, know when to say

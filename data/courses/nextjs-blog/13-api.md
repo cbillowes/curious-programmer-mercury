@@ -1,5 +1,5 @@
 ---
-title: Asynchronous likes with Next.js API routes
+title: Asynchronous Likes With Next.js API Routes
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you will learn how to asynchronously like and unlike components using Next.js API routes.

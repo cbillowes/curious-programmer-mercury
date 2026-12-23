@@ -1,5 +1,5 @@
 ---
-title: Get started
+title: Get Started
 parent: /courses/jamstack
 date: 2022-10-20
 modified: 2022-10-31

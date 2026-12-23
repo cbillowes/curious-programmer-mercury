@@ -1,5 +1,5 @@
 ---
-title: Automatically update npm packages in one command
+title: Automatically Update npm Packages in One Command
 cover: npm.png
 date: 2025-12-19
 creditSource: Wikipedia

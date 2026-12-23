@@ -1,5 +1,5 @@
 ---
-title: Create data in the collection
+title: Create Data in the Collection
 parent: /courses/jamstack
 date: 2022-10-23
 modified: 2022-11-01

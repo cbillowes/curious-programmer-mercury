@@ -1,8 +1,9 @@
 ---
-title: Building stronger remote teams with emotional intelligence
+title: Building Stronger Remote Teams With Emotional Intelligence
 cover: emotional-intelligence.webp
 date: 2024-10-09
 tags:
+  - Remote Work
   - Leadership
   - Management
   - Communication

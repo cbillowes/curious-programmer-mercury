@@ -1,5 +1,5 @@
 ---
-title: How to reference a local Webpack npm package
+title: How to Reference a Local Webpack npm Package
 date: 2022-01-14
 cover: npm.png
 creditSource: Wikipedia

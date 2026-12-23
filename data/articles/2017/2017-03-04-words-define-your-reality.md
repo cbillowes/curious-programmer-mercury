@@ -1,10 +1,11 @@
 ---
-title: "Words define your reality"
+title: "Words Define Your Reality"
 cover: "https://picsum.photos/1600/800/?image=180"
 date: 2017-03-04 00:01:00 +0200
 tags:
   - Mindset
-  - Relationships
+  - Communication
+  - Self-Awareness
 ---
 
 > "Words are free. It's how you use them, that may cost you." - KushandWizdom

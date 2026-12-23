@@ -1,5 +1,5 @@
 ---
-title: Free Photoshop-like experience with Photopea
+title: Free Photoshop-Like Experience With Photopea
 cover: photopea.webp
 creditSource: Photopea
 date: 2025-12-08

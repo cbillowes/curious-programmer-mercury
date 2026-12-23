@@ -1,5 +1,5 @@
 ---
-title: Strategies to reduce or eliminate waste in software engineering
+title: Strategies to Reduce or Eliminate Waste in Software Engineering
 cover: eliminate-waste.webp
 date: 2025-12-10 00:00:00
 featured: true

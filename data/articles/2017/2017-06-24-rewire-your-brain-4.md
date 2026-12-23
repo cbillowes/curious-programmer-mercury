@@ -1,5 +1,5 @@
 ---
-title: Rewire your brain (Part 4) - Childhood survival rules
+title: Rewire Your Brain (Part 4) - Childhood Survival Rules
 slug: rewire-your-brain-4
 cover: https://picsum.photos/1600/800/?image=889
 date: 2017-06-24 20:35:14 +0200

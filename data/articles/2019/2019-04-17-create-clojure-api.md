@@ -1,5 +1,5 @@
 ---
-title: Creating a Clojure solution using IntelliJ
+title: Creating a Clojure Solution Using IntelliJ
 date: 2019-04-17 03:28:00 +0200
 cover: clojure.png
 credit: ChatGPT
@@ -7,6 +7,7 @@ creditLink: https://chatgpt.com/
 tags:
   - Clojure
   - IntelliJ
+  - Web Development
 ---
 
 I am creating a simple Clojure web app and API. In this post I explore

@@ -1,5 +1,5 @@
 ---
-title: Feature Development Lifecycle with minimum viable features
+title: Feature Development Lifecycle With Minimum Viable Features
 date: 2021-08-30 21:00:00 +0400
 cover: pink-mac.jpg
 credit: DESIGNECOLOGIST
@@ -8,6 +8,7 @@ creditSource: unsplash
 tags:
   - Continuous Delivery
   - Process
+  - Lean
 ---
 
 > Successful features are in small bite-sized chunks that are released iteratively and regularly

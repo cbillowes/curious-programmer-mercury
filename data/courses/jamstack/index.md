@@ -1,11 +1,12 @@
 ---
-title: Create a Jamstack app with Netlify, Astra DB and Tailwind CSS
+title: Create a Jamstack App With Netlify, Astra DB and Tailwind CSS
 slug: jamstack
 index: true
 date: 2022-10-20
 modified: 2022-11-01
 tags:
   - Jamstack
+  - React
   - Netlify
   - Astra DB
   - Tailwind CSS

@@ -1,5 +1,5 @@
 ---
-title: 5 Soft skills every developer should know about
+title: 5 Soft Skills Every Developer Should Know About
 slug: soft-skils-every-developer-should-know-about
 cover: https://picsum.photos/1600/800/?image=770
 date: 2016-05-30 20:37:06 +0200

@@ -1,9 +1,9 @@
 ---
-title: "Setting up my environment in Fedora - Creating backups"
+title: "Setting Up My Environment in Fedora - Creating Backups"
 date: 2018-10-20 18:30:01 +0200
 tags:
-  - Linux
   - Fedora
+  - Linux
 ---
 
 I had to [re-install](/blog/setting-up-my-environment-in-fedora/) so I documented my process.

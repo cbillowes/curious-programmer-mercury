@@ -1,5 +1,5 @@
 ---
-title: Set up the Neon database
+title: Set Up the Neon Database
 parent: /courses/nextjs-blog
 date: 2025-12-01
 abstract: You may want to add a database to store likes on your blog posts for authenticated users.

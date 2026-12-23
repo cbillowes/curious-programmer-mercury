@@ -3,9 +3,9 @@ title: "Rubyfuza 2017 Conference"
 cover: "https://picsum.photos/1600/800/?image=0"
 date: 2017-02-11 23:00:00 +0200
 tags:
+  - Imposter Syndrome
+  - Public Speaking
   - Mindset
-  - Comfort Zone
-  - Personal Brand
 ---
 
 > I spoke at Rubyfuza 2017 in Cape Town about how Imposter Syndrome impacts

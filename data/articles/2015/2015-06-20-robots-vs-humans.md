@@ -5,6 +5,7 @@ date: 2015-06-20
 tags:
   - Chrome
   - Extensions
+  - Web Development
 creditLink: https://picsum.photos
 credit: Picsum Photos
 ---

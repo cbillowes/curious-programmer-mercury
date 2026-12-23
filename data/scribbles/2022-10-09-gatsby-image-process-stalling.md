@@ -1,5 +1,5 @@
 ---
-title: Hack to fix Gatsby image process from stalling
+title: Hack to Fix Gatsby Image Process From Stalling
 cover: gatsby.png
 date: 2022-10-09
 credit: gatsbyjs

@@ -1,6 +1,6 @@
 ---
 featured: true
-title: My data science boot camp experience at Le Wagon Mauritius
+title: My Data Science Boot Camp Experience at Le Wagon Mauritius
 cover: lewagon.jpg
 date: 2023-12-26
 tags:

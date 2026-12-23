@@ -1,11 +1,12 @@
 ---
-title: Who are you and where are you going?
+title: Who Are You and Where Are You Going?
 slug: who-are-you
 cover: "https://picsum.photos/1600/800/?image=156"
 date: 2017-05-13 10:59:08 +0200
 tags:
-  - Mindset
+  - Self-Awareness
   - Personal Development
+  - Mental Health
 ---
 
 > Nathaniel Hawthorne says that happiness is a butterfly, which when pursued,

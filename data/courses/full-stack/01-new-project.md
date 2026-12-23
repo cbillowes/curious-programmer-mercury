@@ -1,5 +1,5 @@
 ---
-title: Create a new React web application
+title: Create a New React Web Application
 parent: /courses/full-stack
 date: 2022-11-02
 modified: 2022-11-14

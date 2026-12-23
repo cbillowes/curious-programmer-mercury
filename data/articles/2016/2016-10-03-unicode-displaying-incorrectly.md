@@ -1,9 +1,10 @@
 ---
 layout: rca
 slug: unicode-displaying-incorrectly
-title: Unicode displaying incorrectly
+title: Unicode Displaying Incorrectly
 date: 2016-10-03 10:27:54 +0200
 tags:
+  - Unicode
   - Web Development
 ---
 

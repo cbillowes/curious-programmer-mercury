@@ -1,8 +1,9 @@
 ---
-title: "Some new HTML5 elements"
+title: "Some New HTML5 Elements"
 cover: "https://picsum.photos/1600/800/?image=526"
 date: 2016-06-18 13:26:44 +0200
 tags:
+  - HTML
   - Web Development
 ---
 

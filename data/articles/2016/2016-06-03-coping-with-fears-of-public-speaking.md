@@ -1,8 +1,9 @@
 ---
-title: "Coping with fears of public speaking"
+title: "Coping With Fears of Public Speaking"
 cover: "https://picsum.photos/1600/800/?image=633"
 date: 2016-06-03 21:23:59 +0200
 tags:
+  - Public Speaking
   - Comfort Zone
   - Communication
 ---

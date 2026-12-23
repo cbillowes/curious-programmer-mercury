@@ -1,9 +1,11 @@
 ---
-title: "The ego barrier"
+title: "The Ego Barrier"
 cover: "https://picsum.photos/1600/800/?image=34"
 date: 2016-06-29 20:24:42 +0200
 tags:
   - Mindset
+  - Self-Awareness
+  - Leadership
 ---
 
 > Be the change you want to see even if it doesn't change anything right away.

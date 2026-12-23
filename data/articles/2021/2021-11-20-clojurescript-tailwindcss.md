@@ -1,5 +1,5 @@
 ---
-title: How can I use Tailwind in my ClojureScript web app?
+title: How Can I Use Tailwind in My ClojureScript Web App?
 date: 2021-11-20 05:00 +0400
 cover: clojure-tailwindcss.jpg
 tags:

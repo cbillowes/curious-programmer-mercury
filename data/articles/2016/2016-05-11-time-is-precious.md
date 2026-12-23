@@ -1,5 +1,5 @@
 ---
-title: "Time is precious"
+title: "Time Is Precious"
 cover: "https://picsum.photos/1600/800/?image=1077"
 date: 2016-05-11 23:16:23 +0200
 category: "tech"

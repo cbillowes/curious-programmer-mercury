@@ -1,10 +1,11 @@
 ---
-title: How can I deploy a ClojureScript web app to Google Firebase with GitHub Actions?
+title: How Can I Deploy a ClojureScript Web App to Google Firebase With GitHub Actions?
 date: 2021-11-22 05:00 +0400
 cover: clojure-firebase.jpg
 tags:
   - ClojureScript
   - Google Firebase
+  - Continuous Delivery
 ---
 
 The goal of this guide is to show you how to deploy a ClojureScript

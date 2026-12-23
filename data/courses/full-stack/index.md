@@ -1,11 +1,12 @@
 ---
-title: Create a React app with MongoDB and Firebase authentication hosted on Google Cloud Platform
+title: Create a React App With MongoDB and Firebase Authentication Hosted on Google Cloud Platform
 slug: full-stack
 index: true
 date: 2022-11-02
 modified: 2022-11-14
 tags:
   - React
+  - Node.js
   - MongoDB
   - Google Firebase Auth
   - GCP

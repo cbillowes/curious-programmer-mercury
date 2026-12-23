@@ -1,13 +1,13 @@
 ---
-title: Adjusting the corporate mindset
+title: Adjusting the Corporate Mindset
 date: 2016-05-11 23:16:23 +0200
 cover: highrise-buildings.jpg
 credit: picsum
 creditLink: https://picsum.photos/1600/800/?image=983
 creditSource: picsum.photos
 tags:
-  - Mindset
   - Culture
+  - Management
   - Process
 ---
 

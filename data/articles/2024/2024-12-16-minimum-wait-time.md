@@ -1,5 +1,5 @@
 ---
-title: "Minimum Waiting Time: A Greedy Algorithm Explained with Candy"
+title: "Minimum Waiting Time: A Greedy Algorithm Explained With Candy"
 cover: candy.webp
 date: 2024-12-16
 tags:

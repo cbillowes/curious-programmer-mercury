@@ -1,9 +1,10 @@
 ---
-title: "Do you really know how to stay focused?"
+title: "Do You Really Know How to Stay Focused?"
 cover: "https://picsum.photos/1600/800/?image=532"
 date: 2015-08-15
 tags:
   - Productivity
+  - Time Management
 creditLink: https://picsum.photos
 credit: Picsum Photos
 ---

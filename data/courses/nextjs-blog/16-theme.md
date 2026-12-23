@@ -1,5 +1,5 @@
 ---
-title: Set up dark mode theming
+title: Set Up Dark Mode Theming
 parent: /courses/nextjs-blog
 date: 2025-12-04
 abstract: In this chapter, you will learn how to implement dark mode theming in your Next.js blog.

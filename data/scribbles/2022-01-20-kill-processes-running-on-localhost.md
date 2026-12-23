@@ -1,10 +1,10 @@
 ---
-title: How to kill processes running on localhost (macOS)
+title: How to Kill Processes Running on localhost (macOS)
 devTo: https://dev.to/cbillowes/how-to-kill-processes-running-on-localhost-macos-1h5o
 date: 2022-01-20
 tags:
   - Terminal
-  - MacOS
+  - macOS
 abstract: >
   Sometimes processes running on localhost can hang onto ports even after the process has ended.
   Here's a quick guide on how to find and kill those processes on macOS.

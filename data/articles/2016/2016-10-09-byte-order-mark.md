@@ -6,8 +6,7 @@ credit: ChatGPT
 creditLink: https://chatgpt.com/
 tags:
   - Unicode
-  - UTF-8
-  - Endianness
+  - Web Development
 ---
 
 > The byte order mark or BOM is an invisible Unicode magic number that can be

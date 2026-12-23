@@ -1,5 +1,5 @@
 ---
-title: My wonderland from .NET to Clojure
+title: My Wonderland From .NET to Clojure
 cover: clojure-land.webp
 featured: true
 date: 2024-11-23

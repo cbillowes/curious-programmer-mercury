@@ -1,5 +1,5 @@
 ---
-title: Firebase authentication
+title: Firebase Authentication
 parent: /courses/full-stack
 date: 2022-11-04
 modified: 2022-11-14

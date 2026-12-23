@@ -1,5 +1,5 @@
 ---
-title: The importance of Git history
+title: The Importance of Git History
 date: 2016-05-14 21:04:29 +0200
 cover: git.png
 credit: Vasil Enchev

@@ -1,5 +1,5 @@
 ---
-title: Git aliases
+title: Git Aliases
 date: 2019-09-02 03:00:00 +0200
 cover: git.png
 credit: Vasil Enchev

@@ -4,6 +4,7 @@ cover: octane-render-volumetric-highly-detailed.jpeg
 date: 2024-11-10
 tags:
   - Algorithms
+  - Arrays
 creditSource: freepik.com
 creditLink: https://www.freepik.com/pikaso/ai-image-generator
 abstract: By using a Prefix Sum Array, you can efficiently calculate the sum of any sub-array in constant time after an initial linear-time setup. It's a simple yet powerful technique that can optimize your code and save computational resources.

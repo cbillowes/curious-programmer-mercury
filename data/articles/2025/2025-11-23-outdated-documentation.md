@@ -1,5 +1,5 @@
 ---
-title: Is outdated documentation hurting your process?
+title: Is Outdated Documentation Hurting Your Process?
 cover: outdated-documentation.webp
 date: 2025-11-23 00:00:00
 tags:

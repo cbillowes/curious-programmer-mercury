@@ -1,11 +1,13 @@
 ---
-title: People do stupid sh*t
+title: People Do Stupid Sh*t
 slug: people-do-stupid-things
 cover: https://picsum.photos/1600/800/?image=1028
 date: 2016-05-28 16:11:10 +0200
 category: "tech"
 tags:
   - Mindset
+  - Communication
+  - Collaboration
 ---
 
 > "If you don’t fail it’s because you did not risk enough, and if you didn’t

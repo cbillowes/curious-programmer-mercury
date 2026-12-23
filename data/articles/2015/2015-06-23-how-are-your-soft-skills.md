@@ -1,5 +1,6 @@
 ---
-title: "How are your soft sills?"
+title: "How Are Your Soft Skills?"
+slug: how-are-your-soft-sills
 cover: "https://picsum.photos/1600/800/?image=532"
 date: 2015-06-23
 tags:

@@ -1,5 +1,5 @@
 ---
-title: VS Code extensions that I use every day
+title: VS Code Extensions That I Use Every Day
 cover: vscode.png
 creditSource: Wikipedia
 date: 2022-11-01

@@ -1,8 +1,9 @@
 ---
-title: "HTML5 structural semantics"
+title: "HTML5 Structural Semantics"
 cover: "https://picsum.photos/1600/800/?image=36"
 date: 2016-06-17 12:02:38 +0200
 tags:
+  - HTML
   - Web Development
 ---
 

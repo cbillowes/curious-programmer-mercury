@@ -1,10 +1,11 @@
 ---
-title: What I did to build a high performing and SEO happy Gatsby blog
+title: What I Did to Build a High Performing and SEO Happy Gatsby Blog
 date: 2021-08-29 13:30:00 +0400
 cover: pagespeed-score.png
 tags:
   - Gatsby
   - Performance
+  - Blogging
   - Security
   - Analytics
 ---

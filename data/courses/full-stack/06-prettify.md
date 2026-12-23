@@ -1,5 +1,5 @@
 ---
-title: Prettify your web application with Tailwind CSS
+title: Prettify Your Web Application With Tailwind CSS
 parent: /courses/full-stack
 date: 2022-11-04
 modified: 2022-11-14

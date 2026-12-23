@@ -1,5 +1,5 @@
 ---
-title: "Why the hiring process feels so broken"
+title: "Why the Hiring Process Feels So Broken"
 cover: bad-interviews.webp
 date: 2025-08-30 00:00:00
 tags:

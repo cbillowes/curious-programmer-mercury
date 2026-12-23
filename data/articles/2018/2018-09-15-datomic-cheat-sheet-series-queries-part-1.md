@@ -7,6 +7,7 @@ credit: ChatGPT
 creditLink: https://chatgpt.com/
 tags:
   - Datomic
+  - Clojure
   - Database
   - Cheat Sheet
 ---

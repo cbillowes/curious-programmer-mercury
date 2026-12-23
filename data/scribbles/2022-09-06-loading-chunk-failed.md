@@ -1,5 +1,5 @@
 ---
-title: Why you will see the error 'Loading chunk \d+ failed'
+title: Why You Will See the Error 'Loading chunk \d+ failed'
 devTo: https://dev.to/cbillowes/why-you-will-see-the-error-loading-chunk-d-failed-1ne4
 date: 2022-09-06
 cover: webpack.png

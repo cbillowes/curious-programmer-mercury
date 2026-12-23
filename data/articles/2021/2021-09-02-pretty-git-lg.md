@@ -1,5 +1,5 @@
 ---
-title: A custom alias for a pretty Git log with a graph
+title: A Custom Alias for a Pretty Git Log With a Graph
 date: 2021-09-02 18:00:00 +0400
 cover: pretty-git-graph.png
 credit: Slipp D. Thompson

@@ -1,9 +1,10 @@
 ---
-title: "My journey to self mastery"
+title: "My Journey to Self Mastery"
 cover: self-mastery.webp
 date: 2026-05-11 00:00:00
 tags:
   - Personal Development
+  - Self-Awareness
   - Mindset
   - Mental Health
   - Productivity

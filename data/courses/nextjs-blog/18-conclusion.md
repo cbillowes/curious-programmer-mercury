@@ -1,5 +1,5 @@
 ---
-title: You're ready to launch your Next.js blog
+title: You're Ready to Launch Your Next.js Blog
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you finalize your blog and prepare it for launch.

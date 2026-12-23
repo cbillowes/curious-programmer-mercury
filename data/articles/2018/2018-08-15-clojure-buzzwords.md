@@ -1,5 +1,5 @@
 ---
-title: "Clojure Buzzwords I am Learning"
+title: "Clojure Buzzwords I Am Learning"
 cover: "clojure.png"
 date: 2018-08-15 20:15:00 +0200
 credit: ChatGPT

@@ -1,5 +1,5 @@
 ---
-title: Implement Algolia autocomplete search
+title: Implement Algolia Autocomplete Search
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you will learn how to add Algolia search to your blog.

@@ -1,5 +1,5 @@
 ---
-title: Add a progress bar to your blog
+title: Add a Progress Bar to Your Blog
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you will learn how to add a progress bar to your blog to improve user experience when navigating between pages.

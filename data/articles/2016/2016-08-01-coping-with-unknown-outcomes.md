@@ -1,5 +1,5 @@
 ---
-title: "Coping with unknown outcomes"
+title: "Coping With Unknown Outcomes"
 cover: "https://picsum.photos/1600/800/?image=639"
 date: 2016-08-01 20:54:23 +0200
 tags:

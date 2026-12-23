@@ -1,11 +1,11 @@
 ---
-title: Practice what you preach
+title: Practice What You Preach
 cover: "https://picsum.photos/1600/800/?image=129"
 date: 2017-05-19 18:29:22 +0200
 tags:
-  - Mindset
   - Values
-  - Relationships
+  - Mindset
+  - Self-Awareness
 ---
 
 > "Your beliefs don't make you a better person, our behavior does."

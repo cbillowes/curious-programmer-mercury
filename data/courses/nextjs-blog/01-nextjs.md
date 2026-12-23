@@ -1,5 +1,5 @@
 ---
-title: Create a new Next.js project
+title: Create a New Next.js Project
 parent: /courses/nextjs-blog
 date: 2025-11-30
 abstract:

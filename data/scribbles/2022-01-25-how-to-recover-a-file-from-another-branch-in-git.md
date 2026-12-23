@@ -1,5 +1,5 @@
 ---
-title: How to recover a file from another branch in Git
+title: How to Recover a File From Another Branch in Git
 devTo: https://dev.to/cbillowes/how-to-recover-a-file-from-another-branch-in-git-30p
 date: 2022-01-25
 cover: git.png

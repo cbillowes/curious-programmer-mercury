@@ -1,5 +1,5 @@
 ---
-title: Basic commands
+title: Basic Commands
 parent: /courses/git
 date: 2022-10-10
 modified: 2022-10-17

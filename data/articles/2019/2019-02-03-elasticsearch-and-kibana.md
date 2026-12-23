@@ -5,6 +5,7 @@ cover: kibana.jpg
 tags:
   - Elasticsearch
   - Kibana
+  - Nginx
 ---
 
 An NRT (near-realtime) search platform. It's about a one second delay

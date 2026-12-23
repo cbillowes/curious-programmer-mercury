@@ -1,10 +1,11 @@
 ---
-title: The fear behind the scenes
+title: The Fear Behind the Scenes
 cover: "https://picsum.photos/1600/800/?image=171"
 date: 2017-02-11 23:25:57 +0200
 tags:
+  - Imposter Syndrome
+  - Public Speaking
   - Mindset
-  - Comfort Zone
 ---
 
 > "The reason why we struggle with insecurity is because we compare our behind

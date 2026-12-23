@@ -1,5 +1,5 @@
 ---
-title: How to get a list of Git commits for a given file
+title: How to Get a List of Git Commits for a Given File
 devTo: https://dev.to/cbillowes/how-to-get-a-list-of-git-commits-for-a-given-file-15og
 date: 2022-01-19
 cover: git.png

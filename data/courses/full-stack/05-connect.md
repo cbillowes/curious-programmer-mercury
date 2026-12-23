@@ -1,5 +1,5 @@
 ---
-title: Connect the frontend to the backend
+title: Connect the Frontend to the Backend
 parent: /courses/full-stack
 date: 2022-11-03
 modified: 2022-11-14

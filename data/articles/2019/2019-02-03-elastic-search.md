@@ -1,11 +1,13 @@
 ---
-title: Migrate my search from Solr to Elasticsearch
+title: Migrate My Search From Solr to Elasticsearch
 slug: migrage-my-search-from-solr-to-elasticsearch
 date: 2019-02-05 06:00:00 +0200
 cover: elastic.jpg
 tags:
   - Elasticsearch
   - Solr
+  - Kibana
+  - Nginx
 ---
 
 An NRT (near-realtime) search platform. It's about a one second delay

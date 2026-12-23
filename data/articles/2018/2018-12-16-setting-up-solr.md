@@ -1,5 +1,5 @@
 ---
-title: "Setting up Solr on Nginx with Let's Encrypt"
+title: "Setting Up Solr on Nginx With Let's Encrypt"
 date: 2018-12-16 08:30:00 +0200
 tags:
   - Solr

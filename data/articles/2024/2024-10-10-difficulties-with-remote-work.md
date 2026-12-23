@@ -1,12 +1,12 @@
 ---
-title: What makes it difficult to crack working remotely
+title: What Makes It Difficult to Crack Working Remotely
 cover: difficulties-with-remote-work.webp
 date: 2024-10-10
 tags:
+  - Remote Work
   - Communication
   - Collaboration
   - Productivity
-  - Mindset
 creditSource: ChatGPT
 creditLink: https://chatgpt.com/
 abstract: Discover how to tackle remote work challenges with effective communication, team building, mentorship, and a growth mindset to keep your team motivated and productive.

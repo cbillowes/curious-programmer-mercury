@@ -1,5 +1,5 @@
 ---
-title: "Streamline operations communication"
+title: "Streamline Operations Communication"
 cover: "https://picsum.photos/1600/800/?image=119"
 date: 2016-06-30 22:36:38 +0200
 tags:

@@ -1,5 +1,5 @@
 ---
-title: Name CSS Split Chunks using MiniCssExtractPlugin
+title: Name CSS Split Chunks Using MiniCssExtractPlugin
 devTo: https://dev.to/cbillowes/code-snippet-name-css-split-chunks-using-minicssextractplugin-fg2/
 date: 2022-03-17
 cover: webpack.png

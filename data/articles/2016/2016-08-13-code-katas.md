@@ -1,5 +1,5 @@
 ---
-title: "Code katas"
+title: "Code Katas"
 cover: "https://picsum.photos/1600/800/?image=532"
 date: 2016-08-13 19:44:42 +0200
 tags:

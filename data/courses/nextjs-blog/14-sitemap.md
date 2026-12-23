@@ -1,5 +1,5 @@
 ---
-title: Create a sitemap
+title: Create a Sitemap
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you will learn how to create a sitemap for your blog to improve SEO and help search engines crawl your site more effectively.

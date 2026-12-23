@@ -1,5 +1,5 @@
 ---
-title: How to see the contents of stashed changes in Git
+title: How to See the Contents of Stashed Changes in Git
 devTo: https://dev.to/cbillowes/how-to-see-the-contents-of-stashed-changes-in-git-4aj8
 date: 2022-01-24
 cover: git.png

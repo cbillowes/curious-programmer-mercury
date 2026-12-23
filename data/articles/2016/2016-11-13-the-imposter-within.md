@@ -1,11 +1,11 @@
 ---
 featured: true
-title: "The imposter within"
+title: "The Imposter Within"
 cover: "https://picsum.photos/1600/800/?image=680"
 date: 2016-11-13 11:23:10 +0200
 tags:
+  - Imposter Syndrome
   - Mindset
-  - Comfort Zone
 creditLink: https://picsum.photos/1600/800/?image=680
 creditSource: Lorem Picsum
 ---

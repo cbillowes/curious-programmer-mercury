@@ -1,11 +1,11 @@
 ---
-title: How to reframe your inner imposter
+title: How to Reframe Your Inner Imposter
 cover: good-enough.webp
 featured: true
 date: 2024-10-11
 tags:
+  - Imposter Syndrome
   - Mindset
-  - Comfort Zone
   - Personal Development
 creditSource: DALL-E
 creditLink: https://chatgpt.com/

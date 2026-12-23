@@ -1,12 +1,12 @@
 ---
-title: Look, I have a MacBook Pro now
+title: Look, I Have a MacBook Pro Now
 date: 2019-08-30 03:00:00 +0200
 cover: mac.jpg
 credit: Dmitry Chernyshov
 creditLink: https://unsplash.com/photos/mP7aPSUm7aE
 creditSource: unsplash
 tags:
-  - MacOS
+  - macOS
 ---
 
 Hooray, I now have a new MacBook Pro! I never thought the day would come where that would happen.

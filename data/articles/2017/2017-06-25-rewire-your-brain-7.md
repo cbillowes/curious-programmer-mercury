@@ -1,5 +1,5 @@
 ---
-title: Rewire your brain (Part 7) - Our habits
+title: Rewire Your Brain (Part 7) - Our Habits
 slug: rewire-your-brain-7
 date: 2017-06-27 18:05:39 +0200
 cover: https://picsum.photos/1600/800/?image=800

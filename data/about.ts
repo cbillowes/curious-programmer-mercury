@@ -13,7 +13,7 @@ export const aboutClaims: AboutClaim[] = [
     isFact: true,
     truth: "My friend Len taught me the basics on a napkin while his daughter bounced around.",
     href: "/blog/my-wonderland-from-net-to-clojure",
-    post: "My wonderland from .NET to Clojure",
+    post: "My Wonderland From .NET to Clojure",
   },
   {
     statement: "Public speaking comes naturally to me.",
@@ -21,7 +21,7 @@ export const aboutClaims: AboutClaim[] = [
     truth:
       "At my first conference talk I was shaking and wanted to run away. People told me I didn’t look nervous. I was very nervous.",
     href: "/blog/the-fear-behind-the-scenes",
-    post: "The fear behind the scenes",
+    post: "The Fear Behind the Scenes",
   },
   {
     statement: "I found a security hole in my router because I thought it was ugly.",
@@ -29,7 +29,7 @@ export const aboutClaims: AboutClaim[] = [
     truth:
       "I only wanted to restyle its web page. Then I found out that anyone could log in to it from the outside, and the colours had to wait.",
     href: "/blog/how-i-discovered-a-security-vulnerability-with-our-router",
-    post: "How I discovered a security vulnerability with our router",
+    post: "How I Discovered a Security Vulnerability With Our Router",
   },
   {
     statement: "I built this blog once and got it right the first time.",
@@ -45,7 +45,7 @@ export const aboutClaims: AboutClaim[] = [
     truth:
       "I wasn’t happy with it, so I deleted the lot. Months later I was playing detective in Git to find it again. This page is living dangerously.",
     href: "/blog/how-can-i-find-deleted-stuff-in-git",
-    post: "How can I find deleted stuff in Git?",
+    post: "How Can I Find Deleted Stuff in Git?",
   },
   {
     statement: "I race through books.",

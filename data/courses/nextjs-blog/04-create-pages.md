@@ -1,5 +1,5 @@
 ---
-title: Create your post pages
+title: Create Your Post Pages
 parent: /courses/nextjs-blog
 date: 2025-11-30
 abstract: In this chapter, you will learn how to create the necessary pages to view your blog listing and posts.

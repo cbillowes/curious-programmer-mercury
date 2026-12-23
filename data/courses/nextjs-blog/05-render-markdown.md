@@ -1,5 +1,5 @@
 ---
-title: Render Markdown in your blog pages
+title: Render Markdown in Your Blog Pages
 parent: /courses/nextjs-blog
 date: 2025-11-30
 abstract: In this chapter, you will learn how to elegantly render Markdown content in your Next.js blog post pages.

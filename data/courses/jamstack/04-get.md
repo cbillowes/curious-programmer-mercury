@@ -1,5 +1,5 @@
 ---
-title: Get data from the collection
+title: Get Data From the Collection
 parent: /courses/jamstack
 date: 2022-10-23
 abstract: Connect to your Astra DB via the API that

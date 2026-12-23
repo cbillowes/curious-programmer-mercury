@@ -1,5 +1,5 @@
 ---
-title: Upgrade your dependencies
+title: Upgrade Your Dependencies
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you will learn how to automatically upgrade your project dependencies using npm-check-updates.

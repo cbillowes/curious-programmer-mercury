@@ -1,5 +1,5 @@
 ---
-title: Create your blog with Next.js
+title: Create Your Blog With Next.js
 slug: nextjs-blog
 index: true
 date: 2025-11-30
@@ -8,6 +8,7 @@ tags:
   - Content Collections
   - Stack Auth
   - Neon
+  - Flowbite
 abstract: Create a blog in Next.js with Content Collections, Stack Auth, Neon, Netlify, Flowbite, and more.
 cover: next-course.webp
 credit: Clarice Bouwer

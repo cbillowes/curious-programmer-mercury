@@ -1,11 +1,11 @@
 ---
-title: "Escaping the social comfort zone"
+title: "Escaping the Social Comfort Zone"
 cover: "https://picsum.photos/1600/800/?image=1070"
 date: 2016-05-23 20:24:15 +0200
 category: "tech"
 tags:
   - Comfort Zone
-  - Personal Brand
+  - Networking
   - Mindset
 ---
 

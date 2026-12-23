@@ -1,11 +1,12 @@
 ---
-title: Utility to fix npm dependencies
+title: Utility to Fix npm Dependencies
 cover: npm.png
 date: 2022-10-09
 creditSource: Wikipedia
 creditLink: https://en.wikipedia.org/wiki/Npm_(software)#/media/File:Npm-logo.svg
 tags:
   - npm
+  - Tools
 abstract: >
   If you have outdated, incorrect or unused dependencies in your Node project,
   here's a quick utility to help you fix them.

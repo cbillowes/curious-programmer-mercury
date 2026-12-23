@@ -1,11 +1,12 @@
 ---
-title: Interview question - The sorted square array algorithm
+title: Interview Question - The Sorted Square Array Algorithm
 cover: bernoulli-numbers.jpg
 creditSource: Wikipedia
 date: 2024-08-05
 creditLink: https://en.wikipedia.org/wiki/Algorithm#/media/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg
 tags:
   - Algorithms
+  - Arrays
   - Coding Challenges
   - Interviews
 ---

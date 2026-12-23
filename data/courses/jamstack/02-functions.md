@@ -1,5 +1,5 @@
 ---
-title: Netlify's serverless functions
+title: Netlify's Serverless Functions
 parent: /courses/jamstack
 date: 2022-10-23
 modified: 2022-10-31

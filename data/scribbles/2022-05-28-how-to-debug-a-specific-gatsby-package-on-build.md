@@ -1,5 +1,5 @@
 ---
-title: How to debug a specific Gatsby package on build
+title: How to Debug a Specific Gatsby Package on Build
 devTo: https://dev.to/cbillowes/how-to-debug-a-specific-gatsby-package-on-build-3bid
 date: 2022-05-28
 cover: gatsby.png

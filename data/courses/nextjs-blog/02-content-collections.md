@@ -1,5 +1,5 @@
 ---
-title: Create content with Content Collections
+title: Create Content With Content Collections
 parent: /courses/nextjs-blog
 date: 2025-11-30
 abstract: You can now get started with writing content in Markdown.

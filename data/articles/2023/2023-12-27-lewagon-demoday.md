@@ -1,6 +1,6 @@
 ---
 featured: true
-title: Le Wagon demo day - the Smart Compliance project
+title: Le Wagon Demo Day - The Smart Compliance Project
 cover: lewagon-demo-day.webp
 date: 2023-12-27
 tags:

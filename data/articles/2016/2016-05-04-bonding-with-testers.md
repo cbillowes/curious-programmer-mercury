@@ -1,5 +1,5 @@
 ---
-title: Bonding with Testers
+title: Bonding With Testers
 date: 2016-05-04 23:56:55 +0200
 cover: two-people-planning-at-a-table.jpg
 credit: picsum

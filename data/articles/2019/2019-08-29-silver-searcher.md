@@ -3,6 +3,7 @@ title: "The Silver Searcher"
 date: 2019-08-29 05:10:00 +0200
 tags:
   - Terminal
+  - Tools
 ---
 
 The `ack` utility was designed to replace 99% of the uses of grep.

@@ -1,5 +1,5 @@
 ---
-title: Emulating rendering options in Chrome DevTools
+title: Emulating Rendering Options in Chrome DevTools
 date: 2021-08-27 18:00:00 +0400
 cover: chrome-devtools-emulation.png
 credit: ChatGPT
@@ -9,7 +9,7 @@ tags:
   - Chrome DevTools
 ---
 
-I wrote an article about [Simulating mobile devices in Chrome](/blog/simulating-mobile-devices-in-chrome/)
+I wrote an article about [Simulating Mobile Devices in Chrome](/blog/simulating-mobile-devices-in-chrome/)
 way back in 2016. I decided to extend it with this article where I cover different rendering options
 that can be emulated from simple to extreme accessibility features.
 

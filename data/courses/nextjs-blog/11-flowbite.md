@@ -1,5 +1,5 @@
 ---
-title: Style your blog with Flowbite
+title: Style Your Blog With Flowbite
 parent: /courses/nextjs-blog
 date: 2025-12-02
 abstract: In this chapter, you will learn how to make your blog look pretty with Flowbite components.

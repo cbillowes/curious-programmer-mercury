@@ -1,5 +1,5 @@
 ---
-title: "Detecting a value anywhere in a SQL database"
+title: "Detecting a Value Anywhere in a SQL Database"
 cover: "https://picsum.photos/1600/800/?image=532"
 date: 2015-06-23
 tags:

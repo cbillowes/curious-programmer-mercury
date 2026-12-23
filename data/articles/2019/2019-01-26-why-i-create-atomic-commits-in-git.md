@@ -1,5 +1,5 @@
 ---
-title: Why I Create Atomic Commits In Git
+title: Why I Create Atomic Commits in Git
 date: 2019-01-26 11:00:00 +0200
 cover: git.png
 credit: Vasil Enchev

@@ -1,5 +1,5 @@
 ---
-title: How to use a Clojure map as a function
+title: How to Use a Clojure Map as a Function
 date: 2026-12-22
 cover: clojure.png
 credit: ChatGPT

@@ -156,7 +156,9 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 5. **`components/` is flat** — all ~40 components live directly in the directory without subdirectories.
 6. **Hero images** in `public/hero/` have auto-generated share images in `public/share/` (same name, `.jpg`) used for OG meta tags.
 7. **Replacing an image** — drop the new file into `public/` with the same name (any format) while `pnpm dev` runs: the watcher scales it down to 2560px wide and compresses it at 80% quality (PNGs to a 256-colour palette), overwrites its other formats, share image and GIF still from it, and clears the Next.js image cache. GIFs are never written by the scripts (not compressed, and not replaced by a dropped-in image of the same name), as re-encoding one can drop its animation; they are only read to make their copies and still. The image scripts take turns through a lock. An image counts as new when git sees it as added or changed and the scripts haven't seen that content (recorded in `node_modules/.cache/images/seen.json`).
-8. **`/about` is its own page** (`app/about/page.tsx`); the home page links to it and focuses on featured articles.
+8. **Titles are in Title Case** — in content frontmatter, lowercase only articles, coordinating conjunctions and prepositions of up to three letters (`a`, `the`, `and`, `to`, `in`, `via`…), except as the first or last word or after a colon or dash. Names keep their own casing (`npm`, `macOS`, `package.json`). The URL comes from the title unless `slug` is set, so set `slug` when rewording a published title.
+9. **Tags belong to one group** — every tag used in content is listed in exactly one group in `data/tags.ts`, otherwise it is missing from `/tags`. Reuse a tag before adding one; at most five per post.
+10. **`/about` is its own page** (`app/about/page.tsx`); the home page links to it and focuses on featured articles.
 
 ---
 

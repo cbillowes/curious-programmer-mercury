@@ -1,5 +1,5 @@
 ---
-title: Configure environment variables for your application
+title: Configure Environment Variables for Your Application
 parent: /courses/full-stack
 date: 2022-11-04
 modified: 2022-11-14

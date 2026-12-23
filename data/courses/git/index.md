@@ -1,5 +1,5 @@
 ---
-title: A gentle introduction to Git
+title: A Gentle Introduction to Git
 slug: git
 index: true
 date: 2022-10-10

@@ -1,5 +1,5 @@
 ---
-title: How can I find deleted stuff in Git?
+title: How Can I Find Deleted Stuff in Git?
 date: 2021-09-02 19:30:00 +0400
 cover: dev-rant.png
 credit: devrant.io

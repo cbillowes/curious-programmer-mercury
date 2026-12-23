@@ -1,5 +1,5 @@
 ---
-title: Debugging gatsby-plugin-google-gtag for Google Analytics 4 with Gatsby
+title: Debugging gatsby-plugin-google-gtag for Google Analytics 4 With Gatsby
 date: 2021-09-01 02:30:00 +0400
 cover: gatsby.png
 tags:

@@ -1,5 +1,5 @@
 ---
-title: You don't have to be a number
+title: You Don't Have to Be a Number
 date: 2016-04-28 20:22:52 +0200
 cover: pensive-woman-with-rain.jpg
 credit: picsum
@@ -8,7 +8,7 @@ creditSource: picsum.photos
 tags:
   - Personal Brand
   - Networking
-  - Comfort Zone
+  - Career
 ---
 
 > Do you feel like a number? Making a name for yourself in the software

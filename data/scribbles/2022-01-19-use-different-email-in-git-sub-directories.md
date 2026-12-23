@@ -1,5 +1,5 @@
 ---
-title: How to use a different email address in Git in sub directories
+title: How to Use a Different Email Address in Git in Sub Directories
 devTo: https://dev.to/cbillowes/how-to-use-a-different-email-address-in-git-in-sub-directories-jp9
 date: 2022-01-19
 cover: git.png

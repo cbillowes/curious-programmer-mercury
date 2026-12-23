@@ -1,9 +1,10 @@
 ---
-title: "The horror behind design"
+title: "The Horror Behind Design"
 cover: "https://picsum.photos/1600/800/?image=21"
 date: 2016-06-15 00:04:33 +0200
 tags:
   - Continuous Improvement
+  - Mindset
 ---
 
 > Improve your craft, write the cleanest code you know how at that point in time,

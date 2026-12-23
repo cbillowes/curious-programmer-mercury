@@ -1,5 +1,5 @@
 ---
-title: "What is all this Thinky business?"
+title: "What Is All This Thinky Business?"
 cover: https://picsum.photos/1600/800/?image=532
 date: 2015-06-14 00:00:00
 tags:

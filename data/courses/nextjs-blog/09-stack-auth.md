@@ -1,5 +1,5 @@
 ---
-title: Set up Stack Auth for seamless authentication
+title: Set Up Stack Auth for Seamless Authentication
 parent: /courses/nextjs-blog
 date: 2025-12-01
 abstract: Get out-of-the-box authentication with Stack Auth.

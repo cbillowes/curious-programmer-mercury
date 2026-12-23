@@ -1,11 +1,12 @@
 ---
-title: "People oriented software"
+title: "People Oriented Software"
 cover: "https://picsum.photos/1600/800/?image=395"
 date: 2016-05-16 23:11:32 +0200
 category: "tech"
 tags:
-  - Mindset
+  - Collaboration
   - Relationships
+  - Mindset
 ---
 
 > The art of making software for people with people.

@@ -5,6 +5,7 @@ cover: "clojure.png"
 date: 2018-09-20 05:30:00 +0200
 tags:
   - Datomic
+  - Clojure
   - Database
   - Cheat Sheet
 ---

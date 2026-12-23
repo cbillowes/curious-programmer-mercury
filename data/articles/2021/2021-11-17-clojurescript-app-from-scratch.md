@@ -1,5 +1,5 @@
 ---
-title: How can I create a ClojureScript web app from scratch with Reagent and npm?
+title: How Can I Create a ClojureScript Web App From Scratch With Reagent and npm?
 date: 2021-11-17 06:00 +0400
 cover: clojure.png
 credit: ChatGPT
@@ -9,6 +9,7 @@ tags:
   - Clojure CLI
   - Reagent
   - npm
+  - Webpack
 ---
 
 The goal of this guide is to create a basic Reagent **ClojureScript**

@@ -7,6 +7,7 @@ creditLink: https://picsum.photos/1600/800/?image=1004
 creditSource: picsum.photos
 tags:
   - Mindset
+  - Imposter Syndrome
 ---
 
 > Are you chasing after unicorns - perfect things that may not exist? Perfection
