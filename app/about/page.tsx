@@ -5,14 +5,12 @@ import { FaGithub, FaLinkedin, FaStackOverflow } from "react-icons/fa6";
 import { getArticles } from "@/lib/articles";
 import { toContentListItems } from "@/lib/content-list";
 import { getPageMetadata } from "@/lib/utils";
-import { CuriousField } from "@/components/curious-field";
 import { FactOrFib } from "@/components/fact-or-fib";
-import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
+import { ProfileIntro } from "@/components/profile-intro";
 import { StoryLength } from "@/components/story-length";
 import { Surprise } from "@/components/surprise";
-import { Tilt } from "@/components/tilt";
 
 /** Matches the header and the home page. */
 const CONTENT_WIDTH = "mx-auto max-w-sm md:max-w-3xl";
@@ -99,56 +97,23 @@ export async function generateMetadata() {
 export default function AboutPage() {
   return (
     <Page>
-      <section
-        aria-labelledby="about-heading"
-        className="relative isolate px-4 pt-14 pb-20 md:pt-20 md:pb-24"
-      >
-        <CuriousField />
-        <div className={CONTENT_WIDTH}>
-          <div data-field-avoid className="flex w-fit animate-rise items-center gap-5 md:gap-8">
-            <Tilt className="shrink-0">
-              <ImageContainer
-                width={96}
-                height={96}
-                src="/headshot.webp"
-                alt="Clarice Bouwer"
-                className="rounded-full border-4 border-white shadow-lg dark:border-gray-700"
-                priority={true}
-              />
-            </Tilt>
-            <div>
-              <h1
-                id="about-heading"
-                className="text-4xl leading-tight font-extrabold tracking-tighter text-gray-900 md:text-6xl dark:text-white"
+      <ProfileIntro title="Hi, I’m Clarice." tagline="Curious by nature, still figuring it out.">
+        <ul className="flex gap-6" aria-label="Find me online">
+          {socials.map(({ href, name, icon: Icon }) => (
+            <li key={name}>
+              <Link
+                href={href}
+                title={name}
+                hideExternal={true}
+                showTooltip={false}
+                className="text-gray-600 transition-colors hover:text-accent dark:text-gray-300 dark:hover:text-pink-400"
               >
-                Hi, I&rsquo;m Clarice.
-              </h1>
-              <p className="mt-1 text-gray-600 md:text-lg dark:text-gray-300">
-                Curious by nature, still figuring it out.
-              </p>
-            </div>
-          </div>
-          <ul
-            data-field-avoid
-            className="mt-8 flex w-fit animate-rise gap-6 [animation-delay:120ms]"
-            aria-label="Find me online"
-          >
-            {socials.map(({ href, name, icon: Icon }) => (
-              <li key={name}>
-                <Link
-                  href={href}
-                  title={name}
-                  hideExternal={true}
-                  showTooltip={false}
-                  className="text-gray-600 transition-colors hover:text-accent dark:text-gray-300 dark:hover:text-pink-400"
-                >
-                  <Icon className="size-7" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+                <Icon className="size-7" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </ProfileIntro>
 
       <section aria-label="My story" className="px-4 pb-20">
         <div className={CONTENT_WIDTH}>

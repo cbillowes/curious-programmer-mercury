@@ -197,7 +197,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── about/page.tsx               # About: small portrait, story at three lengths, "Fact or fib?" game, random post
 │   ├── tags/page.tsx                # Tag taxonomy: category jump links, sections of subcategories with tag pills
 │   ├── tag/[tag]/page.tsx           # Content by tag
-│   ├── resume/page.tsx              # Resume: article-style header, summary, filterable timeline
+│   ├── resume/page.tsx              # Resume: intro with PDF download, summary, filterable timeline
 │   ├── resume/clarice-bouwer-resume.pdf/route.tsx  # The resume PDF, rendered once at build time
 │   ├── resume/[slug]/page.tsx       # Individual resume entry (static params, metadata)
 │   ├── community/page.tsx
@@ -217,6 +217,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── preview.tsx                  # Large article/course preview, alternating sides (courses, tag and year pages)
 │   ├── content-list.tsx             # Blog + scribbles list by year: text/tag/featured filters, cover beside the active row
 │   ├── year-chart.tsx               # Bar per year that filters the content list
+│   ├── profile-intro.tsx            # Small portrait and title over the glyph field (about + resume pages)
+│   ├── scroll-row.tsx               # Buttons on one sideways-scrolling line, with arrows when they don't fit (resume filters)
 │   ├── story-length.tsx            # Radio buttons that switch between longer and shorter versions of a story (about page)
 │   ├── fact-or-fib.tsx              # Guessing game about me; answers link to posts (about page)
 │   ├── surprise.tsx                 # "Surprise me": rolls through the listed posts and settles on one
@@ -238,7 +240,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── status.tsx                   # StatusMessage: shared 404/error layout at header width (pill, headline, actions, terminal)
 │   ├── error.tsx                    # ErrorMessage: StatusMessage with retry, home link, error reference and dev stack trace
 │   ├── not-found.tsx                # NotFoundMessage: StatusMessage showing the missing path, home and blog links
-│   ├── timeline.tsx                 # Resume timeline: category + skill filters, PDF download, entry cards
+│   ├── timeline.tsx                 # Resume timeline: category + skill filters, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
 │   ├── entry-steps.tsx              # Dots + arrow keys that step through a resume category's entries
 │   ├── skill-trail.tsx              # Resume entry tech badges: press one to see where else it was used

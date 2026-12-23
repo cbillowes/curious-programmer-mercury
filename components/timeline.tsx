@@ -1,14 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { FaArrowRight, FaPrint, FaXmark } from "react-icons/fa6";
+import { FaArrowRight, FaFilter, FaXmark } from "react-icons/fa6";
 
 import type { ResumeEntry, ResumeGroup } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { ALL, getCategoryStyle, getOs } from "@/components/resume-category";
+import { ScrollRow } from "@/components/scroll-row";
 
 /** A skill is offered as a filter once this many entries use it. */
 const MIN_SKILL_ENTRIES = 3;
@@ -238,7 +239,7 @@ function Group({
 }) {
   const id = `resume-${group.key.toLowerCase()}`;
   return (
-    <section aria-labelledby={id} className="mx-auto mt-12 max-w-3xl print:mt-4">
+    <section aria-labelledby={id} className="mt-12 print:mt-4">
       <h2
         id={id}
         className="mb-6 text-2xl font-extrabold tracking-tighter text-gray-900 md:text-3xl dark:text-white print:mb-2 print:text-base"
@@ -265,6 +266,8 @@ export function Timeline({ groups }: { groups: ResumeGroup[] }) {
   const statusRef = useRef<HTMLParagraphElement>(null);
   const [selected, setSelected] = useState(groups[0]?.key ?? ALL);
   const [skill, setSkill] = useState<string | null>(null);
+  const [skillsOpen, setSkillsOpen] = useState(false);
+  const skillsId = useId();
 
   const all = groups.flatMap(({ entries }) => entries);
   const matchesSkill = ({ tech }: ResumeEntry) => skill === null || tech.includes(skill);
@@ -295,57 +298,41 @@ export function Timeline({ groups }: { groups: ResumeGroup[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-center gap-2 print:hidden">
-        <div
-          role="group"
-          aria-label="Filter the resume"
-          className="flex flex-wrap justify-center gap-2"
-        >
+      <ScrollRow label="Filter the resume" active={selected}>
+        <FilterButton
+          category={ALL}
+          label="All"
+          count={matches.length}
+          active={selected === ALL}
+          onClick={() => setSelected(ALL)}
+        />
+        {groups.map(({ key, title }) => (
           <FilterButton
-            category={ALL}
-            label="All"
-            count={matches.length}
-            active={selected === ALL}
-            onClick={() => setSelected(ALL)}
-          />
-          {groups.map(({ key, title }) => (
-            <FilterButton
-              key={key}
-              category={key}
-              label={title}
-              count={matches.filter(({ category }) => category === key).length}
-              active={selected === key}
-              onClick={() => setSelected(key)}
-            />
-          ))}
-        </div>
-        <a
-          href="/resume/clarice-bouwer-resume.pdf"
-          download
-          aria-label="Download resume as a PDF"
-          title="Download resume as a PDF"
-          className="inline-flex size-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:border-accent hover:text-accent focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
-        >
-          <FaPrint aria-hidden="true" />
-        </a>
-      </div>
-
-      <div
-        role="group"
-        aria-label="Filter the resume by skill"
-        className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2 print:hidden"
-      >
-        {getTopSkills(all).map((name) => (
-          <SkillButton
-            key={name}
-            skill={name}
-            active={skill === name}
-            onClick={() => toggleSkill(name)}
+            key={key}
+            category={key}
+            label={title}
+            count={matches.filter(({ category }) => category === key).length}
+            active={selected === key}
+            onClick={() => setSelected(key)}
           />
         ))}
-      </div>
+      </ScrollRow>
 
-      <div className="mt-4 flex min-h-8 flex-wrap items-center justify-center gap-3 text-sm text-gray-600 dark:text-gray-400 print:hidden">
+      <div className="mt-4 flex min-h-8 flex-wrap items-center gap-3 text-sm text-gray-600 dark:text-gray-400 print:hidden">
+        <button
+          type="button"
+          aria-expanded={skillsOpen}
+          aria-controls={skillsId}
+          onClick={() => setSkillsOpen(!skillsOpen)}
+          className={cn(
+            "inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 font-medium transition-colors focus-visible:ring-4 focus-visible:ring-pink-500/30 focus-visible:outline-none",
+            skillsOpen
+              ? "border-pink-600 bg-pink-600 text-white"
+              : "border-gray-200 bg-white text-gray-700 hover:border-accent hover:text-accent dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:text-pink-400",
+          )}
+        >
+          <FaFilter aria-hidden="true" className="size-3" /> Filter by skill
+        </button>
         <p ref={statusRef} tabIndex={-1} aria-live="polite" className="scroll-mt-24 outline-none">
           Showing {shown.length} of {all.length} entries
           {skill && (
@@ -364,6 +351,23 @@ export function Timeline({ groups }: { groups: ResumeGroup[] }) {
             <FaXmark aria-hidden="true" /> Clear skill
           </button>
         )}
+      </div>
+
+      <div
+        id={skillsId}
+        hidden={!skillsOpen}
+        role="group"
+        aria-label="Filter the resume by skill"
+        className="mt-4 flex animate-rise flex-wrap gap-2 print:hidden [&[hidden]]:hidden"
+      >
+        {getTopSkills(all).map((name) => (
+          <SkillButton
+            key={name}
+            skill={name}
+            active={skill === name}
+            onClick={() => toggleSkill(name)}
+          />
+        ))}
       </div>
 
       {visible.map((group) => (
