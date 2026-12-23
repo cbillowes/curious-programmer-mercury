@@ -141,6 +141,20 @@
   /* The verdict in the about page's game, landing like a rubber stamp. */
   --animate-stamp: stamp 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
 
+  /* Hero images zoom and pan. Each step zooms in enough to keep the edges out of view. */
+  --animate-drift: drift 40s ease-in-out infinite alternate;
+
+  @keyframes drift {
+    50% {
+      scale: 1.16;
+      translate: 3.5% -2.5%;
+    }
+    to {
+      scale: 1.1;
+      translate: -3.5% 2%;
+    }
+  }
+
   @keyframes stamp {
     from {
       opacity: 0;

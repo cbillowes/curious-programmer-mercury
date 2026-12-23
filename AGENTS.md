@@ -214,6 +214,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── scroll-progress.tsx          # Reading progress bar + percentage; only on content pages (content.tsx, resume-entry.tsx)
 │   ├── hero.tsx                     # Hero image with credit attribution
+│   ├── hero-drift.tsx               # Slow zoom and pan of the hero image, with a pause button above the credit
 │   ├── preview.tsx                  # Large article/course preview, alternating sides (courses, tag and year pages)
 │   ├── content-list.tsx             # Blog + scribbles list by year: text/tag/featured filters, cover beside the active row
 │   ├── year-chart.tsx               # Bar per year that filters the content list
@@ -235,6 +236,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
 │   ├── tweet.tsx                    # Tweet card drawn from Twitter embed code; nothing loaded from Twitter
 │   ├── curious-field.tsx            # Home hero backdrop: code glyphs that lean towards the pointer, with a pause button
+│   ├── pause-button.tsx             # Pause/play button for decorative animations (hero-drift.tsx, curious-field.tsx)
 │   ├── button.tsx                   # Primary button
 │   ├── badge.tsx                    # Small label/tag badge
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)

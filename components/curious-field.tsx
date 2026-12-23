@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useThemeMode } from "@/hooks/use-theme-mode";
-import { FaPause, FaPlay } from "react-icons/fa6";
 
 import { createGlyphField, type GlyphField } from "@/lib/glyph-field";
+import { PauseButton } from "@/components/pause-button";
 
 /**
  * A decorative field of code glyphs that lean towards the pointer, filling the
@@ -37,16 +37,12 @@ export function CuriousField() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 size-full mask-b-from-70% font-mono print:hidden"
       />
-      <button
-        type="button"
-        onClick={() => setPaused(!paused)}
-        className="absolute right-4 bottom-4 z-10 cursor-pointer rounded-full border border-gray-300 bg-white/70 p-2.5 text-xs text-gray-600 backdrop-blur transition-colors hover:border-accent hover:text-accent focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none motion-reduce:hidden dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300 print:hidden"
-      >
-        <span className="sr-only">
-          {paused ? "Play background animation" : "Pause background animation"}
-        </span>
-        {paused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
-      </button>
+      <PauseButton
+        paused={paused}
+        onToggle={() => setPaused(!paused)}
+        label="background animation"
+        className="absolute right-4 bottom-4 z-10"
+      />
     </>
   );
 }
