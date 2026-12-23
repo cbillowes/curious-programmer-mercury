@@ -97,7 +97,7 @@ export async function generateMetadata() {
 export default function AboutPage() {
   return (
     <Page>
-      <ProfileIntro title="Hi, I’m Clarice." tagline="Curious by nature, still figuring it out.">
+      <ProfileIntro title="Hey, I’m Clarice." tagline="Curious by nature, still figuring it out.">
         <ul className="flex gap-6" aria-label="Find me online">
           {socials.map(({ href, name, icon: Icon }) => (
             <li key={name}>
