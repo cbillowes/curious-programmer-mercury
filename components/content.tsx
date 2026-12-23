@@ -15,6 +15,7 @@ import { Markdown } from "@/components/markdown";
 import { Metadata } from "@/components/metadata";
 import { Modal, ModalBody, ModalHeader } from "@/components/modal";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { SelectionToolbar } from "@/components/selection-toolbar";
 import { ShareWidget } from "@/components/share";
 import { StickyHeader } from "@/components/sticky-header";
 import { Summary } from "@/components/summary";
@@ -249,9 +250,11 @@ export function ArticleContent({ article }: { article: Article }) {
         <Author />
       </header>
       <PageStickyHeader number={number} title={title} type={type} to="/blog" />
-      <section id="article" className="mx-auto mb-8 max-w-3xl">
-        <Markdown content={content} />
-      </section>
+      <SelectionToolbar title={title} slug={slug}>
+        <section id="article" className="mx-auto mb-8 max-w-3xl">
+          <Markdown content={content} />
+        </section>
+      </SelectionToolbar>
       <ShareWidget title={title} url={slug} />
       <Navigation previous={previous} next={next} />
       <Comments />
@@ -279,9 +282,11 @@ export function ScribbleContent({ scribble }: { scribble: Scribble }) {
         <Author />
       </header>
       <PageStickyHeader number={number} title={title} type={type} to="/scribbles" />
-      <section id="article" className="mx-auto mb-8 max-w-3xl">
-        <Markdown content={content} />
-      </section>
+      <SelectionToolbar title={title} slug={slug}>
+        <section id="article" className="mx-auto mb-8 max-w-3xl">
+          <Markdown content={content} />
+        </section>
+      </SelectionToolbar>
       <ShareWidget title={title} url={slug} />
       <Navigation previous={previous} next={next} />
       <Comments />
@@ -327,28 +332,30 @@ export function CourseContent({ course }: { course: Course }) {
       {number && title && type && (
         <PageStickyHeader number={number} title={title} type={type} to="/courses" />
       )}
-      <section id="article" className="mx-auto mb-8 max-w-3xl">
-        {content && <Markdown content={content} />}
-        <nav>
-          <h2>Pages</h2>
-          {pages?.map(
-            (page, index) =>
-              page && (
-                <div
-                  key={index}
-                  className="flex items-center justify-between border-b border-dashed px-4 py-4 hover:bg-pink-600"
-                >
-                  <Link
-                    href={page.slug}
-                    className="block w-full font-normal! text-black! hover:text-white! dark:text-white!"
+      <SelectionToolbar title={title ?? ""} slug={slug ?? ""}>
+        <section id="article" className="mx-auto mb-8 max-w-3xl">
+          {content && <Markdown content={content} />}
+          <nav>
+            <h2>Pages</h2>
+            {pages?.map(
+              (page, index) =>
+                page && (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between border-b border-dashed px-4 py-4 hover:bg-pink-600"
                   >
-                    {"number" in page && page.number}. {page.title}
-                  </Link>
-                </div>
-              ),
-          )}
-        </nav>
-      </section>
+                    <Link
+                      href={page.slug}
+                      className="block w-full font-normal! text-black! hover:text-white! dark:text-white!"
+                    >
+                      {"number" in page && page.number}. {page.title}
+                    </Link>
+                  </div>
+                ),
+            )}
+          </nav>
+        </section>
+      </SelectionToolbar>
       {title && slug && <ShareWidget title={title} url={slug} />}
       <Navigation previous={previous} next={next} />
       <Comments />
@@ -409,9 +416,11 @@ export function CoursePageContent({ coursePage, course }: { coursePage: Course; 
         </div>
         <Author />
       </header>
-      <section id="article" className="mx-auto mb-8 max-w-3xl">
-        {content && <Markdown content={content} />}
-      </section>
+      <SelectionToolbar title={title ?? ""} slug={slug ?? ""}>
+        <section id="article" className="mx-auto mb-8 max-w-3xl">
+          {content && <Markdown content={content} />}
+        </section>
+      </SelectionToolbar>
       {title && slug && <ShareWidget title={title} url={slug} />}
       <Navigation previous={previous} next={next} />
       <Comments />

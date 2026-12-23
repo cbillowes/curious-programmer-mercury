@@ -5,6 +5,8 @@ import { useThemeMode } from "@/hooks/use-theme-mode";
 
 import { Link } from "./link";
 
+export const COMMENTS_ID = "comments";
+
 const UTTERANCES_ORIGIN = "https://utteranc.es";
 
 export function Comments() {
@@ -47,7 +49,12 @@ export function Comments() {
   }, [theme]);
 
   return (
-    <div>
+    <section
+      id={COMMENTS_ID}
+      aria-label="Comments"
+      tabIndex={-1}
+      className="scroll-mt-32 focus:outline-none"
+    >
       <div className="mt-4" ref={commentsRef} />
       <div className="mt-2 text-center text-xs leading-loose opacity-70">
         By commenting, you automatically agree to the{" "}
@@ -72,6 +79,6 @@ export function Comments() {
         </Link>
         .
       </div>
-    </div>
+    </section>
   );
 }
