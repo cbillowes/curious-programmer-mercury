@@ -1,0 +1,58 @@
+/** A statement about me for the "Fact or fib?" game, and the post that tells the full story. */
+export type AboutClaim = {
+  statement: string;
+  isFact: boolean;
+  truth: string;
+  href: string;
+  post: string;
+};
+
+export const aboutClaims: AboutClaim[] = [
+  {
+    statement: "I got my first Clojure lesson at a trampoline park.",
+    isFact: true,
+    truth: "My friend Len taught me the basics on a napkin while his daughter bounced around.",
+    href: "/blog/my-wonderland-from-net-to-clojure",
+    post: "My wonderland from .NET to Clojure",
+  },
+  {
+    statement: "Public speaking comes naturally to me.",
+    isFact: false,
+    truth:
+      "At my first conference talk I was shaking and wanted to run away. People told me I didn’t look nervous. I was very nervous.",
+    href: "/blog/the-fear-behind-the-scenes",
+    post: "The fear behind the scenes",
+  },
+  {
+    statement: "I found a security hole in my router because I thought it was ugly.",
+    isFact: true,
+    truth:
+      "I only wanted to restyle its web page. Then I found out that anyone could log in to it from the outside, and the colours had to wait.",
+    href: "/blog/how-i-discovered-a-security-vulnerability-with-our-router",
+    post: "How I discovered a security vulnerability with our router",
+  },
+  {
+    statement: "I built this blog once and got it right the first time.",
+    isFact: false,
+    truth:
+      "I rebuilt the first version from scratch several times, because it had to be “perfect” before anyone saw it.",
+    href: "/blog/rubyfuza-2017-conference",
+    post: "Rubyfuza 2017 Conference",
+  },
+  {
+    statement: "I once deleted an about page, then needed it back.",
+    isFact: true,
+    truth:
+      "I wasn’t happy with it, so I deleted the lot. Months later I was playing detective in Git to find it again. This page is living dangerously.",
+    href: "/blog/how-can-i-find-deleted-stuff-in-git",
+    post: "How can I find deleted stuff in Git?",
+  },
+  {
+    statement: "I race through books.",
+    isFact: false,
+    truth:
+      "I’m a slow reader who is getting back into the habit. It used to be mostly crime thrillers; now it’s more non-fiction.",
+    href: "/blog/the-fish-philosophy-a-guide-to-fun-and-engaging-workplaces",
+    post: "The FISH! Philosophy",
+  },
+];

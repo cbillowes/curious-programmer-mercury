@@ -194,7 +194,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   │   ├── page.tsx                 # All courses list
 │   │   ├── [slug]/page.tsx          # Course index page
 │   │   └── [slug]/[number]/[pageSlug]/page.tsx  # Individual course page
-│   ├── about/page.tsx               # About: article-style layout (hero, title, tech badges, social links, bio, stats, resume CTA)
+│   ├── about/page.tsx               # About: small portrait, story at three lengths, "Fact or fib?" game, random post
 │   ├── tags/page.tsx                # Tag taxonomy: category jump links, sections of subcategories with tag pills
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/page.tsx              # Resume: article-style header, summary, filterable timeline
@@ -217,6 +217,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── preview.tsx                  # Large article/course preview, alternating sides (courses, tag and year pages)
 │   ├── content-list.tsx             # Blog + scribbles list by year: text/tag/featured filters, cover beside the active row
 │   ├── year-chart.tsx               # Bar per year that filters the content list
+│   ├── story-length.tsx            # Radio buttons that switch between longer and shorter versions of a story (about page)
+│   ├── fact-or-fib.tsx              # Guessing game about me; answers link to posts (about page)
 │   ├── surprise.tsx                 # "Surprise me": rolls through the listed posts and settles on one
 │   ├── tilt.tsx                     # Leans its content towards the mouse (preview covers)
 │   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
@@ -262,6 +264,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   └── use-theme-mode.ts            # useThemeMode() — mode, computedMode, setMode, toggleMode
 │
 ├── data/                            # Static content (processed by content-collections at build time)
+│   ├── about.ts                     # Statements for the about page's "Fact or fib?" game
 │   ├── sidebar.ts                   # sidebarItems array + getGroup() helper
 │   ├── tags.ts                      # Tag taxonomy: categories → subcategories → tags
 │   ├── checks/                      # Generated content check reports

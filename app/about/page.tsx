@@ -1,21 +1,27 @@
 import NextLink from "next/link";
-import { FaNodeJs } from "react-icons/fa";
-import { FaArrowRight, FaGithub, FaLinkedin, FaStackOverflow } from "react-icons/fa6";
-import { RiNextjsFill, RiUser3Line } from "react-icons/ri";
-import { SiClojure, SiGooglecloud } from "react-icons/si";
+import { aboutClaims } from "@/data/about";
+import { FaGithub, FaLinkedin, FaStackOverflow } from "react-icons/fa6";
 
 import { getArticles } from "@/lib/articles";
-import { getCourses } from "@/lib/courses";
-import { CAREER_START_YEAR } from "@/lib/resume";
-import { getScribbles } from "@/lib/scribbles";
-import { cn, getPageMetadata } from "@/lib/utils";
-import { Container } from "@/components/container";
-import { PageTitle } from "@/components/content";
-import { Hero } from "@/components/hero";
+import { toContentListItems } from "@/lib/content-list";
+import { getPageMetadata } from "@/lib/utils";
+import { CuriousField } from "@/components/curious-field";
+import { FactOrFib } from "@/components/fact-or-fib";
+import { ImageContainer } from "@/components/image-container";
 import { Link } from "@/components/link";
 import { Page } from "@/components/page";
+import { StoryLength } from "@/components/story-length";
+import { Surprise } from "@/components/surprise";
+import { Tilt } from "@/components/tilt";
 
-const BLOG_START_YEAR = 2015;
+/** Matches the header and the home page. */
+const CONTENT_WIDTH = "mx-auto max-w-sm md:max-w-3xl";
+
+const HEADING =
+  "text-3xl leading-tight font-extrabold tracking-tighter text-gray-900 md:text-4xl dark:text-white";
+
+const INLINE_LINK =
+  "font-medium text-accent underline underline-offset-4 hover:no-underline dark:text-pink-400";
 
 const socials = [
   { href: "https://github.com/cbillowes", name: "GitHub", icon: FaGithub },
@@ -27,163 +33,165 @@ const socials = [
   },
 ];
 
-const tools = [
-  { href: "https://clojure.org/", name: "Clojure", icon: SiClojure },
-  { href: "https://nodejs.org/", name: "Node.js", icon: FaNodeJs },
-  { href: "https://nextjs.org/", name: "Next.js", icon: RiNextjsFill },
-  { href: "https://cloud.google.com/", name: "Google Cloud", icon: SiGooglecloud },
+const story = [
+  {
+    label: "5 seconds",
+    content: <p>I make software, I live on an island, and I write about what I learn.</p>,
+  },
+  {
+    label: "30 seconds",
+    content: (
+      <>
+        <p>
+          I&rsquo;m a software engineer from South Africa, now living in Grand Baie, Mauritius. I
+          work remotely at Arity Craft, mostly in Clojure, a language with a lot of brackets that I
+          have grown very fond of.
+        </p>
+        <p>
+          I&rsquo;ve been writing here since 2015. Some of it is about code. A lot of it is about
+          the people who write it, and the doubts we don&rsquo;t always mention.
+        </p>
+      </>
+    ),
+  },
+  {
+    label: "The long story",
+    content: (
+      <>
+        <p>
+          I started in 2002, making websites for local businesses in Springs, South Africa: a
+          newspaper, a steel company, a pub. After that came years of .NET, where I was comfortable
+          and had no plans to leave.
+        </p>
+        <p>
+          Then I was passed over for a promotion, around the time a friend introduced me to Clojure.
+          I jumped, and went from experienced developer to struggling to build a simple web page. It
+          was humbling. It also turned out to be{" "}
+          <NextLink href="/blog/my-wonderland-from-net-to-clojure" className={INLINE_LINK}>
+            the best move I&rsquo;ve made
+          </NextLink>
+          .
+        </p>
+        <p>
+          A few years later I was asked if I&rsquo;d like to move to Mauritius. My considered
+          response was &ldquo;Erm, obvs!&rdquo; I&rsquo;m still here, still learning, and working on{" "}
+          <NextLink href="/blog/my-journey-to-self-mastery" className={INLINE_LINK}>
+            getting a little better at things
+          </NextLink>
+          , one small step at a time.
+        </p>
+      </>
+    ),
+  },
 ];
 
 export async function generateMetadata() {
   return getPageMetadata({
     title: "About",
     description:
-      "Meet Clarice Bouwer, a polyglot full-stack software engineer who leads teams with empathy, crafts software with precision and writes about it all.",
+      "Hi, I'm Clarice Bouwer, a software engineer in Mauritius. Pick how much of my story you have time for, then guess which facts about me are fibs.",
     slug: "/about",
     image: "/hero/hero.webp",
     type: "website",
   });
 }
 
-function Stat({ value, label, href }: { value: number; label: string; href?: string }) {
-  const content = (
-    <>
-      <span className="block text-3xl font-extrabold tracking-tighter text-pink-600 md:text-4xl dark:text-pink-500">
-        {value}
-      </span>
-      <span className="text-sm text-gray-600 dark:text-gray-300">{label}</span>
-    </>
-  );
-  const className =
-    "block h-full w-full rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-800";
-
-  return (
-    <li>
-      {href ? (
-        <NextLink href={href} className={cn(className, "transition-colors hover:border-accent")}>
-          {content}
-        </NextLink>
-      ) : (
-        <div className={className}>{content}</div>
-      )}
-    </li>
-  );
-}
-
 export default function AboutPage() {
-  const year = new Date().getFullYear();
-
   return (
     <Page>
-      <Hero image="/hero/hero.webp" title="Clarice Bouwer" />
-      <Container>
-        <article className="mx-auto w-full">
-          <header className="mb-2 lg:mb-4">
-            <p className="my-3 text-center whitespace-nowrap uppercase opacity-70">
-              <RiUser3Line className="inline-block p-2 text-4xl" aria-hidden="true" />
-              About me
-            </p>
-            <PageTitle>Hi, I&rsquo;m Clarice Bouwer.</PageTitle>
-            <p className="text-center text-gray-600 dark:text-gray-400">
-              Senior Software Engineer at Arity Craft Limited &middot; Grand Baie, Mauritius
-              &middot; Remote
-            </p>
-            <ul className="flex flex-wrap justify-center" aria-label="Tech I enjoy">
-              {tools.map(({ href, name, icon: Icon }) => (
-                <li key={name}>
-                  <Link
-                    href={href}
-                    title={name}
-                    hideExternal={true}
-                    showTooltip={false}
-                    className="mx-1 mt-4 inline-flex items-center gap-2 rounded bg-yellow-300 px-4 py-1 text-yellow-900 transition-colors hover:bg-pink-600 hover:text-white"
-                  >
-                    <Icon aria-hidden="true" /> {name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-8 mb-6 flex justify-center gap-6" aria-label="Find me online">
-              {socials.map(({ href, name, icon: Icon }) => (
-                <li key={name}>
-                  <Link
-                    href={href}
-                    title={name}
-                    hideExternal={true}
-                    showTooltip={false}
-                    className="text-gray-500 transition-colors hover:text-accent dark:text-gray-400 dark:hover:text-accent"
-                  >
-                    <Icon className="size-7" aria-hidden="true" />
-                    <span className="sr-only">{name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </header>
-
-          <section id="article" className="mx-auto max-w-3xl">
-            <h2>My story</h2>
-            <p>
-              I&rsquo;m a polyglot full-stack software engineer specialising in web development,
-              with {year - CAREER_START_YEAR} years of experience delivering digital solutions
-              across industries such as media, event registration, cloud, virtualisation and
-              InsureTech.
-            </p>
-            <p>
-              Most recently I co-led a remote team of 15 at Cloudsure Limited and Simply Financial
-              Services, building a next-generation digital life insurance platform on a
-              Clojure-based Polylith architecture spanning more than 15 repositories.
-            </p>
-            <p>
-              I believe in leading teams with empathy and crafting software with precision. I care
-              about systems thinking, strong development practices, elegant code and creating
-              exceptional experiences for users and developers alike.
-            </p>
-
-            <h2>Why I write</h2>
-            <p>
-              I learn things, then I share knowledge. I&rsquo;ve been writing on Curious Programmer
-              since {BLOG_START_YEAR}, covering everything from soft skills and team dynamics to
-              Clojure, JavaScript and the tools I use every day. ✨
-            </p>
-          </section>
-
-          <ul className="mx-auto mb-12 grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4">
-            <Stat value={year - BLOG_START_YEAR} label="Years of writing" />
-            <Stat value={getArticles().length} label="Articles" href="/blog" />
-            <Stat value={getScribbles().length} label="Scribbles" href="/scribbles" />
-            <Stat value={getCourses().length} label="Courses" href="/courses" />
-          </ul>
-
-          <section
-            aria-labelledby="next-heading"
-            className="mx-auto flex max-w-3xl flex-col items-start gap-6 rounded-2xl bg-linear-to-r from-pink-600 to-violet-700 p-8 text-white shadow-lg md:flex-row md:items-center md:justify-between"
-          >
+      <section
+        aria-labelledby="about-heading"
+        className="relative isolate px-4 pt-14 pb-20 md:pt-20 md:pb-24"
+      >
+        <CuriousField />
+        <div className={CONTENT_WIDTH}>
+          <div data-field-avoid className="flex w-fit animate-rise items-center gap-5 md:gap-8">
+            <Tilt className="shrink-0">
+              <ImageContainer
+                width={96}
+                height={96}
+                src="/headshot.webp"
+                alt="Clarice Bouwer"
+                className="rounded-full border-4 border-white shadow-lg dark:border-gray-700"
+                priority={true}
+              />
+            </Tilt>
             <div>
-              <h2 id="next-heading" className="text-2xl font-extrabold tracking-tighter">
-                Want the full picture?
-              </h2>
-              <p className="mt-1 text-pink-100">
-                My resume covers my roles, talks and the tech I&rsquo;ve worked with.
+              <h1
+                id="about-heading"
+                className="text-4xl leading-tight font-extrabold tracking-tighter text-gray-900 md:text-6xl dark:text-white"
+              >
+                Hi, I&rsquo;m Clarice.
+              </h1>
+              <p className="mt-1 text-gray-600 md:text-lg dark:text-gray-300">
+                Curious by nature, still figuring it out.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/resume"
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-medium text-pink-700 hover:bg-pink-50 focus:ring-4 focus:ring-white/50 focus:outline-none"
-              >
-                View my resume <FaArrowRight aria-hidden="true" />
-              </Link>
-              <Link
-                href="/blog"
-                className="inline-flex items-center rounded-lg border border-white/60 px-5 py-3 font-medium text-white hover:bg-white/10 focus:ring-4 focus:ring-white/50 focus:outline-none"
-              >
-                Read the blog
-              </Link>
-            </div>
-          </section>
-        </article>
-      </Container>
+          </div>
+          <ul
+            data-field-avoid
+            className="mt-8 flex w-fit animate-rise gap-6 [animation-delay:120ms]"
+            aria-label="Find me online"
+          >
+            {socials.map(({ href, name, icon: Icon }) => (
+              <li key={name}>
+                <Link
+                  href={href}
+                  title={name}
+                  hideExternal={true}
+                  showTooltip={false}
+                  className="text-gray-600 transition-colors hover:text-accent dark:text-gray-300 dark:hover:text-pink-400"
+                >
+                  <Icon className="size-7" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-label="My story" className="px-4 pb-20">
+        <div className={CONTENT_WIDTH}>
+          <StoryLength legend="How much time do you have?" versions={story} />
+        </div>
+      </section>
+
+      <section aria-labelledby="game-heading" className="px-4 pb-20">
+        <div className={CONTENT_WIDTH}>
+          <h2 id="game-heading" className={HEADING}>
+            Fact or fib?
+          </h2>
+          <p className="mt-2 mb-8 text-gray-600 md:text-lg dark:text-gray-300">
+            Some of these are true. Some are me wishing.
+          </p>
+          <FactOrFib claims={aboutClaims} />
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="next-heading"
+        className="-mb-5 border-t border-gray-200 bg-white px-4 py-16 dark:border-gray-800 dark:bg-gray-950"
+      >
+        <div className={CONTENT_WIDTH}>
+          <h2 id="next-heading" className={HEADING}>
+            Now read something
+          </h2>
+          <p className="mt-2 mb-6 text-gray-600 md:text-lg dark:text-gray-300">
+            Let the dice pick a post, or{" "}
+            <NextLink href="/blog" className={INLINE_LINK}>
+              browse them all
+            </NextLink>
+            . If you came for the serious version, that&rsquo;s{" "}
+            <NextLink href="/resume" className={INLINE_LINK}>
+              my resume
+            </NextLink>
+            .
+          </p>
+          <div className="flex flex-col items-start gap-4">
+            <Surprise items={toContentListItems(getArticles())} />
+          </div>
+        </div>
+      </section>
     </Page>
   );
 }

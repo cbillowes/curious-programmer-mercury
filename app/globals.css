@@ -138,6 +138,16 @@
   --animate-heartbeat: heartbeat 1.6s ease-in-out 1.1s backwards;
   --animate-measure: measure 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.9s backwards;
 
+  /* The verdict in the about page's game, landing like a rubber stamp. */
+  --animate-stamp: stamp 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 2.5;
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
@@ -239,7 +249,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
   .animate-heartbeat,
-  .animate-measure {
+  .animate-measure,
+  .animate-stamp {
     animation: none;
   }
 }
