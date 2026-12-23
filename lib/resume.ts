@@ -93,7 +93,9 @@ function toEntry({ slug, resume }: Resume): ResumeEntry {
     dates = formatDate(start, { day: "numeric", month: "long", year: "numeric" });
   } else if (start) {
     const month: Intl.DateTimeFormatOptions = { month: "short", year: "numeric" };
-    dates = `${formatDate(start, month)} – ${end ? formatDate(end, month) : "Present"}`;
+    const from = formatDate(start, month);
+    const to = end ? formatDate(end, month) : "Present";
+    dates = from === to ? from : `${from} – ${to}`;
     duration = toDuration(start, end ?? new Date());
   }
 

@@ -54,6 +54,7 @@ You should also ensure that the website is functional, responsive and accessible
 | Formatting          | Prettier                    | —       | With `prettier-plugin-tailwindcss` + `@ianvs/prettier-plugin-sort-imports`                          |
 | Validation          | Zod                         | 4.6.7   | Used in content-collections schema definitions                                                      |
 | Media Processing    | `sharp` + `ffmpeg` CLI      | 0.35.6  | Via Node scripts in `scripts/`; `ffmpeg` binary must be installed                                   |
+| PDF                 | `@react-pdf/renderer`       | 4.9.2   | Resume PDF in `components/resume-pdf.tsx`; fonts from `@fontsource/open-sans` 5.3.1                 |
 
 ---
 
@@ -197,6 +198,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── tags/page.tsx                # Tag taxonomy: category jump links, sections of subcategories with tag pills
 │   ├── tag/[tag]/page.tsx           # Content by tag
 │   ├── resume/page.tsx              # Resume: article-style header, summary, filterable timeline
+│   ├── resume/clarice-bouwer-resume.pdf/route.tsx  # The resume PDF, rendered once at build time
 │   ├── resume/[slug]/page.tsx       # Individual resume entry (static params, metadata)
 │   ├── community/page.tsx
 │   ├── privacy/page.tsx
@@ -234,10 +236,11 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── status.tsx                   # StatusMessage: shared 404/error layout at header width (pill, headline, actions, terminal)
 │   ├── error.tsx                    # ErrorMessage: StatusMessage with retry, home link, error reference and dev stack trace
 │   ├── not-found.tsx                # NotFoundMessage: StatusMessage showing the missing path, home and blog links
-│   ├── timeline.tsx                 # Resume timeline: category + skill filters, print button, entry cards
+│   ├── timeline.tsx                 # Resume timeline: category + skill filters, PDF download, entry cards
 │   ├── resume-entry.tsx             # Resume entry page: header, fact cards, lead, content (quote for testimonials), newer/older links
 │   ├── entry-steps.tsx              # Dots + arrow keys that step through a resume category's entries
 │   ├── skill-trail.tsx              # Resume entry tech badges: press one to see where else it was used
+│   ├── resume-pdf.tsx               # Resume PDF: two A4 pages, only the latest three roles described (react-pdf, not for the browser)
 │   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
 │
 ├── lib/                             # Server-side data access and utilities
@@ -246,6 +249,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
+│   ├── profile.ts                   # Name, headline, contacts and summary shared by the resume page and PDF
 │   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()
 │   ├── config.ts                    # Env var constants (Algolia, website URL)
 │   ├── glyph-field.ts               # Canvas drawing and animation loop behind components/curious-field.tsx

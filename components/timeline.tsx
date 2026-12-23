@@ -319,15 +319,15 @@ export function Timeline({ groups }: { groups: ResumeGroup[] }) {
             />
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          aria-label="Print resume"
-          title="Print resume"
-          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:border-accent hover:text-accent focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+        <a
+          href="/resume/clarice-bouwer-resume.pdf"
+          download
+          aria-label="Download resume as a PDF"
+          title="Download resume as a PDF"
+          className="inline-flex size-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:border-accent hover:text-accent focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
         >
           <FaPrint aria-hidden="true" />
-        </button>
+        </a>
       </div>
 
       <div

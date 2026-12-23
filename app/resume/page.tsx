@@ -1,8 +1,13 @@
-import { IconType } from "react-icons";
-import { FaGithub, FaGlobe, FaLinkedin } from "react-icons/fa6";
 import { RiFileUserLine } from "react-icons/ri";
 
-import { CAREER_START_YEAR, getResumeGroups } from "@/lib/resume";
+import {
+  getProfileSummary,
+  getYearsOfExperience,
+  PROFILE_CONTACTS,
+  PROFILE_HEADLINE,
+  PROFILE_NAME,
+} from "@/lib/profile";
+import { getResumeGroups } from "@/lib/resume";
 import { getPageMetadata } from "@/lib/utils";
 import { Container } from "@/components/container";
 import { PageTitle } from "@/components/content";
@@ -12,17 +17,10 @@ import { Page } from "@/components/page";
 import { Tilt } from "@/components/tilt";
 import { Timeline } from "@/components/timeline";
 
-const contacts: { href: string; label: string; icon: IconType }[] = [
-  { href: "https://curiousprogrammer.dev", label: "curiousprogrammer.dev", icon: FaGlobe },
-  { href: "https://github.com/cbillowes", label: "github.com/cbillowes", icon: FaGithub },
-  { href: "https://linkedin.com/in/cbouwer", label: "linkedin.com/in/cbouwer", icon: FaLinkedin },
-];
-
 export async function generateMetadata() {
-  const years = new Date().getFullYear() - CAREER_START_YEAR;
   return getPageMetadata({
     title: "Resume",
-    description: `A highly accomplished and passionate polyglot full-stack software engineer with ${years} years of experience delivering impactful digital solutions.`,
+    description: `A highly accomplished and passionate polyglot full-stack software engineer with ${getYearsOfExperience()} years of experience delivering impactful digital solutions.`,
     slug: "/resume",
     image: "/hero/headshot.webp",
     type: "website",
@@ -30,8 +28,6 @@ export async function generateMetadata() {
 }
 
 export default function ResumePage() {
-  const years = new Date().getFullYear() - CAREER_START_YEAR;
-
   return (
     <Page>
       <Container>
@@ -53,16 +49,13 @@ export default function ResumePage() {
               <RiFileUserLine className="inline-block p-2 text-4xl" aria-hidden="true" />
               Resume
             </p>
-            <PageTitle>Clarice Bouwer</PageTitle>
-            <p className="text-center text-gray-600 dark:text-gray-400">
-              Senior Software Engineer at Arity Craft Limited &middot; Grand Baie, Mauritius
-              &middot; Remote
-            </p>
+            <PageTitle>{PROFILE_NAME}</PageTitle>
+            <p className="text-center text-gray-600 dark:text-gray-400">{PROFILE_HEADLINE}</p>
             <ul
               className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2"
               aria-label="Contact details"
             >
-              {contacts.map(({ href, label, icon: Icon }) => (
+              {PROFILE_CONTACTS.map(({ href, label, icon: Icon }) => (
                 <li key={href}>
                   <Link
                     href={href}
@@ -79,21 +72,9 @@ export default function ResumePage() {
           </header>
 
           <section id="article" aria-label="Summary" className="mx-auto mt-12 max-w-3xl print:mt-4">
-            <p>
-              A seasoned polyglot full-stack software engineer specializing in web development with{" "}
-              {years} years of experience delivering digital solutions across industries such as
-              media, event registration, cloud, virtualization, and InsureTech.
-            </p>
-            <p>
-              Recently co-led a remote team of 15 at Cloudsure Limited and Simply Financial
-              Services, building a next-generation digital life insurance platform on a
-              Clojure-based Polylith architecture spanning more than 15 repositories.
-            </p>
-            <p>
-              Proven track record highlights innovation, systems thinking, and empathetic leadership
-              in guiding high-performing teams. Dedicated to writing elegant code, fostering strong
-              development practices, and creating exceptional user experiences.
-            </p>
+            {getProfileSummary().map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </section>
 
           <div className="mx-auto mt-16 max-w-5xl print:mt-6">
