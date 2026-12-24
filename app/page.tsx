@@ -201,9 +201,9 @@ export default function HomePage() {
             data-field-avoid
             className="w-fit text-[clamp(1.5rem,7.7vw,2rem)] leading-tight font-extrabold tracking-tighter text-gray-900 md:text-6xl md:leading-tight dark:text-white"
           >
-            <span className="block animate-rise [animation-delay:80ms]">Leading teams </span>
+            <span className="block animate-rise [animation-delay:80ms]">I interact </span>
             <span className="block animate-rise [animation-delay:180ms]">
-              with <Empathy /> &amp; crafting{" "}
+              with <Empathy /> &amp; craft{" "}
             </span>
             <span className="block animate-rise [animation-delay:280ms]">
               software with <Precision />.
@@ -224,8 +224,7 @@ export default function HomePage() {
             />
             <p className="max-w-2xl text-gray-600 md:text-lg dark:text-gray-300">
               {/* A plain Next.js link: our Link wraps itself in a <div>, which is invalid in a <p>. */}
-              Hi, I&rsquo;m Clarice. I learn things, then I share what I learn about software
-              engineering and the people who build it.{" "}
+              Hi, I&rsquo;m Clarice. I learn software-related things, then I share what I learn with the people who build stuff.{" "}
               <NextLink
                 href="/about"
                 className="font-medium text-accent underline-offset-4 hover:underline"
