@@ -140,7 +140,7 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | `` `img:...` ``                         | Renders ArticleImage component           |
 | Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title      |
 | Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame       |
-| Fenced ` ```footnote `                  | Small centred caption under a block      |
+| Fenced ` ```footnote `                  | Small centred caption; may contain HTML  |
 | Twitter embed code (`twitter-tweet`)    | Static tweet card; its script is dropped |
 
 Emoji shortcodes are processed via `node-emoji` before markdown rendering.
@@ -234,7 +234,6 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── page-contents.tsx            # "On this page": list of headings beside the text, or a button that opens it on smaller screens
 │   ├── selection-toolbar.tsx        # Copy, share or comment on text selected in a content page (content.tsx)
 │   ├── mermaid.tsx                  # Mermaid diagram renderer: site-palette theme, redrawn on light/dark change
-│   ├── footnote.tsx                 # Footnote: caption under a diagram, image or code block (```footnote)
 │   ├── gif-player.tsx               # GIF player with still-frame toggle
 │   ├── tweet.tsx                    # Tweet card drawn from Twitter embed code; nothing loaded from Twitter
 │   ├── curious-field.tsx            # Home hero backdrop: code glyphs that lean towards the pointer, with a pause button
@@ -262,6 +261,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
 │   ├── headings.ts                  # Rehype plugins for heading ids and outline; shared by the site and scripts/content.mjs
+│   ├── footnotes.ts                 # Rehype plugin for ```footnote captions (HTML allowed); shared by the site and scripts/content.mjs
 │   ├── quote.ts                     # getQuoteUrl(), getQuoteShareLinks(): links to selected text (components/selection-toolbar.tsx)
 │   ├── profile.ts                   # Name, headline, contacts and summary shared by the resume page and PDF
 │   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()

@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 
+import { rehypeFootnotes } from "@/lib/footnotes";
 import { rehypeHeadingIds } from "@/lib/headings";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/alert";
@@ -86,16 +87,13 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeRaw, rehypeHeadingIds]}
+      rehypePlugins={[rehypeFootnotes, rehypeRaw, rehypeHeadingIds]}
       components={{
-        // Diagrams and footnotes are not code: keep them out of the code block's <pre>.
+        // Diagrams are not code: keep them out of the code block's <pre>.
         pre: ({ node, children, ...props }) => {
           const code = node?.children[0];
           const className = code?.type === "element" ? code.properties.className : undefined;
-          if (
-            Array.isArray(className) &&
-            (className.includes("language-mermaid") || className.includes("language-footnote"))
-          ) {
+          if (Array.isArray(className) && className.includes("language-mermaid")) {
             return <>{children}</>;
           }
           return <pre {...props}>{children}</pre>;

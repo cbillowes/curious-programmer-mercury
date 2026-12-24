@@ -12,6 +12,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 
+import { rehypeFootnotes } from "../lib/footnotes.ts";
 import { rehypeHeadingIds } from "../lib/headings.ts";
 
 export const root = process.cwd();
@@ -58,7 +59,11 @@ export function renderContent(content, components) {
   return renderToStaticMarkup(
     createElement(
       ReactMarkdown,
-      { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw, rehypeHeadingIds], components },
+      {
+        remarkPlugins: [remarkGfm],
+        rehypePlugins: [rehypeFootnotes, rehypeRaw, rehypeHeadingIds],
+        components,
+      },
       emoji.emojify(content),
     ),
   );

@@ -224,7 +224,8 @@ export default function HomePage() {
             />
             <p className="max-w-2xl text-gray-600 md:text-lg dark:text-gray-300">
               {/* A plain Next.js link: our Link wraps itself in a <div>, which is invalid in a <p>. */}
-              Hi, I&rsquo;m Clarice. I learn software-related things, then I share what I learn with the people who build stuff.{" "}
+              Hi, I&rsquo;m Clarice. I learn software-related things, then I share what I learn with
+              the people who build stuff.{" "}
               <NextLink
                 href="/about"
                 className="font-medium text-accent underline-offset-4 hover:underline"
