@@ -142,6 +142,7 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame       |
 | Fenced ` ```footnote `                  | Small centred caption; may contain HTML  |
 | Lines starting with `>!`                | Emphasised text; framed, but not a quote |
+| `> !warn:`, `> !alert:`, `> !info:`     | `>!` in orange, red or blue with an icon |
 | Twitter embed code (`twitter-tweet`)    | Static tweet card; its script is dropped |
 
 Emoji shortcodes are processed via `node-emoji` before markdown rendering.
@@ -214,6 +215,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── page.tsx                     # Page wrapper (Header + Footer)
 │   ├── markdown.tsx                 # ReactMarkdown renderer with custom directive handling
 │   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent; exports PageTitle
+│   ├── callout.tsx                  # Emphasised text with an icon: `> !warn:`, `> !alert:`, `> !info:` (markdown)
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── scroll-progress.tsx          # Reading progress bar + percentage; only on content pages (content.tsx, resume-entry.tsx)
 │   ├── hero.tsx                     # Hero image with credit attribution

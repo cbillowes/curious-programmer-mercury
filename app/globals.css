@@ -401,8 +401,46 @@ body {
 }
 
 /* The padding already spaces the end of the text from the frame. */
-#article .emphasis > :last-child {
+#article .emphasis > :last-child,
+#article .emphasis-text > :last-child {
   @apply mb-0;
+}
+
+/* `> !warn:`, `> !alert:` and `> !info:` have their own colour and an icon (components/callout.tsx). */
+#article .emphasis[data-type] {
+  @apply flex gap-4;
+}
+
+#article .emphasis-text {
+  @apply min-w-0 flex-1;
+}
+
+#article .emphasis-icon {
+  @apply mt-1 size-6 shrink-0;
+}
+
+#article .emphasis[data-type="warn"] {
+  @apply border-orange-500 bg-orange-50 dark:bg-orange-500/10;
+}
+
+#article .emphasis[data-type="warn"] .emphasis-icon {
+  @apply text-orange-600 dark:text-orange-400;
+}
+
+#article .emphasis[data-type="alert"] {
+  @apply border-red-600 bg-red-50 dark:bg-red-500/10;
+}
+
+#article .emphasis[data-type="alert"] .emphasis-icon {
+  @apply text-red-600 dark:text-red-400;
+}
+
+#article .emphasis[data-type="info"] {
+  @apply border-blue-600 bg-blue-50 dark:bg-blue-500/10;
+}
+
+#article .emphasis[data-type="info"] .emphasis-icon {
+  @apply text-blue-600 dark:text-blue-400;
 }
 
 /*

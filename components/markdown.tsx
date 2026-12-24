@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { Alert } from "@/components/alert";
 import { ArticleImage } from "@/components/article-image";
 import { Badge } from "@/components/badge";
+import { Callout, isCalloutType } from "@/components/callout";
 import { CodeBlock, CodeInline } from "@/components/code-block";
 import { GifPlayer } from "@/components/gif-player";
 import { HeadingLink } from "@/components/heading-link";
@@ -125,6 +126,15 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
           );
         },
         table: ({ children }) => <Table>{children}</Table>,
+        // Emphasised text with a type, such as `> !warn:`, gets an icon.
+        div: ({ node, children, ...props }) => {
+          const type = node?.properties.dataType;
+          return isCalloutType(type) ? (
+            <Callout type={type}>{children}</Callout>
+          ) : (
+            <div {...props}>{children}</div>
+          );
+        },
         // Twitter's embed code becomes a card, so its script is not needed.
         blockquote: ({ node, children, ...props }) => {
           const tweet = parseTweet(node);

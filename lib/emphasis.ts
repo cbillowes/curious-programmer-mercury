@@ -9,24 +9,33 @@ type HtmlNode = {
   children?: HtmlNode[];
 };
 
+// `!` alone, or with a type: `!warn:`, `!alert:` or `!info:`.
+const MARKER = /^!(?:(warn|alert|info):)?[ \t]*/;
+const LINE_MARKERS = /\n!(?:(?:warn|alert|info):)?[ \t]*/g;
+
 const isParagraph = (node: HtmlNode) => node.tagName === "p";
 
-/** Whether a blockquote was written with `>!`: its first paragraph starts with the marker. */
-function isEmphasis(node: HtmlNode) {
-  if (node.tagName !== "blockquote") return false;
+/** The marker that starts a blockquote written with `>!`, or null for any other node. */
+function matchMarker(node: HtmlNode) {
+  if (node.tagName !== "blockquote") return null;
   const first = node.children?.find((child) => child.type === "element");
   const text = first && isParagraph(first) ? first.children?.[0] : undefined;
-  return text?.type === "text" && text.value?.startsWith("!") === true;
+  return text?.type === "text" ? MARKER.exec(text.value ?? "") : null;
 }
 
-/** Removes the `!` that starts each line of a paragraph, but not one inside a line. */
+/** Whether a paragraph holds nothing but white space. */
+function isBlank(paragraph: HtmlNode) {
+  return (paragraph.children ?? []).every((child) => child.type === "text" && !child.value?.trim());
+}
+
+/** Removes the marker that starts each line of a paragraph, but not one inside a line. */
 function removeMarkers(paragraph: HtmlNode) {
   let atLineStart = true;
   for (const child of paragraph.children ?? []) {
     if (child.type === "text") {
       const value = child.value ?? "";
-      const unmarked = atLineStart ? value.replace(/^![ \t]*/, "") : value;
-      child.value = unmarked.replace(/\n![ \t]*/g, "\n");
+      const unmarked = atLineStart ? value.replace(MARKER, "") : value;
+      child.value = unmarked.replace(LINE_MARKERS, "\n");
       atLineStart = value.endsWith("\n");
     } else {
       atLineStart = false;
@@ -36,15 +45,19 @@ function removeMarkers(paragraph: HtmlNode) {
 
 /**
  * Rehype plugin: turns blocks written with `>!` into emphasised text. Markdown
- * reads them as quotes, which they are not, so they become a plain <div>.
+ * reads them as quotes, which they are not, so they become a <div>. A type, as in
+ * `> !warn:`, is kept in `data-type` for components/callout.tsx.
  */
 export function rehypeEmphasis() {
   return function transform(tree: HtmlNode) {
     for (const node of tree.children ?? []) {
-      if (isEmphasis(node)) {
+      const marker = matchMarker(node);
+      if (marker) {
         node.tagName = "div";
-        node.properties = { className: ["emphasis"] };
+        node.properties = { className: ["emphasis"], ...(marker[1] && { dataType: marker[1] }) };
         node.children?.filter(isParagraph).forEach(removeMarkers);
+        // A marker on a line of its own leaves an empty paragraph behind.
+        node.children = node.children?.filter((child) => !isParagraph(child) || !isBlank(child));
       }
       transform(node);
     }
