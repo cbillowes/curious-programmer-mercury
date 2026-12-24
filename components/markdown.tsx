@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 
+import { rehypeEmphasis } from "@/lib/emphasis";
 import { rehypeFootnotes } from "@/lib/footnotes";
 import { rehypeHeadingIds } from "@/lib/headings";
 import { cn } from "@/lib/utils";
@@ -87,7 +88,7 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeFootnotes, rehypeRaw, rehypeHeadingIds]}
+      rehypePlugins={[rehypeEmphasis, rehypeFootnotes, rehypeRaw, rehypeHeadingIds]}
       components={{
         // Diagrams are not code: keep them out of the code block's <pre>.
         pre: ({ node, children, ...props }) => {

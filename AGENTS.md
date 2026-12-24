@@ -141,6 +141,7 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title      |
 | Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame       |
 | Fenced ` ```footnote `                  | Small centred caption; may contain HTML  |
+| Lines starting with `>!`                | Emphasised text; framed, but not a quote |
 | Twitter embed code (`twitter-tweet`)    | Static tweet card; its script is dropped |
 
 Emoji shortcodes are processed via `node-emoji` before markdown rendering.
@@ -261,6 +262,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── courses.ts                   # getCourses(), getCourseBySlug(), getCoursePages()
 │   ├── resume.ts                    # getResume(), getResumeBySlug(), getResumeSlugs(), getResumeGroups(), getResumeEntry(), CAREER_START_YEAR
 │   ├── headings.ts                  # Rehype plugins for heading ids and outline; shared by the site and scripts/content.mjs
+│   ├── emphasis.ts                  # Rehype plugin for `>!` emphasised text; shared by the site and scripts/content.mjs
 │   ├── footnotes.ts                 # Rehype plugin for ```footnote captions (HTML allowed); shared by the site and scripts/content.mjs
 │   ├── quote.ts                     # getQuoteUrl(), getQuoteShareLinks(): links to selected text (components/selection-toolbar.tsx)
 │   ├── profile.ts                   # Name, headline, contacts and summary shared by the resume page and PDF

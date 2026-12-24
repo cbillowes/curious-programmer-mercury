@@ -395,6 +395,16 @@ body {
   @apply pointer-events-none absolute top-0 left-3 font-serif text-7xl leading-none text-pink-600 select-none dark:text-pink-500;
 }
 
+/* Text emphasised with `>!`: tinted, and without the quote mark, to set it apart from a quote. */
+#article .emphasis {
+  @apply mb-8 rounded-r-lg border-l-8 border-yellow-400 bg-yellow-50 px-6 py-4 text-lg dark:bg-yellow-400/10;
+}
+
+/* The padding already spaces the end of the text from the frame. */
+#article .emphasis > :last-child {
+  @apply mb-0;
+}
+
 /*
  * Section break: a hairline that fades in from both edges, parted in the
  * middle by three dots in the link accent colour.

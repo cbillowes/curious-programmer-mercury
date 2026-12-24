@@ -19,8 +19,10 @@ export const toDateString = (date: Date) => {
 };
 
 export function extractExcerpt(content: string, maxLength: number = 160): string {
-  // Remove markdown
-  const text = removeMd(content).replace(/\s+/g, " ").trim();
+  // Remove markdown, including the `!` of `>!` emphasis (but not of a quoted image)
+  const text = removeMd(content.replace(/^(\s*>\s?)!(?!\[)/gm, "$1"))
+    .replace(/\s+/g, " ")
+    .trim();
 
   // If content is shorter than maxLength, return as is
   if (text.length <= maxLength) {
