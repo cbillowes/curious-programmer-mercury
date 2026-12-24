@@ -15,14 +15,16 @@ import { Modal, ModalBody, ModalHeader } from "@/components/modal";
 const TITLE = "On this page";
 // Fewer headings than this don't need a list.
 const MIN_HEADINGS = 2;
+// The start of the text: the `#article` section in components/content.tsx.
+const BEGINNING = { id: "article", text: "The beginning" };
 // Just below where a heading lands when it is jumped to (`scroll-mt-36`).
 const READING_LINE = 160;
 
 const indents = ["pl-4", "pl-8", "pl-12"];
 
-/** The id of the last heading scrolled past, which is the section being read. */
+/** The id of the last heading scrolled past, which is the section being read, or the beginning. */
 function useActiveHeading(headings: Heading[]) {
-  const [activeId, setActiveId] = useState<string>();
+  const [activeId, setActiveId] = useState(BEGINNING.id);
 
   useEffect(() => {
     function update() {
@@ -30,7 +32,7 @@ function useActiveHeading(headings: Heading[]) {
         const element = document.getElementById(id);
         return element && element.getBoundingClientRect().top <= READING_LINE;
       });
-      setActiveId(passed?.id);
+      setActiveId(passed?.id ?? BEGINNING.id);
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -74,7 +76,7 @@ function HeadingList({
         className,
       )}
     >
-      {headings.map(({ id, text, level }) => (
+      {[{ ...BEGINNING, level: topLevel }, ...headings].map(({ id, text, level }) => (
         <li key={id}>
           <a
             href={`#${id}`}
@@ -146,9 +148,10 @@ const components: Components = {
 };
 
 /**
- * Links to the headings in `content`, marking the section being read: a list
- * beside the text on wide screens, and a button that opens it on others. The
- * parent must be `relative` and wrap the text the list should stay beside.
+ * Links to the beginning of the text and the headings in `content`, marking the
+ * section being read: a list beside the text on wide screens, and a button that
+ * opens it on others. The parent must be `relative` and wrap the text the list
+ * should stay beside, in a section with the id `article`.
  */
 export function PageContents({ content }: { content: string }) {
   return (

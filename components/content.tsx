@@ -240,7 +240,7 @@ export function ArticleContent({ article }: { article: Article }) {
       <div className="relative">
         <PageContents content={content} />
         <SelectionToolbar title={title} slug={slug}>
-          <section id="article" className="mx-auto mb-8 max-w-3xl">
+          <section id="article" className="mx-auto mb-8 max-w-3xl scroll-mt-36">
             <Markdown content={content} />
           </section>
         </SelectionToolbar>
@@ -395,7 +395,7 @@ export function CoursePageContent({ coursePage, course }: { coursePage: Course; 
       <div className="relative">
         <PageContents content={content} />
         <SelectionToolbar title={title ?? ""} slug={slug ?? ""}>
-          <section id="article" className="mx-auto mb-8 max-w-3xl">
+          <section id="article" className="mx-auto mb-8 max-w-3xl scroll-mt-36">
             {content && <Markdown content={content} />}
           </section>
         </SelectionToolbar>
