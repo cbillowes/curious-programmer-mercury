@@ -8,8 +8,8 @@ tags:
   - Impostor Syndrome
   - Mindset
   - Personal Development
-creditSource: DALL-E
-creditLink: https://chatgpt.com/
+creditSource: ChatGPT
+creditLink: https://chat.openai.com/
 abstract: Overcoming impostor syndrome as a software engineer and team lead. Learn how to reframe self-doubt, lead with confidence, and grow beyond your fears.
 ---
 
