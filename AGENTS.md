@@ -54,26 +54,28 @@ You should also ensure that the website is functional, responsive and accessible
 | Formatting          | Prettier                    | —       | With `prettier-plugin-tailwindcss` + `@ianvs/prettier-plugin-sort-imports`                          |
 | Validation          | Zod                         | 4.6.7   | Used in content-collections schema definitions                                                      |
 | Media Processing    | `sharp` + `ffmpeg` CLI      | 0.35.6  | Via Node scripts in `scripts/`; `ffmpeg` binary must be installed                                   |
+| Music               | Web Audio API               | —       | Lo-fi loops in `public/music/`, synthesised by `scripts/make-music.mjs` (needs the `ffmpeg` binary) |
 | PDF                 | `@react-pdf/renderer`       | 4.9.2   | Resume PDF in `components/resume-pdf.tsx`; fonts from `@fontsource/open-sans` 5.3.1                 |
 
 ---
 
 ## Scripts
 
-| Script                 | Purpose                                                                  |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `pnpm dev`             | Start dev server + nodemon image watcher (concurrently)                  |
-| `pnpm build`           | Production build                                                         |
-| `pnpm start`           | Start production server                                                  |
-| `pnpm lint`            | Run ESLint                                                               |
-| `pnpm format`          | Format all files with Prettier                                           |
-| `pnpm format:check`    | Check formatting without writing                                         |
-| `pnpm search:index`    | Push content to Algolia (requires `.env.production`)                     |
-| `pnpm images:optimize` | Compress every image in `public/` at 80% quality and remake share images |
-| `pnpm images:list`     | List images used by content in `data/checks/images.txt`                  |
-| `pnpm images:check`    | Refresh the list, report problems to `data/checks/broken.images.txt`     |
-| `pnpm links:list`      | List links used by content in `data/checks/links.txt`                    |
-| `pnpm links:check`     | Refresh the list, report problems to `data/checks/broken.links.txt`      |
+| Script                 | Purpose                                                                    |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `pnpm dev`             | Start dev server + nodemon image watcher (concurrently)                    |
+| `pnpm build`           | Production build                                                           |
+| `pnpm start`           | Start production server                                                    |
+| `pnpm lint`            | Run ESLint                                                                 |
+| `pnpm format`          | Format all files with Prettier                                             |
+| `pnpm format:check`    | Check formatting without writing                                           |
+| `pnpm search:index`    | Push content to Algolia (requires `.env.production`)                       |
+| `pnpm images:optimize` | Compress every image in `public/` at 80% quality and remake share images   |
+| `pnpm images:list`     | List images used by content in `data/checks/images.txt`                    |
+| `pnpm images:check`    | Refresh the list, report problems to `data/checks/broken.images.txt`       |
+| `pnpm music:make`      | Make the music loops in `public/music/`; pass track ids to only make those |
+| `pnpm links:list`      | List links used by content in `data/checks/links.txt`                      |
+| `pnpm links:check`     | Refresh the list, report problems to `data/checks/broken.links.txt`        |
 
 ---
 
@@ -233,6 +235,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── surprise.tsx                 # "Surprise me": rolls through the listed posts and settles on one
 │   ├── tilt.tsx                     # Leans its content towards the mouse (preview covers)
 │   ├── featured-article.tsx         # Large spotlight card, image above text, for the lead featured article
+│   ├── music-player.tsx            # Header button with a list of lo-fi loops and the volume
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget
 │   ├── page-contents.tsx            # "On this page": list of headings beside the text, or a button that opens it on smaller screens
@@ -272,6 +275,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── profile.ts                   # Name, headline, contacts and summary shared by the resume page and PDF
 │   ├── tags.ts                      # getTags(), getTagLinks(), prettifyTag(), getByTag()
 │   ├── taxonomy.ts                  # getTaxonomy(): tag categories and groups with each tag's newest posts
+│   ├── music.ts                     # Plays the loops without gaps (Web Audio); outside React, so music carries on between pages
 │   ├── config.ts                    # Env var constants (Algolia, website URL)
 │   ├── glyph-field.ts               # Canvas drawing and animation loop behind components/curious-field.tsx
 │   ├── fonts.ts                     # Open Sans + Fira Code font definitions, shared by the root layout and global error
@@ -280,10 +284,12 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │
 ├── hooks/
 │   ├── use-click-outside.tsx        # useClickOutside() — outside click detection
+│   ├── use-music.ts                 # useMusic() — track, status and volume of the music player
 │   └── use-theme-mode.ts            # useThemeMode() — mode, computedMode, setMode, toggleMode
 │
 ├── data/                            # Static content (processed by content-collections at build time)
 │   ├── about.ts                     # Statements for the about page's "Fact or fib?" game
+│   ├── music.ts                     # Tracks for the music player: titles, descriptions, tempo
 │   ├── sidebar.ts                   # sidebarItems array + getGroup() helper
 │   ├── tags.ts                      # Tag taxonomy: categories → subcategories → tags
 │   ├── checks/                      # Generated content check reports
@@ -303,6 +309,8 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── optimize-images.mjs          # Makes .webp/.jpg copies via sharp; a new image replaces its copies
 │   ├── process-gifs.mjs             # Makes a -still.png of each GIF via ffmpeg (nodemon trigger)
 │   ├── share-images.mjs             # Makes share/ JPEGs from hero/ images for OG tags; replaced with the hero
+│   ├── make-music.mjs               # Scores of the music loops; writes public/music/ (`pnpm music:make`)
+│   ├── synth.mjs                    # Instruments, drums and effects for make-music.mjs
 │   ├── content.mjs                  # Shared by the check scripts: build, load and render content
 │   ├── list-images.mjs              # Lists images used by content (`pnpm images:list`)
 │   ├── check-images.mjs             # Checks the listed images load and are real images
@@ -313,6 +321,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
     ├── hero/                        # Article/page hero images (.webp, .jpg, .png)
     ├── share/                       # Auto-generated OG share images (.jpg) from hero/
     ├── articles/                    # Per-article images referenced in markdown
+    ├── music/                       # Lo-fi loops for the music player (.mp3), made by scripts/make-music.mjs
     ├── slides/                      # Talk slides linked from articles (reveal.js deck, PDF)
     └── logos/                       # Company/employer logos used in resume
 ````

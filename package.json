@@ -13,6 +13,7 @@
     "images:optimize": "node ./scripts/optimize-images.mjs public/ 80 --all && node ./scripts/share-images.mjs public/hero public/share && node ./scripts/optimize-images.mjs public/share 80",
     "images:list": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./scripts/list-images.mjs",
     "images:check": "pnpm images:list && node ./scripts/check-images.mjs",
+    "music:make": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./scripts/make-music.mjs",
     "links:list": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./scripts/list-links.mjs",
     "links:check": "pnpm links:list && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./scripts/check-links.mjs",
     "format": "prettier --write .",

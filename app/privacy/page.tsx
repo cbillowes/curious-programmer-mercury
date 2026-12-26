@@ -111,7 +111,7 @@ const automatic: PolicyItem[] = [
     icon: FaSliders,
     title: "Preferences",
     content:
-      "Your light or dark mode choice, whether the sidebar is open and whether you have dismissed the cookie notice are stored in your browser. They stay on your device.",
+      "Your light or dark mode choice, whether the sidebar is open, the music volume and whether you have dismissed the cookie notice are stored in your browser. They stay on your device.",
   },
 ];
 
@@ -133,7 +133,8 @@ const storage: PolicyItem[] = [
   {
     icon: FaSliders,
     title: "Preferences",
-    content: "Your theme and sidebar settings are kept in your browser’s local storage.",
+    content:
+      "Your theme, sidebar and music volume settings are kept in your browser’s local storage.",
   },
   {
     icon: FaChartLine,

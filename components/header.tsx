@@ -11,6 +11,7 @@ import { MdClose } from "react-icons/md";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@/components/link";
+import { MusicPlayer } from "@/components/music-player";
 import { Search } from "@/components/search";
 
 // Top-level links also stay active on their subpages, e.g. /resume/<slug>.
@@ -186,6 +187,7 @@ export function Header() {
               </div>
               <div className="flex items-center gap-2 print:hidden">
                 <Search />
+                <MusicPlayer />
                 <button
                   className="mr-2 rounded-lg p-2.5 text-lg text-gray-500 hover:bg-gray-100 focus:ring-4 focus:ring-gray-200 focus:outline-none dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-700"
                   onClick={toggleMode}

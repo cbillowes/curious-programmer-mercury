@@ -212,6 +212,26 @@
   --color-background-dark-mode: var(--background-dark-mode);
   --color-foreground-dark-mode: var(--foreground-dark-mode);
   --font-sans: var(--font-open-sans);
+
+  /* The bars on the header's music button while a track plays. */
+  --animate-equalize: equalize 1.2s ease-in-out infinite;
+
+  @keyframes equalize {
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+    25% {
+      transform: scaleY(0.85);
+    }
+    45% {
+      transform: scaleY(0.45);
+    }
+    70% {
+      transform: scaleY(1);
+    }
+  }
+
   --font-mono: var(--font-fira-code);
 }
 
@@ -264,7 +284,8 @@ body {
   .animate-rise,
   .animate-heartbeat,
   .animate-measure,
-  .animate-stamp {
+  .animate-stamp,
+  .animate-equalize {
     animation: none;
   }
 }
