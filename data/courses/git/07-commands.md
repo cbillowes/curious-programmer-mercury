@@ -212,8 +212,8 @@ as the developers need to dig into each commit to try figure out what happened.
 #### :scream: Vim
 
 If you commit without the `-m` switch, your default text editor that could pop up could be Vim.
-Just a heads up, if Vim does open, to save, press `:` to go into the command mode,
-press `w` to write and then press `q` to quit.
+Just a heads up, if Vim does open, to save, press `kbd::` to go into the command mode,
+press `kbd:w` to write and then press `kbd:q` to quit.
 If you don't want to save then it is `:q!` - note the exclamation mark.
 
 > **Note** that we covered a bit of Vim in the **Terminal** chapter of this course.

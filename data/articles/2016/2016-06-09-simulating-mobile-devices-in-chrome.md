@@ -39,8 +39,8 @@ used to achieve this but is beyond the scope of this topic.
     - Open the **Chrome menu**
       at the top-right of your browser window, then select
       **More tools > Developer tools**.
-      - Windows: `F12` or `Ctrl` + `Shift` + `I`
-      - Mac: `Cmd` + `Opt` + `I`
+      - Windows: `kbd:F12` or `kbd:Ctrl Shift I`
+      - Mac: `kbd:Cmd Opt I`
 
 2.  - Enable the **Device Mode** feature.
 
@@ -49,8 +49,8 @@ used to achieve this but is beyond the scope of this topic.
 
     - You could use shortcuts, but make sure the focus is on the Developer Tools
       window and not the browser window for it to work.
-      - Windows: `Ctrl` + `Shift` + `M`
-      - Mac: `Cmd` + `Shift` + `M`
+      - Windows: `kbd:Ctrl Shift M`
+      - Mac: `kbd:Cmd Shift M`
 
       ![Toggle Device Toolbar](/articles/device-toggle.png)
 

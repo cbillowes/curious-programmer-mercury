@@ -13,7 +13,7 @@ so that I can begin the installation process.
 ---
 
 **Note:** I am using a Lenovo Ideapad 330. When the logo appears on boot I need to enter the BIOS
-using the `F2` key. In order to boot from USB I need to enable legacy boot and move the
+using the `kbd:F2` key. In order to boot from USB I need to enable legacy boot and move the
 USB boot option to the top of the list.
 
 I used the `dd` command to convert and copy the ISO to the USB drive.

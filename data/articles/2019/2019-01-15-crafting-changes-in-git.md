@@ -127,11 +127,11 @@ Type in any of the numbers or letters below:
    - If there are none you will stay in the `What Now>` prompt. If there
      are files to be staged then you will enter the `Update>>` prompt.
    - Enter the numbers of the files or the highlighted letters and press
-     `ENTER`. The files are shown again. This time you will notice asterisks
+     `kbd:Enter`. The files are shown again. This time you will notice asterisks
      next to the files you have selected. They are the one's that will be staged.
    - Rinse and repeat this process until you are happy with the files you want to stage.
-   - Press `ENTER` to stage the files.
-   - If you want to quit this mode, just press `ENTER`
+   - Press `kbd:Enter` to stage the files.
+   - If you want to quit this mode, just press `kbd:Enter`
 
 3. `3` or `r` will do the opposite of update. It will unstage (or revert)
    your changed file. This is equivalent to `git rm --cached <file>` The process
@@ -193,7 +193,7 @@ e - manually edit the current hunk
 ? - print help
 ```
 
-Press `s` to split that hunk into baby hunks. Now there are more options
+Press `kbd:s` to split that hunk into baby hunks. Now there are more options
 
 ```bash
 Stage this hunk [y,n,q,a,d,K,g,/,e,?]?

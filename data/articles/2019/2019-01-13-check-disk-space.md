@@ -46,8 +46,8 @@ refer to server commands in which case I will specify the server OS.
 > up switches for programs in their manuals
 > `bash±man sudo | grep -- -u`.
 >
-> A more efficient way is to `man sudo` press `/` enter your
-> search phrase, press `n` for next until you
+> A more efficient way is to `man sudo` press `kbd:/` enter your
+> search phrase, press `kbd:n` for next until you
 > find your switch. You can read everything about the switch instead
 > of one line.
 

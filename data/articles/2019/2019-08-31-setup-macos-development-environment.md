@@ -236,7 +236,7 @@ filetype plugin indent on
 syntax on
 ```
 
-Toggle syntax highlighting in Vim, press `Esc` and then type the below and enter:
+Toggle syntax highlighting in Vim, press `kbd:Esc` and then type the below and enter:
 
 ```bash
 :syntax <on|off>
@@ -315,7 +315,7 @@ Keep a copy of your config under version control in the event something goes wro
 
 #### themes
 
-Press `SPC T n` to cycle to the next theme in the list
+Press `kbd:SPC T n` to cycle to the next theme in the list
 I now use `apropospriate-dark` configured under themes in the `.spacemacs` configuration file.
 
 [GitHub](https://github.com/waymondo/apropospriate-theme)

@@ -69,7 +69,7 @@ This is useful if you want to maintain a single repository instead of two.
 - Commit your files as desired
 
 To access the modules dialog box again > Right-click on a project,
-click on **Open Module Settings** or File > **Project Structure** or `Ctrl + Alt + Shift + S`
+click on **Open Module Settings** or File > **Project Structure** or `kbd:Ctrl Alt Shift S`
 
 ## References
 

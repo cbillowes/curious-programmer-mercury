@@ -28,7 +28,7 @@ abstract: Git is software that will run on your machine.
 
 ### Verify that Git is installed
 
-:white_check_mark: If you see a version number below the command when you press enter in the terminal, then Git is installed successfully.\
+:white_check_mark: If you see a version number below the command when you press `kbd:Enter` in the terminal, then Git is installed successfully.\
 :negative_squared_cross_mark: If it says that the command cannot be found then there has been a problem with the installation
 or the application has not been installed.
 

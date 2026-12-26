@@ -36,7 +36,7 @@ That means that in order to open your connection successfully, you will need to 
 ### Generate a key pair
 
 1. Run the command below using the public email address you configured for Git.
-1. You can store the key using the default path and filename offered (so just press enter).\
+1. You can store the key using the default path and filename offered (so just press `kbd:Enter`).\
    This is usually in `~/.ssh` or `/Users/You/.ssh/`.
 1. At the prompt, enter a passphrase to be used as your password.
    Enter this again after the second prompt.

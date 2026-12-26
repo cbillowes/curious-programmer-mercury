@@ -96,7 +96,7 @@ mosh -p 60000 user@awesome.sauce
 
 ## Ending the connection
 
-Normally, logout or exit on the remote host will close the session. Mosh accepts the escape sequence `Ctrl-^ .` (typically typed with Control-Shift-6, then a period) to end the connection forcibly. To send a literal `Ctrl-^`, type `Ctrl-^ ^`.
+Normally, logout or exit on the remote host will close the session. Mosh accepts the escape sequence `kbd:Ctrl ^` `kbd:.` (typically typed with `kbd:Ctrl Shift 6`, then a period) to end the connection forcibly. To send a literal `kbd:Ctrl ^`, type `kbd:Ctrl ^` `kbd:^`.
 
 ## Man Pages
 

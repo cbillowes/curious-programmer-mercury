@@ -30,7 +30,7 @@ Chrome releases major updates automatically about every six weeks. As much as I 
 
 `gif:chrome-devtools-whats-new.gif`
 
-1. Press `ESC` in any panel. The drawer will pop up. Simply click on the What's New panel in the drawer.
+1. Press `kbd:Esc` in any panel. The drawer will pop up. Simply click on the What's New panel in the drawer.
 
 2. If you have lost the panel for some reason then resurrect it by clicking on the left side kebab button (it's like the hamburger but healthier). Click on the What's New menu item at the bottom of the menu.
 
@@ -45,7 +45,7 @@ Chrome releases major updates automatically about every six weeks. As much as I 
 - Add a background or foreground color using the kebab button on a selector.
 - Change the colors by using swatches, dragging bars, pasting colors...
 - Use the color picker to pick colors from a web page.
-- Undo all changes using `Command+Z` or `Ctrl+Z`.
+- Undo all changes using `kbd:Command Z` or `kbd:Ctrl Z`.
 - **Note:** In Chrome 67, [CSS variable](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables) colors (`color: var(--main-color)`) now have color blocks / indicators next to them like normal colors would.
 
 `gif:chrome-devtools-color-picker.gif`
@@ -86,7 +86,7 @@ function greet(greet) {
 ## Screenshots
 
 Open the Command Menu
-`Command+Shift+P` or `Ctrl+Shift+P` and type in screenshot.
+`kbd:Command Shift P` or `kbd:Ctrl Shift P` and type in screenshot.
 
 - **Capture screenshot:** Screenshot the page as you see it.
 - **Capture node screenshot:** Find an element you like and screenshot the node.
@@ -96,7 +96,7 @@ Open the Command Menu
 
 ## Uber search across resources
 
-Open the Search tab using `Command+Option+F` or `Ctrl+Shift+F` or access the drawer by pressing ESC, go to the kebab and click on search.
+Open the Search tab using `kbd:Command Option F` or `kbd:Ctrl Shift F` or access the drawer by pressing `kbd:Esc`, go to the kebab and click on search.
 
 !["Search across resources"](./search-post.png)
 
