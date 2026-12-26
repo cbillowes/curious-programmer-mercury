@@ -162,7 +162,7 @@ It got me thinking about all of this.
 `youtube:https://www.youtube.com/embed/LjSdqGx0AOY`
 
 ```footnote
-Go Waste Your Time by Dr Rebecka Sofia Ahvenniemi: <https://www.youtube.com/watch?v=LjSdqGx0AOY>
+<a href="https://www.youtube.com/watch?v=LjSdqGx0AOY">Go Waste Your Time</a> by Dr Rebecka Sofia Ahvenniemi
 ```
 
 ### Not pushing back
