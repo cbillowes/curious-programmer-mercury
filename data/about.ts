@@ -48,11 +48,11 @@ export const aboutClaims: AboutClaim[] = [
     post: "How Can I Find Deleted Stuff in Git?",
   },
   {
-    statement: "I race through books.",
+    statement: "I’ve been a Mac person from the start.",
     isFact: false,
     truth:
-      "I’m a slow reader who is getting back into the habit. It used to be mostly crime thrillers; now it’s more non-fiction.",
-    href: "/blog/the-fish-philosophy-a-guide-to-fun-and-engaging-workplaces",
-    post: "The FISH! Philosophy",
+      "I was a Microsoft junkie for 20 years and thought Macs were backwards. Then a new job handed me a MacBook Pro, and I took to it like a fish to water.",
+    href: "/blog/look-i-have-a-macbook-pro-now",
+    post: "Look, I Have a MacBook Pro Now",
   },
 ];
