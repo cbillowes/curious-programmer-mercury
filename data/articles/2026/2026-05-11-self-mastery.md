@@ -8,8 +8,8 @@ tags:
   - Mindset
   - Mental Health
   - Productivity
-creditSource: Magnific
-creditLink: https://www.magnific.com/
+creditSource: ChatGPT
+creditLink: https://chat.openai.com/
 abstract: >
   A personal reflection on the journey to self-mastery, exploring emotional regulation, discipline, and self-awareness.
 ---
