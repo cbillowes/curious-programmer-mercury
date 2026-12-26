@@ -9,9 +9,9 @@ type HtmlNode = {
   children?: HtmlNode[];
 };
 
-// `!` for plain emphasis, or a type: `[!WARNING]`, `[!ALERT]` or `[!INFO]`.
-const MARKER = /^(?:!|\[!(WARNING|ALERT|INFO)\])[ \t]*/;
-const LINE_MARKERS = /\n(?:!|\[!(?:WARNING|ALERT|INFO)\])[ \t]*/g;
+// `!` for plain emphasis, or a type: `[!WARNING]`, `[!ALERT]` or `[!NOTE]`.
+const MARKER = /^(?:!|\[!(WARNING|ALERT|NOTE)\])[ \t]*/;
+const LINE_MARKERS = /\n(?:!|\[!(?:WARNING|ALERT|NOTE)\])[ \t]*/g;
 
 const isParagraph = (node: HtmlNode) => node.tagName === "p";
 
