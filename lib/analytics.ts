@@ -56,7 +56,8 @@ type AnalyticsEvents = {
   share: { method: string; content_type: "page" | "quote" };
   /** A track started from the beginning; carrying on after a pause doesn't count. See lib/music.ts. */
   play_music: { track: string };
-  copy_code: { language: string };
+  /** Not `language`, which would replace the language of the visitor. */
+  copy_code: { code_language: string };
   page_not_found: { page_referrer: string };
   exception: { description: string; fatal: boolean };
   web_vitals: { metric_name: string; metric_value: number; metric_rating: string };

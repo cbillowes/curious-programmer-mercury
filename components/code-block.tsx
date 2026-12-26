@@ -24,7 +24,7 @@ export function CodeBlock({
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(children);
-    trackEvent("copy_code", { language: language || "text" });
+    trackEvent("copy_code", { code_language: language || "text" });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
