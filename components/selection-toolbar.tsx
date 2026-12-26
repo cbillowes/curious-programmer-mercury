@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { FaArrowLeft, FaCheck, FaRegCommentDots, FaRegCopy, FaShareNodes } from "react-icons/fa6";
 
+import { getShareUrl, trackEvent } from "@/lib/analytics";
 import { getQuoteShareLinks, getQuoteUrl } from "@/lib/quote";
 import { cn } from "@/lib/utils";
 import { COMMENTS_ID } from "@/components/comments";
@@ -110,6 +111,15 @@ function Toolbar({
     onMessage(isCopied ? "Copied to clipboard" : "Your browser blocked copying");
   }
 
+  async function handleNativeShare(url: string) {
+    try {
+      await navigator.share({ title, text: `“${text}”`, url: getShareUrl(url, "share_sheet") });
+      trackEvent("share", { method: "Share sheet", content_type: "quote" });
+    } catch {
+      // The visitor closed the share sheet, which needs no response.
+    }
+  }
+
   function renderShareItems() {
     const url = getQuoteUrl(slug, quote.text, range);
     return (
@@ -121,6 +131,7 @@ function Toolbar({
           <a
             key={name}
             href={href}
+            onClick={() => trackEvent("share", { method: name, content_type: "quote" })}
             aria-label={`Share on ${name}`.replace("on Email", "by Email")}
             className={itemClassName}
             {...(!href.startsWith("mailto:") && {
@@ -132,12 +143,7 @@ function Toolbar({
           </a>
         ))}
         {"share" in navigator && (
-          <button
-            type="button"
-            // Rejects when the visitor closes the share sheet, which needs no response.
-            onClick={() => navigator.share({ title, text: `“${text}”`, url }).catch(() => {})}
-            className={itemClassName}
-          >
+          <button type="button" onClick={() => handleNativeShare(url)} className={itemClassName}>
             More…
           </button>
         )}

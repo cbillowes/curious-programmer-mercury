@@ -27,6 +27,7 @@ import {
 } from "react-icons/fa6";
 
 import { getPageMetadata } from "@/lib/utils";
+import { CookieSettingsButton } from "@/components/cookie-banner";
 import { Page } from "@/components/page";
 import {
   PolicyBody,
@@ -94,7 +95,7 @@ const automatic: PolicyItem[] = [
     icon: FaChartLine,
     title: "Analytics",
     content:
-      "Google Analytics records information about your visit, such as your device type, operating system, browser, approximate location, the site that referred you, the pages you view and the links you click. I use it in aggregate to see which content people read. It does not tell me who you are.",
+      "If you accept its cookies, Google Analytics records information about your visit, such as your device type, operating system, browser, approximate location, the site that referred you, the pages you view and the links you click. It also records whether you read to the end of a post, share it or copy code from it, what you search for, how fast pages load and any errors you run into. I use it in aggregate to see which content people read. It does not tell me who you are.",
   },
   {
     icon: FaServer,
@@ -105,13 +106,14 @@ const automatic: PolicyItem[] = [
   {
     icon: FaMagnifyingGlass,
     title: "Search",
-    content: "What you type into the search box is sent to Algolia to find matching content.",
+    content:
+      "What you type into the search box is sent to Algolia to find matching content, and, if you accepted analytics, your last search goes to Google Analytics so I know what people look for.",
   },
   {
     icon: FaSliders,
     title: "Preferences",
     content:
-      "Your light or dark mode choice, whether the sidebar is open, the music volume and whether you have dismissed the cookie notice are stored in your browser. They stay on your device.",
+      "Your light or dark mode choice, whether the sidebar is open, the music volume and your answer to the cookie notice are stored in your browser. They stay on your device.",
   },
 ];
 
@@ -128,7 +130,7 @@ const storage: PolicyItem[] = [
     icon: FaCookieBite,
     title: "Cookie notice",
     content:
-      "When you dismiss the cookie notice, this website stores a cookie for one year so that it doesn’t show the notice again.",
+      "When you accept or decline, this website stores your answer in a cookie for one year so that it doesn’t ask again.",
   },
   {
     icon: FaSliders,
@@ -139,7 +141,8 @@ const storage: PolicyItem[] = [
   {
     icon: FaChartLine,
     title: "Google Analytics",
-    content: "Sets cookies to tell visits apart and to recognise returning visitors.",
+    content:
+      "Only if you accept: sets cookies to tell visits apart and to recognise returning visitors.",
   },
   {
     icon: FaGithub,
@@ -206,7 +209,7 @@ export default function PrivacyPage() {
       <PolicyIntro
         title="Privacy Policy"
         tagline="Who collects what, and why."
-        updated="2026-12-22"
+        updated="2026-12-26"
       />
       <PolicyBody>
         <div className="space-y-5">
@@ -235,6 +238,11 @@ export default function PrivacyPage() {
         </section>
         <PolicySection {...sections.consent}>
           <p>By using this website, you agree to this policy.</p>
+          <p>
+            Analytics is separate: Google Analytics doesn&apos;t load unless you accept its cookies,
+            and the website works the same if you decline. You can change your mind at any time.
+          </p>
+          <CookieSettingsButton />
         </PolicySection>
         <PolicySection {...sections.services}>
           <p>The website relies on these third-party services:</p>
@@ -286,10 +294,9 @@ export default function PrivacyPage() {
             explain how.
           </p>
           <p>
-            It&apos;s okay to use an ad blocker to stop analytics from loading. If you do, please
-            drop me a line at <PolicyEmail address={EMAIL} /> to tell me what you think of the
-            content. It helps me produce better work and get an idea of how many people read the
-            site.
+            It&apos;s okay to decline analytics or to use an ad blocker. If you do, please drop me a
+            line at <PolicyEmail address={EMAIL} /> to tell me what you think of the content. It
+            helps me produce better work and get an idea of how many people read the site.
           </p>
         </PolicySection>
         <PolicySection {...sections.security}>

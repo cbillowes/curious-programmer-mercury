@@ -15,6 +15,7 @@ import { Markdown } from "@/components/markdown";
 import { Metadata } from "@/components/metadata";
 import { Modal, ModalBody, ModalHeader } from "@/components/modal";
 import { PageContents } from "@/components/page-contents";
+import { ReadTracker } from "@/components/read-tracker";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SelectionToolbar } from "@/components/selection-toolbar";
 import { ShareWidget } from "@/components/share";
@@ -245,6 +246,7 @@ export function ArticleContent({ article }: { article: Article }) {
           </section>
         </SelectionToolbar>
       </div>
+      <ReadTracker type={type} minutes={timeToRead} />
       <ShareWidget title={title} url={slug} />
       <Navigation previous={previous} next={next} />
       <Comments />
@@ -276,6 +278,7 @@ export function ScribbleContent({ scribble }: { scribble: Scribble }) {
           <Markdown content={content} />
         </section>
       </SelectionToolbar>
+      <ReadTracker type={type} minutes={timeToRead} />
       <ShareWidget title={title} url={slug} />
       <Navigation previous={previous} next={next} />
       <Comments />
@@ -400,6 +403,7 @@ export function CoursePageContent({ coursePage, course }: { coursePage: Course; 
           </section>
         </SelectionToolbar>
       </div>
+      <ReadTracker type={type} minutes={timeToRead} />
       {title && slug && <ShareWidget title={title} url={slug} />}
       <Navigation previous={previous} next={next} />
       <Comments />

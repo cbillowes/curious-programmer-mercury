@@ -6,6 +6,7 @@ import { BiCheck, BiCopy } from "react-icons/bi";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { materialDark, materialLight } from "react-syntax-highlighter/dist/esm/styles/prism";
 
+import { trackEvent } from "@/lib/analytics";
 import { Badge } from "@/components/badge";
 import { Mermaid } from "@/components/mermaid";
 
@@ -23,6 +24,7 @@ export function CodeBlock({
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(children);
+    trackEvent("copy_code", { language: language || "text" });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

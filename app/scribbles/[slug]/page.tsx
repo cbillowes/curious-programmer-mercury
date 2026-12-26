@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const data = getScribblesByYearOrSlug(slug);
   if (data) {
     if (Array.isArray(data)) {
+      if (data.length === 0) notFound();
       return getPageMetadata({
         title: `Scribbles from ${slug}`,
         description: `Explore a collection of informal writings and musings penned in ${slug} by Curious Programmer.`,

@@ -44,7 +44,7 @@ You should also ensure that the website is functional, responsive and accessible
 | Syntax Highlighting | `react-syntax-highlighter`  | —       | Used in `components/code-block.tsx`                                                                 |
 | Diagrams            | Mermaid                     | 11.17.2 | Via `components/mermaid.tsx`                                                                        |
 | Search              | Algolia                     | —       | `algoliasearch` 5.55.2 + `react-instantsearch` 7.39.0; indexed via `scripts/search.mjs`             |
-| Analytics           | Google Analytics            | —       | Via `@next/third-parties` 16.5.1                                                                    |
+| Analytics           | Google Analytics            | —       | `lib/analytics.ts`, live site only                                                                  |
 | Comments            | Utterances                  | —       | Dynamically injected in `components/comments.tsx`; repo `cbillowes/curious-programmer-mercury`      |
 | SEO                 | Next.js metadata API        | —       | Native `metadata`/`generateMetadata` + `app/sitemap.ts`                                             |
 | Icons               | `react-icons`               | 5.7.0   |                                                                                                     |
@@ -167,6 +167,12 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 
 ---
 
+## Analytics
+
+Google Analytics only runs on `curiousprogrammer.dev`, so nothing is sent from development or deploy previews, and only once the visitor accepts its cookies (`components/cookie-banner.tsx`). Page views, scrolls, outbound clicks and downloads are recorded by its enhanced measurement; don't send those by hand. Custom events are typed in `lib/analytics.ts`: add new ones there, register new parameters as custom dimensions in Google Analytics, and mention new kinds of data on the privacy page. Never put UTM parameters on links within the site, as they overwrite where the visitor came from.
+
+---
+
 ## Project Layout
 
 ````text
@@ -220,6 +226,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent; exports PageTitle
 │   ├── callout.tsx                  # Emphasised text with an icon: `> [!WARNING]`, `> [!ALERT]`, `> [!NOTE]` (markdown)
 │   ├── code-block.tsx               # Syntax-highlighted code block
+│   ├── read-tracker.tsx             # Reports a post as read: end reached + enough time on the page (content.tsx)
 │   ├── scroll-progress.tsx          # Reading progress bar + percentage; only on content pages (content.tsx, resume-entry.tsx)
 │   ├── hero.tsx                     # Hero image with credit attribution
 │   ├── hero-drift.tsx               # Slow zoom and pan of the hero image, with a pause button above the credit
@@ -237,6 +244,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── featured-article.tsx         # Large spotlight card, image above text, for the lead featured article
 │   ├── music-player.tsx            # Header button with a list of lo-fi loops and the volume
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
+│   ├── cookie-banner.tsx            # Accept or decline Google Analytics cookies; CookieSettingsButton reopens it (privacy page)
 │   ├── comments.tsx                 # Utterances comment widget
 │   ├── page-contents.tsx            # "On this page": list of headings beside the text, or a button that opens it on smaller screens
 │   ├── selection-toolbar.tsx        # Copy, share or comment on text selected in a content page (content.tsx)
@@ -263,6 +271,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   └── resume-category.tsx          # Resume category icons, labels and colours; OS icons
 │
 ├── lib/                             # Server-side data access and utilities
+│   ├── analytics.ts                 # Google Analytics script for <head>, trackEvent() and every custom event, UTM links
 │   ├── articles.ts                  # getArticles(), getArticlesByYear(), getArticlesByYearOrSlug()
 │   ├── content-list.ts              # toContentListItems(), getTopTags(): post data for components/content-list.tsx
 │   ├── scribbles.ts                 # getScribbles(), getScribbleBySlug(), getScribblesByYearOrSlug()

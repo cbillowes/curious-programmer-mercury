@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import NProgress from "nprogress";
 import { RiExternalLinkLine } from "react-icons/ri";
 
+import { getOutgoingUrl } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/components/tooltip";
 
@@ -46,7 +47,7 @@ export function Link(props: Props) {
             className={cn("inline-flex items-center gap-1", className)}
             target="_blank"
             rel="noreferrer nofollow"
-            href={`${href}?utm_source=curiousprogrammer.dev&utm_medium=referral&utm_campaign=external_link`}
+            href={href && getOutgoingUrl(href)}
           >
             {children}
             {!hideExternal && (

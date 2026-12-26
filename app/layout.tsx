@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
-import { GoogleAnalytics } from "@next/third-parties/google";
 
+import { ANALYTICS_SCRIPT, CONSENT_COOKIE } from "@/lib/analytics";
 import { fontVariables } from "@/lib/fonts";
 import { THEME_MODE_SCRIPT } from "@/lib/theme-mode";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -16,13 +16,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
-  const cookieConsent = cookieStore.get("cookie-consent");
+  const cookieConsent = cookieStore.get(CONSENT_COOKIE);
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Sets the `dark` class before the first paint to avoid a flash of the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_MODE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: ANALYTICS_SCRIPT }} />
       </head>
       <body className={`${fontVariables} antialiased`}>
         <Suspense fallback={null}>
@@ -32,7 +33,6 @@ export default async function RootLayout({
           </ProgressBar>
         </Suspense>
       </body>
-      <GoogleAnalytics gaId="G-475QC81Y7F" />
       <WebVitals />
     </html>
   );

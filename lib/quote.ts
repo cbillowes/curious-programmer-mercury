@@ -1,3 +1,4 @@
+import { getShareUrl } from "@/lib/analytics";
 import { WEBSITE_URL } from "@/lib/config";
 
 // Longer quotes are linked to by their first and last words instead of in full.
@@ -53,14 +54,27 @@ export function getQuoteShareLinks(title: string, text: string, url: string) {
       ? `${text.slice(0, MAX_POST_QUOTE_LENGTH).trimEnd()}…`
       : text;
   const post = encodeURIComponent(`“${short}”`);
-  const message = encodeURIComponent(`“${text}”\n\n${url}`);
-  const link = encodeURIComponent(url);
+  const getLink = (network: string) => encodeURIComponent(getShareUrl(url, network));
+  const getMessage = (network: string) =>
+    `${encodeURIComponent(`“${text}”\n\n`)}${getLink(network)}`;
   return [
-    { name: "X", href: `https://x.com/intent/post?text=${post}&url=${link}` },
-    { name: "Bluesky", href: `https://bsky.app/intent/compose?text=${post}%20${link}` },
-    { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${link}` },
-    { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${link}` },
-    { name: "WhatsApp", href: `https://api.whatsapp.com/send/?text=${message}` },
-    { name: "Email", href: `mailto:?subject=${encodeURIComponent(title)}&body=${message}` },
+    { name: "X", href: `https://x.com/intent/post?text=${post}&url=${getLink("X")}` },
+    {
+      name: "Bluesky",
+      href: `https://bsky.app/intent/compose?text=${post}%20${getLink("Bluesky")}`,
+    },
+    {
+      name: "LinkedIn",
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${getLink("LinkedIn")}`,
+    },
+    {
+      name: "Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${getLink("Facebook")}`,
+    },
+    { name: "WhatsApp", href: `https://api.whatsapp.com/send/?text=${getMessage("WhatsApp")}` },
+    {
+      name: "Email",
+      href: `mailto:?subject=${encodeURIComponent(title)}&body=${getMessage("Email")}`,
+    },
   ];
 }

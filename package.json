@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@fontsource/open-sans": "5.3.1",
-    "@next/third-parties": "16.5.1",
     "@react-pdf/renderer": "4.9.2",
     "algoliasearch": "5.55.2",
     "clsx": "2.1.1",

@@ -24,6 +24,7 @@ import {
   useSearchBox,
 } from "react-instantsearch";
 
+import { trackEvent } from "@/lib/analytics";
 import { ALGOLIA_APP_ID, ALGOLIA_SEARCH_KEY } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { ImageContainer } from "@/components/image-container";
@@ -142,6 +143,8 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const hasSearchedRef = useRef(false);
+  const openedRef = useRef<string>(undefined);
   const optionId = (index: number) => `${listId}-option-${index}`;
 
   const hasQuery = inputValue.trim().length > 0;
@@ -154,7 +157,22 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
     if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
   }, [activeId]);
 
+  // Once, when the panel closes, rather than for every letter typed.
+  const reportSearch = useEffectEvent(() => {
+    const term = inputValue.trim().toLowerCase();
+    // Google Analytics doesn't allow personal data, such as an email address.
+    if (!hasSearchedRef.current || term.length < 2 || term.includes("@")) return;
+    trackEvent("search", {
+      search_term: term.slice(0, 100),
+      ...(!isLoading && !error && { result_count: hits.length }),
+      ...(openedRef.current && { opened: openedRef.current }),
+    });
+  });
+
+  useEffect(() => () => reportSearch(), []);
+
   function search(value: string) {
+    hasSearchedRef.current = true;
     setInputValue(value);
     setActiveIndex(0);
     refine(value);
@@ -175,12 +193,17 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
     return () => document.removeEventListener("keydown", onArrowKey);
   }, []);
 
+  function openHit(slug: string) {
+    openedRef.current = slug;
+    onClose();
+  }
+
   function onKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
     if (event.key !== "Enter" || hits.length === 0) return;
     event.preventDefault();
     NProgress.start();
     router.push(hits[active].slug);
-    onClose();
+    openHit(hits[active].slug);
   }
 
   return (
@@ -281,7 +304,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
                 id={optionId(index)}
                 active={index === active}
                 onActivate={() => setActiveIndex(index)}
-                onNavigate={onClose}
+                onNavigate={() => openHit(hit.slug)}
               />
             ))}
           </ul>

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { FaArrowRotateRight, FaHouse } from "react-icons/fa6";
 
+import { trackEvent } from "@/lib/analytics";
 import {
   Highlight,
   primaryActionClasses,
@@ -20,6 +21,11 @@ export function ErrorMessage({ error, retry }: { error: unknown; retry: () => vo
 
   useEffect(() => {
     if (IS_DEVELOPMENT) console.error(error);
+    trackEvent("exception", {
+      // Google Analytics cuts values off at 100 characters.
+      description: String(error).slice(0, 100),
+      fatal: true,
+    });
   }, [error]);
 
   // A value thrown in a client component need not be an Error.

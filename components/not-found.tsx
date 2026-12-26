@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { FaHouse, FaNewspaper } from "react-icons/fa6";
 
+import { trackEvent } from "@/lib/analytics";
 import { Link } from "@/components/link";
 import {
   Highlight,
@@ -14,6 +16,10 @@ import {
 /** What the 404 page shows: the path that went nowhere and ways back. */
 export function NotFoundMessage() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    trackEvent("page_not_found", { page_referrer: document.referrer });
+  }, [pathname]);
 
   return (
     <StatusMessage

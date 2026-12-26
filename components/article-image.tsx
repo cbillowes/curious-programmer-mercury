@@ -1,3 +1,5 @@
+import { getOutgoingUrl } from "@/lib/analytics";
+
 import { ImageContainer } from "./image-container";
 
 function parseAttributes(attributes: string) {
@@ -30,7 +32,7 @@ export function ArticleImage({ attributes }: { attributes: string }) {
           {credit && creditLink ? (
             <span>
               Credit:{" "}
-              <a href={`${creditLink}?utm_source=curiousprogrammer.dev`} className="underline">
+              <a href={getOutgoingUrl(creditLink)} className="underline">
                 {credit}
               </a>
             </span>

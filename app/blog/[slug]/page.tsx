@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const data = getArticlesByYearOrSlug(slug);
   if (data) {
     if (Array.isArray(data)) {
+      if (data.length === 0) notFound();
       return getPageMetadata({
         title: `Articles from ${slug}`,
         description: `Scan through a mixture of technical and soft skill articles written in ${slug} for software engineering.`,
