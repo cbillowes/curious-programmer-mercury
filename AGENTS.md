@@ -231,7 +231,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── fact-or-fib.tsx              # Guessing game about me; answers link to posts (about page)
 │   ├── surprise.tsx                 # "Surprise me": rolls through the listed posts and settles on one
 │   ├── tilt.tsx                     # Leans its content towards the mouse (preview covers)
-│   ├── featured-article.tsx         # Large two-column spotlight card for the lead featured article
+│   ├── featured-article.tsx         # Large spotlight card, image above text, for the lead featured article
 │   ├── search.tsx                   # Algolia search: ⌘K command palette, suggestions, highlighted keyboard-navigable results
 │   ├── comments.tsx                 # Utterances comment widget
 │   ├── page-contents.tsx            # "On this page": list of headings beside the text, or a button that opens it on smaller screens
