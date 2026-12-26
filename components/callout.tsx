@@ -3,7 +3,7 @@ import type { IconType } from "react-icons";
 import { LuInfo, LuOctagonX, LuTriangleAlert } from "react-icons/lu";
 
 const callouts = {
-  warn: { label: "Warning", icon: LuTriangleAlert },
+  warning: { label: "Warning", icon: LuTriangleAlert },
   alert: { label: "Alert", icon: LuOctagonX },
   info: { label: "Info", icon: LuInfo },
 } satisfies Record<string, { label: string; icon: IconType }>;
@@ -14,7 +14,7 @@ export function isCalloutType(type: unknown): type is CalloutType {
   return typeof type === "string" && Object.hasOwn(callouts, type);
 }
 
-/** Emphasised text with an icon, written as `> !warn:`, `> !alert:` or `> !info:`; coloured in globals.css. */
+/** Emphasised text with an icon, written as `> [!WARNING]`, `> [!ALERT]` or `> [!INFO]`; coloured in globals.css. */
 export function Callout({ type, children }: { type: CalloutType; children: ReactNode }) {
   const { label, icon: Icon } = callouts[type];
   return (

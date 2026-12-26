@@ -126,7 +126,7 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
           );
         },
         table: ({ children }) => <Table>{children}</Table>,
-        // Emphasised text with a type, such as `> !warn:`, gets an icon.
+        // Emphasised text with a type, such as `> [!WARNING]`, gets an icon.
         div: ({ node, children, ...props }) => {
           const type = node?.properties.dataType;
           return isCalloutType(type) ? (

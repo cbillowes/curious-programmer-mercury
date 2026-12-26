@@ -406,7 +406,7 @@ body {
   @apply mb-0;
 }
 
-/* `> !warn:`, `> !alert:` and `> !info:` have their own colour and an icon (components/callout.tsx). */
+/* `> [!WARNING]`, `> [!ALERT]` and `> [!INFO]` have their own colour and an icon (components/callout.tsx). */
 #article .emphasis[data-type] {
   @apply flex gap-4;
 }
@@ -419,11 +419,11 @@ body {
   @apply mt-1 size-6 shrink-0;
 }
 
-#article .emphasis[data-type="warn"] {
+#article .emphasis[data-type="warning"] {
   @apply border-orange-500 bg-orange-50 dark:bg-orange-500/10;
 }
 
-#article .emphasis[data-type="warn"] .emphasis-icon {
+#article .emphasis[data-type="warning"] .emphasis-icon {
   @apply text-orange-600 dark:text-orange-400;
 }
 

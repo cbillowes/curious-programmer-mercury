@@ -129,21 +129,21 @@ Content lives in `data/` and is processed at build time by `content-collections`
 
 Custom inline code directives supported in `components/markdown.tsx`:
 
-| Directive                               | Effect                                   |
-| --------------------------------------- | ---------------------------------------- |
-| `` `youtube:URL` ``                     | Embeds YouTube iframe                    |
-| `` `gif:filename:caption=...` ``        | Renders GIF player with still frame      |
-| `` `alert:type=...:message` ``          | Renders an alert box                     |
-| `` `tags:tag1,tag2` ``                  | Renders small blue badge tags            |
-| `` `badge:className,text=...` ``        | Renders a badge                          |
-| `` `pronounce:word` ``                  | Renders inline code style                |
-| `` `img:...` ``                         | Renders ArticleImage component           |
-| Fenced code ` ```lang :title=filename ` | Syntax highlighted block with title      |
-| Fenced ` ```mermaid `                   | Mermaid diagram in a rounded frame       |
-| Fenced ` ```footnote `                  | Small centred caption; may contain HTML  |
-| Lines starting with `>!`                | Emphasised text; framed, but not a quote |
-| `> !warn:`, `> !alert:`, `> !info:`     | `>!` in orange, red or blue with an icon |
-| Twitter embed code (`twitter-tweet`)    | Static tweet card; its script is dropped |
+| Directive                                 | Effect                                   |
+| ----------------------------------------- | ---------------------------------------- |
+| `` `youtube:URL` ``                       | Embeds YouTube iframe                    |
+| `` `gif:filename:caption=...` ``          | Renders GIF player with still frame      |
+| `` `alert:type=...:message` ``            | Renders an alert box                     |
+| `` `tags:tag1,tag2` ``                    | Renders small blue badge tags            |
+| `` `badge:className,text=...` ``          | Renders a badge                          |
+| `` `pronounce:word` ``                    | Renders inline code style                |
+| `` `img:...` ``                           | Renders ArticleImage component           |
+| Fenced code ` ```lang :title=filename `   | Syntax highlighted block with title      |
+| Fenced ` ```mermaid `                     | Mermaid diagram in a rounded frame       |
+| Fenced ` ```footnote `                    | Small centred caption; may contain HTML  |
+| Lines starting with `>!`                  | Emphasised text; framed, but not a quote |
+| `> [!WARNING]`, `> [!ALERT]`, `> [!INFO]` | `>!` in orange, red or blue with an icon |
+| Twitter embed code (`twitter-tweet`)      | Static tweet card; its script is dropped |
 
 Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 
@@ -215,7 +215,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── page.tsx                     # Page wrapper (Header + Footer)
 │   ├── markdown.tsx                 # ReactMarkdown renderer with custom directive handling
 │   ├── content.tsx                  # ArticleContent, ScribbleContent, CourseContent; exports PageTitle
-│   ├── callout.tsx                  # Emphasised text with an icon: `> !warn:`, `> !alert:`, `> !info:` (markdown)
+│   ├── callout.tsx                  # Emphasised text with an icon: `> [!WARNING]`, `> [!ALERT]`, `> [!INFO]` (markdown)
 │   ├── code-block.tsx               # Syntax-highlighted code block
 │   ├── scroll-progress.tsx          # Reading progress bar + percentage; only on content pages (content.tsx, resume-entry.tsx)
 │   ├── hero.tsx                     # Hero image with credit attribution
