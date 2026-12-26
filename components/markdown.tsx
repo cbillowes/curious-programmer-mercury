@@ -17,6 +17,7 @@ import { CodeBlock, CodeInline } from "@/components/code-block";
 import { GifPlayer } from "@/components/gif-player";
 import { HeadingLink } from "@/components/heading-link";
 import { Link } from "@/components/link";
+import { Shortcut } from "@/components/shortcut";
 import { Table } from "@/components/table";
 import { isTweetScript, parseTweet, Tweet } from "@/components/tweet";
 
@@ -190,6 +191,9 @@ export function Markdown({ content, tagLinks }: MarkdownProps) {
             if (children.startsWith("pronounce:")) {
               const word = children.replace("pronounce:", "").trim();
               return <CodeInline language="">{word}</CodeInline>;
+            }
+            if (children.startsWith("kbd:")) {
+              return <Shortcut keys={children.replace("kbd:", "")} />;
             }
             if (children.startsWith("img:")) {
               return <ArticleImage attributes={children} />;

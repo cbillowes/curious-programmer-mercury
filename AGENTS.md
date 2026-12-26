@@ -138,6 +138,7 @@ Custom inline code directives supported in `components/markdown.tsx`:
 | `` `badge:className,text=...` ``          | Renders a badge                          |
 | `` `pronounce:word` ``                    | Renders inline code style                |
 | `` `img:...` ``                           | Renders ArticleImage component           |
+| `` `kbd:⌘ Shift P` ``                     | Keyboard keys, separated by spaces       |
 | Fenced code ` ```lang :title=filename `   | Syntax highlighted block with title      |
 | Fenced ` ```mermaid `                     | Mermaid diagram in a rounded frame       |
 | Fenced ` ```footnote `                    | Small centred caption; may contain HTML  |
@@ -246,6 +247,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 │   ├── modal.tsx                    # Modal, ModalHeader, ModalBody, ModalFooter (portal, focus trap, Escape)
 │   ├── tooltip.tsx                  # Hover/focus tooltip that flips and stays in the viewport
 │   ├── spinner.tsx                  # Loading spinner
+│   ├── shortcut.tsx                 # Keyboard shortcut drawn as keys: `kbd:⌘ K` (markdown)
 │   ├── table.tsx                    # Table in a rounded, sideways-scrolling frame (markdown)
 │   ├── status.tsx                   # StatusMessage: shared 404/error layout at header width (pill, headline, actions, terminal)
 │   ├── error.tsx                    # ErrorMessage: StatusMessage with retry, home link, error reference and dev stack trace

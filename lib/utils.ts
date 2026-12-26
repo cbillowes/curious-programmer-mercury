@@ -20,8 +20,11 @@ export const toDateString = (date: Date) => {
 
 export function extractExcerpt(content: string, maxLength: number = 160): string {
   // Remove markdown, including the marker of `>!` and `> [!WARNING]` emphasis (but not of a quoted image)
+  // and the prefix of `kbd:` shortcuts
   const text = removeMd(
-    content.replace(/^(\s*>\s?)(?:\[!(?:WARNING|ALERT|NOTE)\]|!(?!\[))/gm, "$1"),
+    content
+      .replace(/^(\s*>\s?)(?:\[!(?:WARNING|ALERT|NOTE)\]|!(?!\[))/gm, "$1")
+      .replace(/`kbd:/g, "`"),
   )
     .replace(/\s+/g, " ")
     .trim();
