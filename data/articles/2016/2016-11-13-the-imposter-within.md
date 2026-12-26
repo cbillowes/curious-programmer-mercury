@@ -1,10 +1,11 @@
 ---
 featured: true
-title: "The Imposter Within"
+title: "The Impostor Within"
+slug: the-imposter-within
 cover: "https://picsum.photos/1600/800/?image=680"
 date: 2016-11-13 11:23:10 +0200
 tags:
-  - Imposter Syndrome
+  - Impostor Syndrome
   - Mindset
 creditLink: https://picsum.photos/1600/800/?image=680
 creditSource: Lorem Picsum
@@ -25,16 +26,16 @@ Just over a month ago I:
 
 This fraudulent feeling led me to neglecting simple things like contributing to
 my blog. Sadly, this is not the first time this has happened to me. My inner
-imposter was once again "shining" and I was left feeling inadequate.
+impostor was once again "shining" and I was left feeling inadequate.
 
 > He felt that his whole life was some kind of dream and he sometimes
 > wondered whose it was and whether they were enjoying it.
 > ― Douglas Adams, The Hitchhiker's Guide to the Galaxy
 
-Imposter syndrome <sup id="footnote-1">[1](#footnote-1-ref)</sup> is getting
+Impostor syndrome <sup id="footnote-1">[1](#footnote-1-ref)</sup> is getting
 a lot of attention within our community probably because research
 <sup id="footnote-2">[2](#footnote-2-ref)</sup> has estimated that 70% of the
-general population has felt imposter tendencies in some part of their career.
+general population has felt impostor tendencies in some part of their career.
 
 It's not a disease. It is a misshapen reality concocted by self-limiting beliefs
 and feelings of inadequacy. This reality remains solid even when information
@@ -148,7 +149,7 @@ truly amazing right in front of you, no matter how flawed you think you are.
 
 I started this post on Monday but I couldn't finish it. It's been a real struggle
 trying to write about something that I keep telling myself no one will really
-care about. This time I got hit hard by imposter syndrome.
+care about. This time I got hit hard by impostor syndrome.
 
 There is a lot of talk about it in the community to raise awareness for this
 struggle that plagues most of us. It's just a state of mind that can be
@@ -158,7 +159,7 @@ When I started this post, I reached out on Twitter for some peer guidance and
 the responses made me feel good.
 
 Let's give them a shout out based on my question "Anyone suffering from
-imposter syndrome lately? I'm writing a post. If you have any advice you wish
+impostor syndrome lately? I'm writing a post. If you have any advice you wish
 to share let me know."
 
 - Far too often. I’m getting better at overcoming it, though. I wrote a
@@ -177,8 +178,8 @@ to share let me know."
 
 ## References
 
-1.  <a id="footnote-1-ref"></a>**About Imposter Syndrome** ([Navigate back](#footnote-1))
-    - [Imposter Syndrome](https://en.wikipedia.org/wiki/Impostor_syndrome) _Wikipedia_
+1.  <a id="footnote-1-ref"></a>**About Impostor Syndrome** ([Navigate back](#footnote-1))
+    - [Impostor Syndrome](https://en.wikipedia.org/wiki/Impostor_syndrome) _Wikipedia_
     - [The Impostor Syndrome](https://www.youtube.com/watch?v=vLpqq0ljawE)
       _GOTO 2016 presentation_, Gitte Klitgaard
     - [Imposter Syndrome: Overcoming Self-Doubt in Success](https://www.youtube.com/watch?v=Bcth23hSRC0)

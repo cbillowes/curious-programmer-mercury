@@ -221,7 +221,7 @@ _Labels and descriptions taken from
 
 ## My final thoughts
 
-As I have been experiencing Imposter Syndrome it has been difficult to
+As I have been experiencing Impostor Syndrome it has been difficult to
 internalize my accomplishments, acknowledge my strengths and weaknesses and
 understand why I act the way I do in certain situations.
 
@@ -230,7 +230,7 @@ more. I believe that discovering myself is a life-long journey but this
 stepping stone is a true eye-opener and very useful for self improvement.
 
 There are certain personality traits that I have that highly affect my
-experiences of Imposter Syndrome and being conscious about it I can make more
+experiences of Impostor Syndrome and being conscious about it I can make more
 rational and deliberate decisions when I put my mind to it.
 
 I believe that if you are able to understand why you do things the way you do,

@@ -7,7 +7,7 @@ creditLink: https://picsum.photos/1600/800/?image=1004
 creditSource: picsum.photos
 tags:
   - Mindset
-  - Imposter Syndrome
+  - Impostor Syndrome
 featured: true
 ---
 
@@ -64,7 +64,7 @@ just in the online world. Perhaps everyone is just better than me?
 
 I started observing the people I admire. When I started listening carefully
 I picked up that these people - no matter how famous or experienced - all have fears like I do.
-Many feel like [imposters](https://www.hanselman.com/blog/ImAPhonyAreYou.aspx) or
+Many feel like [impostors](https://www.hanselman.com/blog/ImAPhonyAreYou.aspx) or
 that they are not good enough.
 
 Some people just stick their necks out and [give stuff a try](https://web.archive.org/web/20161018125849/https://irisclasson.com/2016/03/01/what-if-i-suck-confessions-of-a-wtf-contributor-by-iris-classon/).

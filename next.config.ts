@@ -3,6 +3,15 @@ import { withContentCollections } from "@content-collections/next";
 
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: true,
+  redirects() {
+    return [
+      {
+        source: "/tag/imposter-syndrome",
+        destination: "/tag/impostor-syndrome",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

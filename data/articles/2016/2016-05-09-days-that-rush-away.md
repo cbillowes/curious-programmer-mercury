@@ -42,7 +42,7 @@ how can we not feel exhausted and unaccomplished? Surely this can't be healthy.
 
 ## What went wrong?
 
-Some days I am very good at tackling things. Today I felt like an imposter.
+Some days I am very good at tackling things. Today I felt like an impostor.
 I felt like I had no idea of what I was doing and all my improvements went out
 the window. Everything felt like a mammoth task that
 couldn't easily be completed. How did I get here?
@@ -93,7 +93,7 @@ and help out where they could as it affected our team and product.
 
 These are all bad habits that I am trying to improve on. Like any habit it is
 hard to unlearn overnight. When I feel overwhelmed, the habits are triggered
-and I am back to square one. Instead of feeling like an imposter, I should just
+and I am back to square one. Instead of feeling like an impostor, I should just
 acknowledge that I am having an off day and get assistance where I can.
 
 ## My final thoughts

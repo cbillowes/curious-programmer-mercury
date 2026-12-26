@@ -3,12 +3,12 @@ title: "Rubyfuza 2017 Conference"
 cover: "https://picsum.photos/1600/800/?image=0"
 date: 2017-02-11 23:00:00 +0200
 tags:
-  - Imposter Syndrome
+  - Impostor Syndrome
   - Public Speaking
   - Mindset
 ---
 
-> I spoke at Rubyfuza 2017 in Cape Town about how Imposter Syndrome impacts
+> I spoke at Rubyfuza 2017 in Cape Town about how Impostor Syndrome impacts
 > my day-to-day decisions and confidence,
 > affects growth by limiting opportunities and makes me feel unworthy.
 > I wanted to share my experience & perspective of feeling like a
@@ -17,7 +17,7 @@ tags:
 This was my first conference presentation\* in front of a large audience in a
 half an hour timeslot.
 
-The talk was titled "The Imposter Within" which
+The talk was titled "The Impostor Within" which
 stems from the [post](/blog/the-imposter-within) I wrote last year.
 It was recorded and I'll share the link when it is available on YouTube.
 I have made the slides in PDF available
@@ -35,7 +35,7 @@ Look how happy I look here - a little crazy, but happy.
 
 Appearances can be so deceiving ​because deep down, ​I really feel like a fraud.​
 
-Last year I finally identified that I have Imposter Syndrome ​and it's possible
+Last year I finally identified that I have Impostor Syndrome ​and it's possible
 that some of you here may​ occasionally have it too.​
 
 In fact, research says that about 70% of the population worldwide experience
@@ -48,7 +48,7 @@ I think that the more we talk about it,​ **the more we can help each other out
 ### Wiki Says
 
 The term was coined in 1978 by two clinical psychologists and is also referred to
-as "The Imposter Phenomenon" and "Fraud Syndrome".​
+as "The Impostor Phenomenon" and "Fraud Syndrome".​
 
 Wikipedia says that it doesn't have a standard definition,​ but explains that it
 as a 'concept describing​ **high-achieving individuals** ​who are marked by an​
@@ -79,11 +79,11 @@ you ​probably succeeded because of:​
 
 ## Signs
 
-### Identify Your Imposter
+### Identify Your Impostor
 
 When you feel like this, ​you could react negatively​ without realizing it.​
 
-Identify and understand your inner imposter​ so that you can consciously
+Identify and understand your inner impostor​ so that you can consciously
 **change your behavior**.​
 
 ### Self-Destructive Behavior
@@ -101,7 +101,7 @@ It affects the people around you too.​
 
 Your relationships take strain and​ it can cause unnecessary friction in teams.​
 
-There are many signs that you are ​experiencing Imposter Syndrome​ but I'll be
+There are many signs that you are ​experiencing Impostor Syndrome​ but I'll be
 sharing four of them with you today.​
 
 ### 1. Doubting Yourself
@@ -109,7 +109,7 @@ sharing four of them with you today.​
 Sure, we all doubt ourselves occasionally​ but the red flag is when it's
 so bad ​that we can't function properly.​
 
-If you have Imposter Syndrome, ​you've probably convinced yourself ​that you are
+If you have Impostor Syndrome, ​you've probably convinced yourself ​that you are
 not good enough.​
 
 I remember working on a massive project recently and ​it was technically complex
@@ -365,9 +365,9 @@ things:
 
 ## Techniques
 
-### Befriend You Imposter
+### Befriend You Impostor
 
-Now that we can identify and name our imposter, we can befriend it by taking
+Now that we can identify and name our impostor, we can befriend it by taking
 back control of our minds.
 
 We can see it as that cautious friend that keeps you and your ego in check, which
@@ -378,7 +378,7 @@ Here are some of the techniques that can help you find your balance.
 
 - **Be honest with yourself**:
   Juggling all these feelings can be scary and overwhelming.
-  Accept that you are experiencing Imposter Syndrome and know that you can
+  Accept that you are experiencing Impostor Syndrome and know that you can
   work through it.
 
 - **You are in control**:
@@ -441,20 +441,20 @@ You are not immortal, so take your life back!
 
 ---
 
-**The Imposter Test**
+**The Impostor Test**
 
 [The Clance IP Test](http://paulineroseclance.com/pdf/IPscoringtest.pdf) was
 developed by clinical psychologist Pauline Clance to help individuals determine
-whether or not they have Imposter Syndrome characteristics, and if so, to what
+whether or not they have Impostor Syndrome characteristics, and if so, to what
 extent they are suffering.
 
-After taking the Imposter Test, add together the numbers of the responses to
+After taking the Impostor Test, add together the numbers of the responses to
 each statement. If the total score is 40 or less, the respondent has few
-Imposter characteristics; if the score is between 41 and 60, the respondent has
+Impostor characteristics; if the score is between 41 and 60, the respondent has
 moderate IP experiences; a score between 61 and 80 means the respondent
-frequently has Imposter feelings; and a score higher than 80 means the
+frequently has Impostor feelings; and a score higher than 80 means the
 respondent often has intense IP experiences. The higher the score, the more
-frequently and seriously the Imposter Phenomenon interferes in a person’s life.
+frequently and seriously the Impostor Phenomenon interferes in a person’s life.
 
 ---
 

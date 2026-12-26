@@ -3,7 +3,7 @@ title: The Fear Behind the Scenes
 cover: "https://picsum.photos/1600/800/?image=171"
 date: 2017-02-11 23:25:57 +0200
 tags:
-  - Imposter Syndrome
+  - Impostor Syndrome
   - Public Speaking
   - Mindset
 featured: true
@@ -49,9 +49,9 @@ With that said, how often do you
 - recognize when you have succeeded at something?
 - appreciate the effort you put in and celebrate the win?
 
-## Imposter Syndrome
+## Impostor Syndrome
 
-Wikipedia says that Imposter Syndrome doesn't have a standard definition,​
+Wikipedia says that Impostor Syndrome doesn't have a standard definition,​
 but explains that it as a 'concept describing​ **high-achieving individuals** ​
 who are marked by an​ **inability to internalize their accomplishments** ​and
 have a​ **persistent fear of being exposed as a "fraud."**'
@@ -102,7 +102,7 @@ doubts, doom and gloom I went through on this journey. **This tends to negate th
 ability for me to identify and internalize my accomplishments.** At least that
 seems to be the trend that I see in myself.
 
-Since I have identified that I have Imposter Syndrome, named it and unpacked
+Since I have identified that I have Impostor Syndrome, named it and unpacked
 it, I have become more aware of my thoughts and behavior. I try to be less harsh
 on myself and celebrate my wins. I don't always get it right but at least
 it's a step in the right direction.

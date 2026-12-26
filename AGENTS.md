@@ -173,7 +173,7 @@ Emoji shortcodes are processed via `node-emoji` before markdown rendering.
 ├── package.json                     # Manifest, pinned versions, scripts, packageManager (pnpm)
 ├── pnpm-lock.yaml                   # pnpm lockfile
 ├── pnpm-workspace.yaml              # pnpm settings: saveExact, allowBuilds
-├── next.config.ts                   # Next.js config: content-collections plugin, image remotePatterns
+├── next.config.ts                   # Next.js config: content-collections plugin, image remotePatterns, redirects
 ├── content-collections.ts           # Defines all 4 content collections (articles, scribbles, courses, resume)
 ├── tsconfig.json                    # TS config; path aliases: @/* → root, content-collections → .content-collections/generated
 ├── netlify.toml                     # Netlify Dev: port 3000 → 8888 proxy

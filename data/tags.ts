@@ -8,7 +8,7 @@ const tags = [
     tags: [
       "Mindset",
       "Self-Awareness",
-      "Imposter Syndrome",
+      "Impostor Syndrome",
       "Values",
       "Mental Health",
       "Comfort Zone",

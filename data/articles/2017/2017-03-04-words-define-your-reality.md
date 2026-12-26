@@ -46,7 +46,7 @@ others.
 > It strains constantly to break out of its cage, and if it is not tamed,
 > it will run wild and cause you grief. ~ Unknown
 
-As I have been experiencing [Imposter Syndrome](/blog/the-imposter-within/)
+As I have been experiencing [Impostor Syndrome](/blog/the-imposter-within/)
 I came to realize that I have a voice inside my head,​ and that voice can be
 really mean.​ It sometimes puts me down and I believe it.​
 
@@ -55,7 +55,7 @@ It's like having the voice of
 from Hitchhiker's Guide to the Galaxy inside my head - ​only less funny.​
 
 When I first [spoke](/blog/rubyfuza-2017-conference/) about my experiences of
-Imposter Syndrome I used absolute language to describe it.
+Impostor Syndrome I used absolute language to describe it.
 
 When we use terms like _always, never, everyone, no one, constantly, none,
 anything, everything, nothing_ and

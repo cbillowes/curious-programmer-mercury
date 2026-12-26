@@ -14,7 +14,7 @@ abstract: It’s all about fostering openness, using the right tools, creating t
 
 ## TL;DR
 
-Belonging in remote teams can be tough due to obstacles like physical distance, lack of casual interactions, time zone differences, and then the unnecessary hurdles like imposter syndrome. To overcome some of these challenges, it’s important to build social connections intentionally, use video for better communication, adjust meeting times to accommodate different time zones, give regular feedback, and ensure everyone’s contributions are visible. It’s all about fostering openness, using the right tools, creating team rituals, and—most importantly—giving a real damn about the work and the people doing it.
+Belonging in remote teams can be tough due to obstacles like physical distance, lack of casual interactions, time zone differences, and then the unnecessary hurdles like impostor syndrome. To overcome some of these challenges, it’s important to build social connections intentionally, use video for better communication, adjust meeting times to accommodate different time zones, give regular feedback, and ensure everyone’s contributions are visible. It’s all about fostering openness, using the right tools, creating team rituals, and—most importantly—giving a real damn about the work and the people doing it.
 
 ---
 
@@ -66,13 +66,13 @@ Working across different time zones can make you feel like you’re missing out.
 
 If your team is spread across time zones, don’t be afraid to suggest rotating meeting times or using asynchronous tools (like Slack or project boards) so everyone can contribute. Make sure your voice is heard, even if you’re not there in real-time. And if you notice someone missing out because of time zones, reach out and include them when you can.
 
-### Imposter Syndrome = Panic mode
+### Impostor Syndrome = Panic mode
 
-When you’re working remotely, imposter syndrome can creep in more easily. Without the physical presence of colleagues to affirm your contributions, it’s easy to feel like you’re not doing enough—or worse, that you’re not good enough. The lack of direct feedback can make you second-guess yourself.
+When you’re working remotely, impostor syndrome can creep in more easily. Without the physical presence of colleagues to affirm your contributions, it’s easy to feel like you’re not doing enough—or worse, that you’re not good enough. The lack of direct feedback can make you second-guess yourself.
 
 > **Solution: Seek feedback and celebrate your wins—both big and small.**
 
-If feedback isn’t flowing freely, don’t hesitate to ask for it. Knowing how your work contributes to the team can help fight imposter syndrome. And when you hit milestones—big or small—take a moment to acknowledge them. It’s easy to overlook progress when you’re isolated, but those wins matter.
+If feedback isn’t flowing freely, don’t hesitate to ask for it. Knowing how your work contributes to the team can help fight impostor syndrome. And when you hit milestones—big or small—take a moment to acknowledge them. It’s easy to overlook progress when you’re isolated, but those wins matter.
 
 ### "Out of sight, out of mind" trap
 
