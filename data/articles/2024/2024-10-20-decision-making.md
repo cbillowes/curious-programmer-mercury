@@ -1,7 +1,6 @@
 ---
 title: How Do We Make Better Decisions in Our Teams?
 cover: decision-making.webp
-featured: true
 date: 2024-10-20
 tags:
   - Collaboration

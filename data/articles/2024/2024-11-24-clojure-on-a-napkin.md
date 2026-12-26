@@ -1,7 +1,6 @@
 ---
 title: Napkin-Sized Clojure Crash Course
 cover: clojure-jump.webp
-featured: true
 date: 2024-11-24
 tags:
   - Clojure

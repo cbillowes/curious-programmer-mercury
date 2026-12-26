@@ -1,5 +1,4 @@
 ---
-featured: true
 title: How I Got Started With My First Gatsby Source & Remark Plugin
 date: 2020-05-03 03:00:00 +0400
 cover: gatsby.png

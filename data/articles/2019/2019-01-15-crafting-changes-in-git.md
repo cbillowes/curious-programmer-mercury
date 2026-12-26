@@ -1,5 +1,4 @@
 ---
-featured: true
 title: How to Craft Your Changes Into Small Atomic Commits Using Git
 date: 2019-01-15 22:30:00 +0200
 cover: git.png

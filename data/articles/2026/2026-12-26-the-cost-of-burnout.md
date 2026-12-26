@@ -13,6 +13,7 @@ creditLink: https://openai.com/codex/
 abstract: >
   My passion for building cool things blinded me, then burnt me out.
   Here's what it cost me, what I've learned, and how I'm finding my way back.
+featured: true
 ---
 
 The past two years have challenged me more than I would have liked.

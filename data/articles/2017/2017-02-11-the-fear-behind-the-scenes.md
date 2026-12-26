@@ -6,6 +6,7 @@ tags:
   - Imposter Syndrome
   - Public Speaking
   - Mindset
+featured: true
 ---
 
 > "The reason why we struggle with insecurity is because we compare our behind

@@ -1,5 +1,4 @@
 ---
-featured: true
 title: "Branding Your Identity"
 cover: "https://picsum.photos/1600/800/?image=628"
 date: 2016-06-06 20:13:40 +0200

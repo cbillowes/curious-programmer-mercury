@@ -1,7 +1,6 @@
 ---
 title: Mistakes to Avoid as a Software Engineer
 cover: messy.webp
-featured: true
 date: 2024-11-22
 tags:
   - Mindset
