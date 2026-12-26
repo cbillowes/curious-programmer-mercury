@@ -95,7 +95,7 @@ const automatic: PolicyItem[] = [
     icon: FaChartLine,
     title: "Analytics",
     content:
-      "If you accept its cookies, Google Analytics records information about your visit, such as your device type, operating system, browser, approximate location, the site that referred you, the pages you view and the links you click. It also records whether you read to the end of a post, share it or copy code from it, what you search for, how fast pages load and any errors you run into. I use it in aggregate to see which content people read. It does not tell me who you are.",
+      "If you accept its cookies, Google Analytics records information about your visit, such as your device type, operating system, browser, approximate location, the site that referred you, the pages you view and the links you click. It also records whether you read to the end of a post, share it or copy code from it, which files you download, which music you play, what you search for, how fast pages load and any errors you run into. I use it in aggregate to see which content people read. It does not tell me who you are.",
   },
   {
     icon: FaServer,

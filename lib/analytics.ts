@@ -54,6 +54,8 @@ type AnalyticsEvents = {
   /** One per use of the search, with what was typed last. */
   search: { search_term: string; result_count?: number; opened?: string };
   share: { method: string; content_type: "page" | "quote" };
+  /** A track started from the beginning; carrying on after a pause doesn't count. See lib/music.ts. */
+  play_music: { track: string };
   copy_code: { language: string };
   page_not_found: { page_referrer: string };
   exception: { description: string; fatal: boolean };

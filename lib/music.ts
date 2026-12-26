@@ -1,5 +1,7 @@
 import { getLoopSamples, LOOP_PADDING, SAMPLE_RATE, tracks, type Track } from "@/data/music";
 
+import { trackEvent } from "@/lib/analytics";
+
 /*
  * Plays the loops in data/music.ts. This lives outside React because the header is mounted
  * again on every page, and the music should carry on. Components use hooks/use-music.ts.
@@ -122,6 +124,7 @@ async function start(track: Track) {
   source.start(0, LOOP_PADDING);
   current = { track, source, fade };
   fadeTo(fade, 1);
+  trackEvent("play_music", { track: track.id });
 }
 
 /** Plays a track, from where it was paused if it was the last one heard. Call it from a press. */
