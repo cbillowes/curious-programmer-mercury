@@ -28,7 +28,7 @@ zsh --version
 which zsh
 ```
 
-[Oh My Zsh](https://github.com/robbyrussell/oh-my-zsh) works best on Linux and MacOS and can be installed using `curl` or `wget`.
+[Oh My Zsh](https://github.com/robbyrussell/oh-my-zsh) works best on Linux and macOS and can be installed using `curl` or `wget`.
 
 ```bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"

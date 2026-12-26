@@ -11,7 +11,7 @@ creditLink: https://chatgpt.com/
 ---
 
 The official Clojure [website](https://clojure.org/guides/deps_and_cli) offers everything you need to get started with Clojure using the Clojure CLI tools.
-This article summarizes the key points to help you get set up quickly on MacOS.
+This article summarizes the key points to help you get set up quickly on macOS.
 
 ## Prerequisites
 
